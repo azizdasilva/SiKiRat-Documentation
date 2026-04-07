@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docker Compose Setup - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose Setup</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Docker Compose Setup</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Docker Compose Local Development Setup</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Compose Version:</strong> 3.8+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Overview</span></a></li><li class="toc-item"><a href="#services" class="toc-link"><span class="toc-number">2</span><span>Services</span></a></li><li class="toc-item"><a href="#compose" class="toc-link"><span class="toc-number">3</span><span>docker-compose.yml</span></a></li><li class="toc-item"><a href="#env" class="toc-link"><span class="toc-number">4</span><span>Environment Variables</span></a></li><li class="toc-item"><a href="#usage" class="toc-link"><span class="toc-number">5</span><span>Usage</span></a></li></ul></div>
+        <section id="overview"><h2>1. Overview</h2><p>Docker Compose provides a complete local development environment mirroring production architecture. All services run locally with hot-reload for development.</p><div class="grid grid-3"><div class="card"><h4>Backend</h4><p>FastAPI + hot-reload (uvicorn --reload)</p></div><div class="card"><h4>Frontend</h4><p>Next.js + hot-reload (next dev)</p></div><div class="card"><h4>Infrastructure</h4><p>PostgreSQL, Redis, Celery, pgAdmin</p></div></div></section>
+        <section id="services"><h2>2. Services</h2><div class="table-container"><table><thead><tr><th>Service</th><th>Image</th><th>Port</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>postgres</strong></td><td>postgres:16-alpine</td><td>5432</td><td>Primary database</td></tr><tr><td><strong>redis</strong></td><td>redis:7-alpine</td><td>6379</td><td>Cache, sessions, Celery broker</td></tr><tr><td><strong>backend</strong></td><td>Custom (Dockerfile)</td><td>8000</td><td>FastAPI application</td></tr><tr><td><strong>celery_worker</strong></td><td>Custom (same as backend)</td><td>â€”</td><td>Background task processing</td></tr><tr><td><strong>celery_beat</strong></td><td>Custom (same as backend)</td><td>â€”</td><td>Scheduled task scheduler</td></tr><tr><td><strong>frontend</strong></td><td>Custom (Dockerfile)</td><td>3000</td><td>Next.js development server</td></tr><tr><td><strong>pgadmin</strong></td><td>dpage/pgadmin4</td><td>5050</td><td>Database management UI (optional)</td></tr></tbody></table></div></section>
+        <section id="compose"><h2>3. docker-compose.yml</h2><pre><code class="language-yaml">version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sikirat_dev
+      POSTGRES_USER: sikirat
+      POSTGRES_PASSWORD: dev_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sikirat"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sikirat:dev_password_123@postgres:5432/sikirat_dev
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: dev_secret_key_change_in_production
+      ENVIRONMENT: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    command: celery -A app.workers.celery_app worker --loglevel=info
+    volumes:
+      - ./backend:/app
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sikirat:dev_password_123@postgres:5432/sikirat_dev
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:</code></pre></section>
+        <section id="env"><h2>4. Environment Variables</h2><div class="table-container"><table><thead><tr><th>Variable</th><th>Service</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>DATABASE_URL</code></td><td>backend, celery</td><td>postgresql+asyncpg://sikirat:dev_password_123@postgres:5432/sikirat_dev</td><td>PostgreSQL connection string</td></tr><tr><td><code>REDIS_URL</code></td><td>backend, celery</td><td>redis://redis:6379/0</td><td>Redis connection string</td></tr><tr><td><code>SECRET_KEY</code></td><td>backend</td><td>dev_secret_key_change_in_production</td><td>JWT signing key (CHANGE IN PROD)</td></tr><tr><td><code>ENVIRONMENT</code></td><td>backend</td><td>development</td><td>dev/staging/production</td></tr><tr><td><code>NEXT_PUBLIC_API_URL</code></td><td>frontend</td><td>http://localhost:8000</td><td>Backend API URL</td></tr></tbody></table></div></section>
+        <section id="usage"><h2>5. Usage</h2><pre><code class="language-bash"># Start all services
+docker-compose up -d
+
+# View logs
+docker-compose logs -f backend
+
+# Run database migrations
+docker-compose exec backend alembic upgrade head
+
+# Run tests
+docker-compose exec backend pytest
+docker-compose exec frontend npm test
+
+# Stop all services
+docker-compose down
+
+# Reset (delete volumes)
+docker-compose down -v</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Quick Start:</strong> <code>docker-compose up -d</code> starts everything. Access: Frontend http://localhost:3000, Backend API http://localhost:8000/docs (Swagger UI), pgAdmin http://localhost:5050.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="infrastructure-as-code.html" class="footer-link">â† IaC</a><a href="kubernetes.html" class="footer-link">Kubernetes â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

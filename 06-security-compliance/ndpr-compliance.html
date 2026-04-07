@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDPR Compliance - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">06 - Security & Compliance</div>
+          <a href="threat-model.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Model</span></a>
+          <a href="encryption-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">Encryption Strategy</span></a>
+          <a href="incident-response.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Incident Response</span></a>
+          <a href="popia-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg><span class="nav-link-text">POPIA Compliance</span></a>
+          <a href="ndpr-compliance.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span class="nav-link-text">NDPR Compliance</span></a>
+          <a href="coppa-gdpr-kids.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="nav-link-text">COPPA & GDPR-K</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Security & Compliance</a><span class="header-breadcrumb-separator">â€º</span><span>NDPR Compliance</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>NDPR Compliance Checklist</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Regulation:</strong> Nigeria Data Protection Regulation (NDPR 2019)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>NDPR Overview</span></a></li><li class="toc-item"><a href="#principles" class="toc-link"><span class="toc-number">2</span><span>Data Protection Principles</span></a></li><li class="toc-item"><a href="#rights" class="toc-link"><span class="toc-number">3</span><span>Data Subject Rights</span></a></li><li class="toc-item"><a href="#breach" class="toc-link"><span class="toc-number">4</span><span>Breach Notification</span></a></li><li class="toc-item"><a href="#checklist" class="toc-link"><span class="toc-number">5</span><span>Compliance Checklist</span></a></li></ul></div>
+        <section id="overview"><h2>1. NDPR Overview</h2><p>The <strong>Nigeria Data Protection Regulation (NDPR)</strong> was issued by NITDA in January 2019. It applies to all organizations processing personal data of Nigerian residents, regardless of where the organization is located.</p><div class="grid grid-2"><div class="card"><h4>Key Facts</h4><ul><li><strong>Effective:</strong> January 25, 2019</li><li><strong>Regulator:</strong> NITDA (National Information Technology Development Agency)</li><li><strong>Scope:</strong> All processing of Nigerian residents' personal data</li><li><strong>DPO:</strong> Required for organizations processing data of 2,500+ individuals annually</li></ul></div><div class="card"><h4>Penalties</h4><ul><li><strong>Organizations &gt;2,500 subjects:</strong> 2% of annual gross revenue OR â‚¦10M (whichever is greater)</li><li><strong>Organizations &lt;2,500 subjects:</strong> 1% of annual gross revenue OR â‚¦2M (whichever is greater)</li><li><strong>Individuals:</strong> Fine and/or imprisonment</li></ul></div></div></section>
+        <section id="principles"><h2>2. Data Protection Principles</h2><div class="table-container"><table><thead><tr><th>Principle</th><th>Requirement</th><th>SiKiRat Implementation</th></tr></thead><tbody><tr><td><strong>Lawful Processing</strong></td><td>Consent, contract, legal obligation, vital interests, public interest, legitimate interest</td><td>Consent at signup, contract for B2B customers, legitimate interest for security operations</td></tr><tr><td><strong>Purpose Limitation</strong></td><td>Collect for specific, explicit, legitimate purposes only</td><td>Privacy notice specifies all purposes. No secondary use without consent.</td></tr><tr><td><strong>Data Minimization</strong></td><td>Adequate, relevant, limited to what is necessary</td><td>Collect only: name, email, role, organization, training results</td></tr><tr><td><strong>Accuracy</strong></td><td>Accurate and kept up-to-date</td><td>Self-service profile editing, automated validation</td></tr><tr><td><strong>Storage Limitation</strong></td><td>Retained no longer than necessary</td><td>Active data retained while account active. Deleted accounts: 90-day retention, then hard delete.</td></tr><tr><td><strong>Integrity &amp; Confidentiality</strong></td><td>Appropriate security measures</td><td>Encryption (TLS 1.3, AES-256), RBAC, audit logs, penetration testing</td></tr><tr><td><strong>Accountability</strong></td><td>Responsible party must demonstrate compliance</td><td>DPA, audit logs, compliance reports, annual NDPR audit by licensed auditor</td></tr></tbody></table></div></section>
+        <section id="rights"><h2>3. Data Subject Rights</h2><div class="table-container"><table><thead><tr><th>Right</th><th>NDPR Reference</th><th>SiKiRat Feature</th></tr></thead><tbody><tr><td><strong>Right to be Informed</strong></td><td>Section 2.4</td><td>Privacy policy in English + Hausa/Yoruba/Igbo (Phase 2)</td></tr><tr><td><strong>Right to Access</strong></td><td>Section 3.1</td><td>"Download My Data" export (JSON/CSV)</td></tr><tr><td><strong>Right to Rectification</strong></td><td>Section 3.2</td><td>Self-service profile editing</td></tr><tr><td><strong>Right to Erasure</strong></td><td>Section 3.3</td><td>"Delete My Account" with 90-day grace period</td></tr><tr><td><strong>Right to Restrict Processing</strong></td><td>Section 3.4</td><td>Opt-out toggle in privacy settings</td></tr><tr><td><strong>Right to Data Portability</strong></td><td>Section 3.5</td><td>Export all data in machine-readable format</td></tr><tr><td><strong>Right to Object</strong></td><td>Section 3.6</td><td>Object to processing, SiKiRat must cease within 7 days</td></tr></tbody></table></div></section>
+        <section id="breach"><h2>4. Breach Notification</h2><div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>NDPR Requirement:</strong> Notify NITDA within <strong>72 hours</strong> of becoming aware of a data breach. Notify affected data subjects if the breach is likely to result in high risk.</div></div><ul><li><strong>Detection:</strong> Automated monitoring within 15 minutes</li><li><strong>Assessment:</strong> CISO assesses scope within 1 hour</li><li><strong>NITDA notification:</strong> Within 72 hours (faster if possible)</li><li><strong>Data subject notification:</strong> Within 7 days if high risk</li><li><strong>Remediation:</strong> Root cause fixed within 7 days, documented</li></ul></section>
+        <section id="checklist"><h2>5. Compliance Checklist</h2><div class="table-container"><table><thead><tr><th>Item</th><th>Status</th><th>Owner</th><th>Target Date</th></tr></thead><tbody><tr><td>Appoint Data Protection Officer (DPO)</td><td><span class="badge badge-warning">Pending</span></td><td>CEO</td><td>Month 1</td></tr><tr><td>Conduct NDPR audit (licensed auditor)</td><td><span class="badge badge-warning">Pending</span></td><td>External auditor</td><td>Month 6, then annually</td></tr><tr><td>File audit report with NITDA</td><td><span class="badge badge-warning">Pending</span></td><td>Legal</td><td>Within 30 days of audit</td></tr><tr><td>Privacy Policy (English + local languages)</td><td><span class="badge badge-warning">Pending</span></td><td>Legal</td><td>Month 2</td></tr><tr><td>Consent management system</td><td><span class="badge badge-success">Planned</span></td><td>Engineering</td><td>Month 3</td></tr><tr><td>Data subject rights portal</td><td><span class="badge badge-success">Planned</span></td><td>Frontend</td><td>Month 4</td></tr><tr><td>Breach notification procedure</td><td><span class="badge badge-warning">Pending</span></td><td>CISO</td><td>Month 3</td></tr><tr><td>Staff NDPR training</td><td><span class="badge badge-warning">Pending</span></td><td>HR + Legal</td><td>Month 3</td></tr><tr><td>Third-party DPAs (vendors)</td><td><span class="badge badge-warning">Pending</span></td><td>Legal</td><td>Month 4</td></tr></tbody></table></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="popia-compliance.html" class="footer-link">â† POPIA</a><a href="coppa-gdpr-kids.html" class="footer-link">COPPA & GDPR-K â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

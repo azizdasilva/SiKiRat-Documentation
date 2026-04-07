@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Phishing Detection Engine - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+          <a href="phishing-detection-engine.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span class="nav-link-text">Phishing Detection Engine</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>Phishing Detection Engine</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>AI-Powered Phishing Detection Engine</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Model:</strong> RoBERTa-large (fine-tuned) + GPT-4o fallback</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Engine Overview</span></a></li><li class="toc-item"><a href="#architecture" class="toc-link"><span class="toc-number">2</span><span>Detection Architecture</span></a></li><li class="toc-item"><a href="#features" class="toc-link"><span class="toc-number">3</span><span>Feature Engineering</span></a></li><li class="toc-item"><a href="#scoring" class="toc-link"><span class="toc-number">4</span><td>Risk Scoring</td></tr></thead><tbody><tr><td><strong>Primary</strong></td><td>RoBERTa-large (fine-tuned on African phishing corpus)</td><td>96-97% accuracy, <100ms latency, self-hosted</td></tr><tr><td><strong>Fallback</strong></td><td>GPT-4o API (OpenAI)</td><td>97-98% accuracy, 500-1500ms latency, API-based</td></tr></tbody></table></div></section>
+        <section id="architecture"><h2>2. Detection Architecture</h2><div class="diagram-container"><div class="diagram-title">Phishing Detection Pipeline</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Email received<br/>(user report or<br/>inbox scan)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Preprocessing:<br/>extract headers,<br/>body, links,<br/>attachments</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Feature extraction:<br/>NLP features,<br/>URL analysis,<br/>sender reputation</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">RoBERTa model<br/>inference<br/>(primary)</div></div><div class="arch-arrow">â†’ Low confidence â†’</div><div class="arch-node"><div class="arch-node-label">GPT-4o fallback<br/>(secondary)</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Risk score 0-100<br/>+ explanation<br/>+ recommended action</div></div></div></div></section>
+        <section id="features"><h2>3. Feature Engineering</h2><div class="table-container"><table><thead><tr><th>Feature Category</th><td>Specific Features</td><td>Weight in Model</td></tr></thead><tbody><tr><td><strong>NLP Features</strong></td><td>Urgency language, authority impersonation, grammar anomalies, sentiment, perplexity</td><td>40%</td></tr><tr><td><strong>URL Features</strong></td><td>Domain age, WHOIS info, link shortening, typosquatting, HTTPS presence</td><td>25%</td></tr><tr><td><strong>Sender Features</strong></td><td>SPF/DKIM/DMARC results, sender reputation, historical behavior, domain similarity</td><td>20%</td></tr><tr><td><strong>Attachment Features</strong></td><td>File type, entropy, known malware signatures, sandbox behavior</td><td>15%</td></tr></tbody></table></div></section>
+        <section id="scoring"><h2>4. Risk Scoring</h2><p>Each email receives a risk score from 0-100, with classification and recommended action:</p><div class="table-container"><table><thead><tr><th>Risk Score</th><td>Classification</td><td>Recommended Action</td><td>UI Display</td></tr></thead><tbody><tr><td>0-25</td><td>Safe</td><td>No action needed</td><td>Green checkmark</td></tr><tr><td>26-50</td><td>Suspicious</td><td>Review recommended</td><td>Yellow warning</td></tr><tr><td>51-75</td><td>Likely Phishing</td><td>Quarantine recommended</td><td>Orange alert</td></tr><tr><td>76-100</td><td>Confirmed Phishing</td><td>Block and report immediately</td><td>Red danger</td></tr></tbody></table></div></section>
+        <section id="explainability"><h2>5. Explainable AI (XAI)</h2><p>Every detection includes an explanation so users and SOC analysts understand the reasoning:</p><pre><code class="language-json">{
+  "risk_score": 87,
+  "classification": "confirmed_phishing",
+  "explanation": {
+    "summary": "High-confidence phishing detection based on multiple indicators",
+    "factors": [
+      {"factor": "Urgency language", "score": 0.92, "detail": "\"Your account will be suspended in 24 hours\" creates artificial urgency"},
+      {"factor": "Sender impersonation", "score": 0.88, "detail": "Sender domain 'm-pesa-verify.com' mimics legitimate 'mpesa.com'"},
+      {"factor": "Link analysis", "score": 0.85, "detail": "Links redirect through suspicious shortener to recently registered domain"},
+      {"factor": "SPF failure", "score": 0.78, "detail": "Sender SPF record does not authorize sending IP"}
+    ],
+    "recommended_action": "Block sender, quarantine similar emails, notify affected users"
+  }
+}</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Target Accuracy:</strong> â‰¥97% detection rate with <1% false positive rate by Month 6. Model retrained monthly with new African phishing samples from CERT feeds and user reports.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="voice-synthesis.html" class="footer-link">â† Voice Synthesis</a><a href="../06-security-compliance/threat-model.html" class="footer-link">Threat Model â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

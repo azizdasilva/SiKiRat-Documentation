@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS Gateway Integration - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>SMS Gateway Integration</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>SMS Gateway Integration</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Providers:</strong> Africa's Talking (primary), Twilio (fallback)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>SMS Integration Overview</span></a></li><li class="toc-item"><a href="#providers" class="toc-link"><span class="toc-number">2</span><span>Provider Comparison</span></a></li><li class="toc-item"><a href="#implementation" class="toc-link"><span class="toc-number">3</span><span>Implementation (Strategy Pattern)</span></a></li><li class="toc-item"><a href="#usecases" class="toc-link"><span class="toc-number">4</span><span>Use Cases in SiKiRat</span></a></li><li class="toc-item"><a href="#delivery" class="toc-link"><span class="toc-number">5</span><span>Delivery Tracking & Retry</span></a></li></ul></div>
+        <section id="overview"><h2>1. SMS Integration Overview</h2><p>SMS is critical for SiKiRat's African market reach â€” it works on any mobile phone (no smartphone required), has near-universal coverage, and is the primary channel for smishing simulations and USSD-based training.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">85%+</h3><p>Mobile Penetration in Urban Africa</p></div><div class="card text-center"><h3 class="text-accent">11</h3><p>Countries via Africa's Talking</p></div><div class="card text-center"><h3 class="text-accent">&lt;10s</h3><p>Average SMS Delivery Time</p></div></div></section>
+        <section id="providers"><h2>2. Provider Comparison</h2><div class="table-container"><table><thead><tr><th>Criteria</th><th>Africa's Talking</th><th>Twilio</th></tr></thead><tbody><tr><td><strong>Coverage</strong></td><td>11 African countries (Kenya, Nigeria, Uganda, Tanzania, Rwanda, etc.)</td><td>Global, limited direct African presence</td></tr><tr><td><strong>Cost per SMS</strong></td><td>$0.02-0.08 (varies by country)</td><td>$0.04-0.10 (varies by country)</td></tr><tr><td><strong>Delivery Rate</strong></td><td>95-98% (African routes)</td><td>96-99% (global routes)</td></tr><tr><td><strong>API Quality</strong></td><td>REST API, good docs, Python SDK</td><td>REST API, excellent docs, Python SDK</td></tr><tr><td><strong>Delivery Reports</strong></td><td>Webhook callbacks, status polling</td><td>Webhook callbacks, status callbacks</td></tr><tr><td><strong>Local Sender IDs</strong></td><td>Supported in most countries</td><td>Limited in some African countries</td></tr><tr><td><strong>Decision</strong></td><td><span class="badge badge-success">Primary</span></td><td><span class="badge badge-primary">Fallback</span></td></tr></tbody></table></div></section>
+        <section id="implementation"><h2>3. Implementation (Strategy Pattern)</h2><pre><code class="language-python"># app/services/sms/provider.py
+from abc import ABC, abstractmethod
+
+class SMSProvider(ABC):
+    @abstractmethod
+    async def send(self, phone: str, message: str, sender_id: str = None) -> SMSResult:
+        pass
+    
+    @abstractmethod
+    async def get_status(self, message_id: str) -> SMSStatus:
+        pass
+
+class AfricasTalkingProvider(SMSProvider):
+    async def send(self, phone: str, message: str, sender_id: str = None) -> SMSResult:
+        # Africa's Talking API integration
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                "https://api.africastalking.com/version1/messaging",
+                headers={"ApiKey": settings.AT_API_KEY},
+                data={"username": settings.AT_USERNAME, "to": phone, "message": message}
+            )
+            return SMSResult(message_id=response.json()["SMSMessageData"]["Message"][0]["messageId"])
+
+class TwilioSMSProvider(SMSProvider):
+    async def send(self, phone: str, message: str, sender_id: str = None) -> SMSResult:
+        # Twilio API integration
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                f"https://api.twilio.com/2010-04-01/Accounts/{settings.TWILIO_SID}/Messages.json",
+                auth=(settings.TWILIO_SID, settings.TWILIO_TOKEN),
+                data={"To": phone, "From": sender_id or settings.TWILIO_NUMBER, "Body": message}
+            )
+            return SMSResult(message_id=response.json()["sid"])</code></pre></section>
+        <section id="usecases"><h2>4. Use Cases in SiKiRat</h2><div class="table-container"><table><thead><tr><th>Use Case</th><th>Description</th><th>Template Variables</th></tr></thead><tbody><tr><td><strong>Smishing Simulation</strong></td><td>Send simulated phishing SMS to test user awareness</td><td>{user_phone}, {scam_template}, {tracking_link}</td></tr><tr><td><strong>SMS Training Module</strong></td><td>Deliver micro-training via SMS quiz</td><td>{user_phone}, {quiz_question}, {options}</td></tr><tr><td><strong>OTP Verification</strong></td><td>Send one-time password for MFA or account recovery</td><td>{user_phone}, {otp_code}, {expiry_minutes}</td></tr><tr><td><strong>Safety Alerts (Kids)</strong></td><td>Urgent notifications to parents</td><td>{parent_phone}, {child_name}, {alert_message}</td></tr><tr><td><strong>Campaign Notifications</strong></td><td>Inform users about new training assignments</td><td>{user_phone}, {training_title}, {deadline}</td></tr></tbody></table></div></section>
+        <section id="delivery"><h2>5. Delivery Tracking & Retry</h2><div class="table-container"><table><thead><tr><th>Status</th><th>Meaning</th><th>Action</th></tr></thead><tbody><tr><td><code>sent</code></td><td>Accepted by provider, not yet delivered</td><td>Wait for delivery report (up to 5 min)</td></tr><tr><td><code>delivered</code></td><td>Successfully delivered to recipient's phone</td><td>Mark as complete, log delivery timestamp</td></tr><tr><td><code>failed</code></td><td>Undeliverable (invalid number, network issue)</td><td>Log error, notify admin, retry if network issue</td></tr><tr><td><code>expired</code></td><td>Not delivered within validity period</td><td>Retry once via fallback provider (Twilio)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Cost Management:</strong> SMS costs can add up quickly. Monitor daily spend per tenant. If a tenant exceeds their plan's SMS allocation, throttle to 1 SMS/hour until next billing cycle or plan upgrade.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="integration-catalog.html" class="footer-link">â† Integration Catalog</a><a href="whatsapp-business.html" class="footer-link">WhatsApp Business â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

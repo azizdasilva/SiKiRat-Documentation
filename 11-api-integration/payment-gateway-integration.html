@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Gateway Integration (Stripe, Flutterwave, Paystack) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+          <a href="email-plugins.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Plugins</span></a>
+          <a href="breach-data-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Breach Data Sources</span></a>
+          <a href="threat-intelligence-api.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Intelligence API</span></a>
+          <a href="payment-gateway-integration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="nav-link-text">Payment Gateways</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>Payment Gateways</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Payment Gateway Integration (Stripe, Flutterwave, Paystack)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Providers:</strong> Stripe (global), Flutterwave (Africa), Paystack (Nigeria)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Payment Integration Overview</span></a></li><li class="toc-item"><a href="#providers" class="toc-link"><span class="toc-number">2</span><span>Provider Selection</span></a></li><li class="toc-item"><a href="#flow" class="toc-link"><span class="toc-number">3</span><td>Payment Flow</td></tr></thead><tbody><tr><td><strong>Stripe</strong></td><td>Global (US, EU, UK, Australia)</td><td>Visa, Mastercard, Amex, ACH, SEPA</td><td>International customers, white-label partners</td></tr><tr><td><strong>Flutterwave</strong></td><td>30+ African countries</td><td>Cards, bank transfer, mobile money (M-Pesa, MTN MoMo, Airtel Money), USSD</td><td>Primary for African customers</td></tr><tr><td><strong>Paystack</strong></td><td>Nigeria, Ghana, South Africa, Kenya</td><td>Cards, bank transfer, USSD, QR codes</td><td>Nigerian market focus</td></tr></tbody></table></div></section>
+        <section id="flow"><h2>3. Payment Flow</h2><div class="diagram-container"><div class="diagram-title">Subscription Payment Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">User selects plan<br/>and payment method<br/>in SiKiRat portal</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">SiKiRat creates<br/>payment intent via<br/>provider API</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">User redirected to<br/>provider checkout<br/>(or embedded form)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Provider processes<br/>payment, sends<br/>webhook to SiKiRat</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">SiKiRat activates<br/>subscription, sends<br/>receipt email</div></div></div></div></section>
+        <section id="webhooks"><h2>4. Webhook Handling</h2><p>SiKiRat listens for payment webhooks from all providers:</p><div class="table-container"><table><thead><tr><th>Webhook Event</th><td>SiKiRat Action</td></tr></thead><tbody><tr><td><code>payment_intent.succeeded</code> (Stripe) / <code>charge.success</code> (Flutterwave)</td><td>Activate subscription, send receipt email, log transaction</td></tr><tr><td><code>invoice.payment_failed</code> (Stripe) / <code>transfer.failed</code> (Flutterwave)</td><td>Retry payment (3 attempts), notify user, escalate to dunning after 14 days</td></tr><tr><td><code>customer.subscription.deleted</code> (Stripe)</td><td>Downgrade to free tier, preserve data for 90 days, notify user</td></tr><tr><td><code>charge.refunded</code></td><td>Process refund, adjust subscription, notify user</td></tr></tbody></table></div></section>
+        <section id="security"><h2>5. Security & Compliance</h2><ul><li><strong>PCI DSS:</strong> SiKiRat is PCI DSS Level 4 compliant. No card data touches SiKiRat servers â€” all payments processed by provider's secure checkout.</li><li><strong>Tokenization:</strong> Payment methods tokenized by provider. SiKiRat stores only token references, never card numbers.</li><li><strong>3D Secure:</strong> Enabled for all card payments in Africa (regulatory requirement). Stripe and Flutterwave handle 3DS automatically.</li><li><strong>Receipts:</strong> Automated receipt emails sent after every successful payment. Invoices available for download from billing portal.</li></ul><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Currency Handling:</strong> SiKiRat prices in USD. Flutterwave and Paystack handle currency conversion at checkout. Exchange rates are locked at the time of payment. Customers see exact amount in their local currency before confirming payment.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="threat-intelligence-api.html" class="footer-link">â† Threat Intelligence</a><a href="../12-documentation-training/developer-onboarding.html" class="footer-link">Developer Onboarding â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

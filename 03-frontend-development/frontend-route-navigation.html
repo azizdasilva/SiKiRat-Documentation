@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Route & Navigation Architecture - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">03 - Frontend Development</div>
+          <a href="component-library.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4z"/></svg><span class="nav-link-text">Component Library</span></a>
+          <a href="state-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">State Management</span></a>
+          <a href="i18n-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35z"/></svg><span class="nav-link-text">Internationalization</span></a>
+          <a href="accessibility-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility</span></a>
+          <a href="data-light-mode.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/></svg><span class="nav-link-text">Data-Light Mode</span></a>
+          <a href="offline-first-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M23.64 7c-.45-.34-4.93-4-11.64-4-1.5 0-2.89.19-4.15.48L18.18 13.8 23.64 7z"/></svg><span class="nav-link-text">Offline-First</span></a>
+          <a href="mobile-app-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg><span class="nav-link-text">Mobile App Architecture</span></a>
+          <a href="threat-map-visualization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .25.25.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg><span class="nav-link-text">Threat Map Visualization</span></a>
+          <a href="frontend-performance-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Frontend Performance</span></a>
+          <a href="frontend-state-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Frontend State Architecture</span></a>
+          <a href="frontend-route-navigation.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span class="nav-link-text">Route & Navigation</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Frontend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Route & Navigation</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Frontend Route & Navigation Architecture</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Framework:</strong> Next.js 14 App Router</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Route Architecture Overview</span></a></li><li class="toc-item"><a href="#structure" class="toc-link"><span class="toc-number">2</span><td>Route Structure</td></tr></thead><tbody><tr><td><strong>Marketing</strong></td><td>Landing page, features, pricing, about, blog</td><td>Static (SSG)</td><td>All users</td></tr><tr><td><strong>Auth</strong></td><td>Login, register, forgot password, SSO callback</td><td>Server-rendered (SSR)</td><td>Unauthenticated users</td></tr><tr><td><strong>Dashboard</strong></td><td>Overview, risk score, recent activity, threat feed</td><td>Client-rendered (CSR)</td><td>Authenticated users</td></tr><tr><td><strong>Campaigns</strong></td><td>List, create, edit, view results</td><td>Client-rendered (CSR)</td><td>Admins, Managers</td></tr><tr><td><strong>Training</strong></td><td>Catalog, assigned modules, certificates</td><td>Client-rendered (CSR)</td><td>All authenticated users</td></tr><tr><td><strong>Reports</strong></td><td>Generate, view, export reports</td><td>Client-rendered (CSR)</td><td>Admins, Managers</td></tr><tr><td><strong>Settings</strong></td><td>Profile, notifications, billing, SSO, integrations</td><td>Client-rendered (CSR)</td><td>All authenticated users</td></tr><tr><td><strong>Admin</strong></td><td>User management, tenant settings, audit logs</td><td>Client-rendered (CSR)</td><td>Super Admin only</td></tr><tr><td><strong>Help Center</strong></td><td>FAQ, tutorials, contact support</td><td>Static (SSG)</td><td>All users</td></tr></tbody></table></div></section>
+        <section id="guards"><h2>3. Route Guards & Auth Protection</h2><pre><code class="language-typescript">// app/(protected)/middleware.ts
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  const token = request.cookies.get('access_token');
+  
+  if (!token) {
+    // Redirect to login with return URL
+    const loginUrl = new URL('/auth/login', request.url);
+    loginUrl.searchParams.set('returnUrl', request.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+  
+  // Check role-based access
+  const role = request.cookies.get('user_role')?.value;
+  const path = request.nextUrl.pathname;
+  
+  if (path.startsWith('/admin') && role !== 'super_admin') {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
+  
+  if (path.startsWith('/campaigns') && !['admin', 'manager'].includes(role)) {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
+  
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/dashboard/:path*', '/campaigns/:path*', '/admin/:path*', '/settings/:path*'],
+};</code></pre></section>
+        <section id="navigation"><h2>4. Navigation Architecture</h2><div class="table-container"><table><thead><tr><th>Navigation Element</th><td>Implementation</td><td>Behavior</td></tr></thead><tbody><tr><td><strong>Sidebar (desktop)</strong></td><td>Fixed left sidebar with collapsible sections</td><td>Role-based menu items, active state highlighting</td></tr><tr><td><strong>Bottom nav (mobile)</strong></td><td>Fixed bottom tab bar with 5 primary destinations</td><td>Dashboard, Campaigns, Training, Reports, Settings</td></tr><tr><td><strong>Breadcrumbs</strong></td><td>Auto-generated from route hierarchy</td><td>Click to navigate up, current page highlighted</td></tr><tr><td><strong>Quick actions</strong></td><td>Command palette (Cmd+K / Ctrl+K)</td><td>Search pages, navigate to any section, perform actions</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Deep Linking:</strong> Every page has a shareable URL. When a user clicks a link to a protected page, they are redirected to login first, then automatically returned to the original destination after authentication.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="frontend-state-architecture.html" class="footer-link">â† State Architecture</a><a href="../04-backend-development/api-endpoint-spec.html" class="footer-link">API Endpoint Spec â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

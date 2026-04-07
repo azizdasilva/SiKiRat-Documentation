@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend State Management Architecture - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">03 - Frontend Development</div>
+          <a href="component-library.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4z"/></svg><span class="nav-link-text">Component Library</span></a>
+          <a href="state-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">State Management</span></a>
+          <a href="i18n-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35z"/></svg><span class="nav-link-text">Internationalization</span></a>
+          <a href="accessibility-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility</span></a>
+          <a href="data-light-mode.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/></svg><span class="nav-link-text">Data-Light Mode</span></a>
+          <a href="offline-first-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M23.64 7c-.45-.34-4.93-4-11.64-4-1.5 0-2.89.19-4.15.48L18.18 13.8 23.64 7z"/></svg><span class="nav-link-text">Offline-First</span></a>
+          <a href="mobile-app-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg><span class="nav-link-text">Mobile App Architecture</span></a>
+          <a href="threat-map-visualization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .25.25.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg><span class="nav-link-text">Threat Map Visualization</span></a>
+          <a href="frontend-performance-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Frontend Performance</span></a>
+          <a href="frontend-state-architecture.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Frontend State Architecture</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Frontend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Frontend State Architecture</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Frontend State Management Architecture</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Stack:</strong> Redux Toolkit + RTK Query + React Context</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>State Management Overview</span></a></li><li class="toc-item"><a href="#layers" class="toc-link"><span class="toc-number">2</span><td>State Layers</td></tr></thead><tbody><tr><td><strong>Server State</strong></td><td>API responses, cached data, loading states</td><td>RTK Query (auto-caching, deduplication, background refetch)</td></tr><tr><td><strong>Client State</strong></td><td>UI state (modals, filters, forms), user preferences</td><td>Redux Toolkit slices</td></tr><tr><td><strong>Local State</strong></td><td>Component-specific state (input values, hover states)</td><td>React useState/useReducer</td></tr><tr><td><strong>URL State</strong></td><td>Route parameters, query strings (shareable state)</td><td>Next.js router + search params</td></tr></tbody></table></div></section>
+        <section id="rtk-query"><h2>3. RTK Query for Server State</h2><pre><code class="language-typescript">// app/lib/store/api.ts
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+export const api = createApi({
+  reducerPath: 'api',
+  baseQuery: fetchBaseQuery({
+    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    prepareHeaders: (headers, { getState }) => {
+      const token = (getState() as RootState).auth.accessToken;
+      if (token) headers.set('Authorization', `Bearer ${token}`);
+      return headers;
+    },
+  }),
+  tagTypes: ['Campaign', 'User', 'Training', 'Dashboard'],
+  endpoints: (builder) => ({
+    getDashboard: builder.query({
+      query: () => '/api/v1/dashboard',
+      providesTags: ['Dashboard'],
+      keepUnusedDataFor: 300, // 5 minutes cache
+    }),
+    getCampaigns: builder.query({
+      query: (params) => ({ url: '/api/v1/campaigns', params }),
+      providesTags: ['Campaign'],
+    }),
+    createCampaign: builder.mutation({
+      query: (body) => ({ url: '/api/v1/campaigns', method: 'POST', body }),
+      invalidatesTags: ['Campaign', 'Dashboard'],
+    }),
+  }),
+});</code></pre></section>
+        <section id="persistence"><h2>4. State Persistence</h2><div class="table-container"><table><thead><tr><th>State Type</th><td>Persistence</td><td>Storage</td></tr></thead><tbody><tr><td><strong>Auth tokens</strong></td><td>Persisted across sessions</td><td>HttpOnly cookie (access token), localStorage (refresh token)</td></tr><tr><td><strong>User preferences</strong></td><td>Persisted across sessions</td><td>localStorage + synced to API</td></tr><tr><td><strong>Form drafts</strong></td><td>Auto-saved every 30 seconds</td><td>localStorage (cleared on submit)</td></tr><tr><td><strong>Offline queue</strong></td><td>Persisted until sync</td><td>IndexedDB (via WatermelonDB)</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Why RTK Query?</strong> RTK Query eliminates the need for manual data fetching logic. It handles caching, deduplication, background refetching, and optimistic updates out of the box. This reduces boilerplate by ~70% compared to manual Redux + useEffect patterns.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="frontend-performance-optimization.html" class="footer-link">â† Frontend Performance</a><a href="../04-backend-development/api-endpoint-spec.html" class="footer-link">API Endpoint Spec â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

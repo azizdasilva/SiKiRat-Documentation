@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket & Real-Time Communication - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+          <a href="database-schema-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Schema Design</span></a>
+          <a href="error-handling-validation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Error Handling & Validation</span></a>
+          <a href="api-rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">API Rate Limiting</span></a>
+          <a href="database-performance-tuning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Performance Tuning</span></a>
+          <a href="data-pipeline-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span class="nav-link-text">Data Pipeline Architecture</span></a>
+          <a href="api-gateway-configuration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Gateway Configuration</span></a>
+          <a href="websocket-realtime.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">WebSocket & Real-Time</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>WebSocket & Real-Time</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>WebSocket & Real-Time Communication</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Protocol:</strong> WebSocket (WS/WSS) + Server-Sent Events (SSE)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Real-Time Communication Overview</span></a></li><li class="toc-item"><a href="#use-cases" class="toc-link"><span class="toc-number">2</span><td>Use Cases</td></tr></thead><tbody><tr><td><strong>Live Dashboard Updates</strong></td><td>Campaign results, risk scores, threat feed update in real-time</td><td>WebSocket</td></tr><tr><td><strong>Notification Stream</strong></td><td>Training assignments, security alerts, system notifications</td><td>SSE (Server-Sent Events)</td></tr><tr><td><strong>Live Chat (Kids Platform)</strong></td><td>Cyber Buddy AI companion conversations</td><td>WebSocket</td></tr></tbody></table></div></section>
+        <section id="websocket"><h2>3. WebSocket Implementation</h2><pre><code class="language-python"># app/api/v1/ws/dashboard.py
+from fastapi import WebSocket, WebSocketDisconnect
+from app.core.auth import verify_ws_token
+from app.services.dashboard import get_dashboard_data
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: dict[str, list[WebSocket]] = {}
+    
+    async def connect(self, websocket: WebSocket, user_id: str):
+        await websocket.accept()
+        if user_id not in self.active_connections:
+            self.active_connections[user_id] = []
+        self.active_connections[user_id].append(websocket)
+    
+    def disconnect(self, websocket: WebSocket, user_id: str):
+        self.active_connections[user_id].remove(websocket)
+    
+    async def broadcast_to_user(self, user_id: str, message: dict):
+        for connection in self.active_connections.get(user_id, []):
+            await connection.send_json(message)
+
+manager = ConnectionManager()
+
+@router.websocket("/ws/dashboard")
+async def websocket_dashboard(websocket: WebSocket, token: str):
+    user = await verify_ws_token(token)
+    await manager.connect(websocket, user.id)
+    try:
+        while True:
+            # Client sends ping, server responds with updated dashboard data
+            data = await websocket.receive_text()
+            if data == "ping":
+                dashboard_data = await get_dashboard_data(user.id)
+                await manager.broadcast_to_user(user.id, dashboard_data)
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, user.id)</code></pre></section>
+        <section id="scaling"><h2>4. WebSocket Scaling</h2><div class="table-container"><table><thead><tr><th>Challenge</th><td>Solution</td></tr></thead><tbody><tr><td><strong>Multiple API pods</strong></td><td>Use Redis Pub/Sub to broadcast messages across all pods</td></tr><tr><td><strong>Connection persistence</strong></td><td>ALB sticky sessions (cookie-based) to route WS to same pod</td></tr><tr><td><strong>Heartbeat</strong></td><td>Client sends ping every 30s, server responds with pong + updated data</td></tr><tr><td><strong>Reconnection</strong></td><td>Client auto-reconnects with exponential backoff on disconnect</td></tr></tbody></table></div></section>
+        <section id="sse"><h2>5. Server-Sent Events (SSE)</h2><p>For one-way real-time updates (server â†’ client), we use SSE instead of WebSocket:</p><pre><code class="language-python">@router.get("/api/v1/notifications/stream")
+async def notification_stream(current_user: User = Depends(get_current_user)):
+    async def event_generator():
+        while True:
+            notification = await get_next_notification(current_user.id)
+            if notification:
+                yield f"data: {json.dumps(notification)}\n\n"
+            await asyncio.sleep(1)
+    
+    return EventSourceResponse(event_generator())</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Why SSE?</strong> SSE is simpler than WebSocket for one-way communication. It automatically reconnects, works over HTTP/2, and is natively supported by browsers. We use SSE for notifications and WebSocket for interactive features (dashboard, chat).</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="api-gateway-configuration.html" class="footer-link">â† API Gateway</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

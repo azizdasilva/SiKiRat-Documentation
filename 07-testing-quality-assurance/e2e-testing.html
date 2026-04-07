@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E2E Testing (Playwright) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h9v6h-9z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>E2E Testing (Playwright)</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>E2E Testing Strategy (Playwright)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Framework:</strong> Playwright 1.40+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>E2E Testing Overview</span></a></li><li class="toc-item"><a href="#scenarios" class="toc-link"><span class="toc-number">2</span><span>Critical User Journeys</span></a></li><li class="toc-item"><a href="#structure" class="toc-link"><span class="toc-number">3</span><span>Test Structure</span></a></li><li class="toc-item"><a href="#browsers" class="toc-link"><span class="toc-number">4</span><span>Browser & Device Matrix</span></a></li><li class="toc-item"><a href="#ci" class="toc-link"><span class="toc-number">5</span><span>CI Integration</span></a></li></ul></div>
+        <section id="overview"><h2>1. E2E Testing Overview</h2><p>Playwright provides cross-browser end-to-end testing for critical user journeys. E2E tests validate that the entire system â€” frontend, backend, database, and external integrations â€” works together correctly.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">~200</h3><p>E2E Test Cases Target</p></div><div class="card text-center"><h3 class="text-accent">3</h3><p>Browsers (Chrome, Firefox, WebKit)</p></div><div class="card text-center"><h3 class="text-accent">&lt;15 min</h3><p>Full Suite Duration</p></div></div></section>
+        <section id="scenarios"><h2>2. Critical User Journeys</h2><div class="table-container"><table><thead><tr><th>Journey</th><th>Priority</th><th>Description</th><th>Expected Outcome</th></tr></thead><tbody><tr><td><strong>User Login</strong></td><td><span class="badge badge-danger">P0</span></td><td>User enters email + password, authenticates, lands on dashboard</td><td>Valid token received, dashboard loads, user data displayed</td></tr><tr><td><strong>Create Phishing Campaign</strong></td><td><span class="badge badge-danger">P0</span></td><td>Admin creates campaign, selects templates, targets users, launches</td><td>Campaign created, emails sent to targets, tracking active</td></tr><tr><td><strong>Complete Training Module</strong></td><td><span class="badge badge-danger">P0</span></td><td>User opens assigned training, watches video, passes quiz</td><td>Completion recorded, certificate generated, analytics updated</td></tr><tr><td><strong>Report Phish</strong></td><td><span class="badge badge-danger">P0</span></td><td>User clicks "Report Phish" button in email plugin or app</td><td>Report received, SOC ticket created, user gets feedback</td></tr><tr><td><strong>View Analytics Dashboard</strong></td><td><span class="badge badge-warning">P1</span></td><td>Manager opens dashboard, filters by date range, views charts</td><td>Charts render correctly, data matches database, export works</td></tr><tr><td><strong>Generate Compliance Report</strong></td><td><span class="badge badge-warning">P1</span></td><td>Admin selects POPIA compliance template, generates report, downloads PDF</td><td>PDF generated with correct data, formatting, and branding</td></tr><tr><td><strong>Kids: Complete Learning Module</strong></td><td><span class="badge badge-warning">P1</span></td><td>Child opens SiKiRat Kids, plays game, completes module, earns badge</td><td>Progress saved, badge awarded, parent notified</td></tr><tr><td><strong>Multi-Language Switching</strong></td><td><span class="badge badge-primary">P2</span></td><td>User switches from English to French to Swahili, navigates pages</td><td>All UI elements translated, RTL works for Arabic, no broken layouts</td></tr></tbody></table></div></section>
+        <section id="structure"><h2>3. Test Structure</h2><pre><code class="language-text">frontend/tests/e2e/
+â”œâ”€â”€ auth/
+â”‚   â”œâ”€â”€ login.spec.ts          # Login flow tests
+â”‚   â”œâ”€â”€ mfa.spec.ts            # MFA flow tests
+â”‚   â””â”€â”€ password-reset.spec.ts # Password reset flow
+â”œâ”€â”€ campaigns/
+â”‚   â”œâ”€â”€ create-campaign.spec.ts
+â”‚   â”œâ”€â”€ launch-campaign.spec.ts
+â”‚   â””â”€â”€ view-results.spec.ts
+â”œâ”€â”€ training/
+â”‚   â”œâ”€â”€ complete-module.spec.ts
+â”‚   â””â”€â”€ take-quiz.spec.ts
+â”œâ”€â”€ dashboard/
+â”‚   â”œâ”€â”€ load-dashboard.spec.ts
+â”‚   â””â”€â”€ filter-data.spec.ts
+â”œâ”€â”€ kids/
+â”‚   â”œâ”€â”€ explorer-flow.spec.ts   # Ages 5-7
+â”‚   â”œâ”€â”€ adventurer-flow.spec.ts # Ages 8-10
+â”‚   â””â”€â”€ guardian-flow.spec.ts   # Ages 11-14
+â”œâ”€â”€ i18n/
+â”‚   â”œâ”€â”€ language-switch.spec.ts
+â”‚   â””â”€â”€ rtl-layout.spec.ts      # Arabic RTL testing
+â”œâ”€â”€ fixtures/
+â”‚   â”œâ”€â”€ auth.ts                 # Authenticated user fixture
+â”‚   â”œâ”€â”€ tenant.ts               # Tenant setup fixture
+â”‚   â””â”€â”€ seed-data.ts            # Database seeding
+â””â”€â”€ playwright.config.ts        # Configuration</code></pre></section>
+        <section id="browsers"><h2>4. Browser & Device Matrix</h2><div class="table-container"><table><thead><tr><th>Browser</th><th>Desktop</th><th>Mobile Emulation</th><th>Priority</th></tr></thead><tbody><tr><td><strong>Chromium</strong></td><td>1920x1080</td><td>Pixel 5, iPhone 12</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Firefox</strong></td><td>1920x1080</td><td>Pixel 5</td><td><span class="badge badge-warning">P1</span></td></tr><tr><td><strong>WebKit</strong></td><td>1920x1080</td><td>iPhone 12</td><td><span class="badge badge-warning">P1</span></td></tr></tbody></table></div></section>
+        <section id="ci"><h2>5. CI Integration</h2><p>E2E tests run on every PR merge to main via GitHub Actions:</p><pre><code class="language-yaml"># .github/workflows/e2e.yml
+name: E2E Tests
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'  # Daily at 2 AM UTC
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/playwright-action@v1
+        with:
+          command: npx playwright test --reporter=html,github
+          browsers: chromium,firefox,webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Flaky Test Policy:</strong> Any test that flakes >5% of the time must be quarantined and fixed within 1 sprint. Quarantined tests don't block merges but are tracked separately.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="test-strategy.html" class="footer-link">â† Test Strategy</a><a href="load-testing.html" class="footer-link">Load Testing â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

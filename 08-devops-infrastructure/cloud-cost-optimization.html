@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Cost Optimization - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+          <a href="cloud-cost-optimization.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Cloud Cost Optimization</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Cloud Cost Optimization</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Cloud Cost Optimization Plan</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Target:</strong> 30% cost reduction from baseline</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Cost Optimization Overview</span></a></li><li class="toc-item"><a href="#baseline" class="toc-link"><span class="toc-number">2</span><span>Cost Baseline</span></a></li><li class="toc-item"><a href="#strategies" class="toc-link"><span class="toc-number">3</span><span>Optimization Strategies</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">4</span><span>Cost Monitoring & Alerting</span></a></li><li class="toc-item"><a href="#governance" class="toc-link"><span class="toc-number">5</span><span>Cost Governance</span></a></li></ul></div>
+        <section id="overview"><h2>1. Cost Optimization Overview</h2><p>SiKiRat targets efficient cloud spending without compromising reliability, security, or performance. We follow the AWS Well-Architected Framework's Cost Optimization pillar.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">$535</h3><p>Phase 1 Monthly Cost (Target)</p></div><div class="card text-center"><h3 class="text-accent">30%</h3><p>Cost Reduction Target</p></div><div class="card text-center"><h3 class="text-accent">Monthly</h3><p>Cost Review Cadence</p></div></div></section>
+        <section id="baseline"><h2>2. Cost Baseline (Phase 1)</h2><div class="table-container"><table><thead><tr><th>Service</th><th>Monthly Cost</th><th>% of Total</th><th>Optimization Opportunity</th></tr></thead><tbody><tr><td><strong>EKS (API + Worker pods)</strong></td><td>$200</td><td>37%</td><td>Right-size instances, use Spot for workers</td></tr><tr><td><strong>RDS PostgreSQL (Multi-AZ)</strong></td><td>$150</td><td>28%</td><td>Reserved Instance (1-year), right-size storage</td></tr><tr><td><strong>ElastiCache Redis</strong></td><td>$50</td><td>9%</td><td>Use smaller instance, enable auto-scaling</td></tr><tr><td><strong>S3 + CloudFront</strong></td><td>$30</td><td>6%</td><td>S3 lifecycle policies, CloudFront cache optimization</td></tr><tr><td><strong>CloudWatch + X-Ray</strong></td><td>$35</td><td>7%</td><td>Reduce log retention, use metric filters</td></tr><tr><td><strong>Route 53 + WAF</strong></td><td>$20</td><td>4%</td></td><td>N/A (fixed cost)</td></tr><tr><td><strong>Data Transfer</strong></td><td>$25</td><td>5%</td><td>Use CloudFront, enable compression</td></tr><tr><td><strong>Other (SES, SMS APIs)</strong></td><td>$25</td><td>4%</td><td>Optimize email/SMS volume</td></tr><tr><td><strong><strong>Total</strong></td><td><strong>$535/month</strong></td><td><strong>100%</strong></td><td><strong>Target: $375/month (30% reduction)</strong></td></tr></tbody></table></div></section>
+        <section id="strategies"><h2>3. Optimization Strategies</h2><div class="table-container"><table><thead><tr><th>Strategy</th><th>Implementation</th><th>Estimated Savings</th><th>Effort</th></tr></thead><tbody><tr><td><strong>Reserved Instances (1-year)</strong></td><td>Commit to RDS and EKS instances for 1 year. 40% discount over on-demand.</td><td>-$60/month</td><td>Low</td></tr><tr><td><strong>Spot Instances for Workers</strong></td><td>Celery worker pods on Spot instances (70% cheaper). Graceful handling for interruptions.</td><td>-$40/month</td><td>Medium</td></tr><tr><td><strong>Right-sizing</strong></td><td>Monitor actual CPU/memory usage. Downsize over-provisioned instances.</td><td>-$30/month</td><td>Low</td></tr><tr><td><strong>Auto-scaling</strong></td><td>Scale down to minimum during off-hours (nights, weekends). Scale up during business hours.</td><td>-$20/month</td><td>Medium</td></tr><tr><td><strong>S3 Lifecycle Policies</strong></td><td>Move old logs/exports to Glacier after 90 days. Delete after 1 year.</td><td>-$10/month</td><td>Low</td></tr><tr><td><strong>Log Retention Reduction</strong></td><td>Reduce CloudWatch log retention from 90 days to 30 days for non-critical logs.</td><td>-$15/month</td><td>Low</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>4. Cost Monitoring & Alerting</h2><div class="table-container"><table><thead><tr><th>Metric</th><th>Alert Threshold</th><th>Action</th></tr></thead><tbody><tr><td><strong>Monthly spend</strong></td><td>&gt;80% of monthly budget ($428)</td><td>Email to DevOps + Finance</td></tr><tr><td><strong>Daily spend spike</strong></td><td>&gt;2x average daily spend</td><td>Slack #engineering alert</td></tr><tr><td><strong>Unused resources</strong></td><td>Resources with 0 CPU/network for 7 days</td><td>Weekly report to DevOps for cleanup</td></tr><tr><td><strong>Orphaned EBS volumes</strong></td><td>Unattached EBS volumes &gt;7 days old</td><td>Auto-delete after 30 days</td></tr></tbody></table></div></section>
+        <section id="governance"><h2>5. Cost Governance</h2><ul><li><strong>Monthly cost review:</strong> DevOps + Finance review AWS Cost Explorer report. Identify top cost drivers and optimization opportunities.</li><li><strong>Budget per environment:</strong> Dev ($50/mo), Staging ($100/mo), Production ($535/mo). Alerts when 80% reached.</li><li><strong>Tagging policy:</strong> Every AWS resource tagged with <code>Environment</code>, <code>Team</code>, <code>Project=sikirat</code>. Untagged resources auto-terminated after 7 days.</li><li><strong>Approval process:</strong> Any new AWS service adoption requires DevOps + CTO approval with cost justification.</li></ul><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Goal:</strong> Maintain infrastructure cost below 15% of Monthly Recurring Revenue (MRR) at all times. As revenue grows, cost per user should decrease through economies of scale.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="blue-green-deployment.html" class="footer-link">â† Blue-Green</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

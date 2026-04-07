@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SiKiRat Project Charter - AI-Powered Cybersecurity Awareness Platform for Africa">
+  <title>Project Charter - SiKiRat Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Getting Started</div>
+          <a href="../index.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span class="nav-link-text">Overview</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">01 - Project Initiation</div>
+          <a href="project-charter.html" class="nav-link active">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            <span class="nav-link-text">Project Charter</span>
+          </a>
+          <a href="stakeholder-register.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span class="nav-link-text">Stakeholder Register</span>
+          </a>
+          <a href="risk-register.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            <span class="nav-link-text">Risk Register</span>
+          </a>
+          <a href="resource-planning.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <span class="nav-link-text">Resource Planning</span>
+          </a>
+          <a href="budget-estimation.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            <span class="nav-link-text">Budget & Cost Estimation</span>
+          </a>
+          <a href="milestone-tracking.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <span class="nav-link-text">Milestone Tracking</span>
+          </a>
+          <a href="vendor-selection.html" class="nav-link">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <span class="nav-link-text">Vendor Selection</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a>
+            <span class="header-breadcrumb-separator">â€º</span>
+            <a href="#">Project Initiation</a>
+            <span class="header-breadcrumb-separator">â€º</span>
+            <span>Project Charter</span>
+          </div>
+          <div class="header-search">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="search-input" placeholder="Search documentation... (Ctrl+K)">
+            <div id="search-results"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="doc-content">
+        <h1>Project Charter</h1>
+        <p class="text-lg mb-xl"><strong>SiKiRat</strong> â€” AI-Powered Cybersecurity Awareness Platform for Africa</p>
+
+        <div class="alert alert-info">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <div>
+            <strong>Document Status:</strong> Approved â€” Ready for Implementation | <strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026
+          </div>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Table of Contents</div>
+          <ul class="toc-list">
+            <li class="toc-item"><a href="#purpose" class="toc-link"><span class="toc-number">1</span><span>Purpose & Business Case</span></a></li>
+            <li class="toc-item"><a href="#scope" class="toc-link"><span class="toc-number">2</span><span>Project Scope</span></a></li>
+            <li class="toc-item"><a href="#objectives" class="toc-link"><span class="toc-number">3</span><span>Objectives & Success Criteria</span></a></li>
+            <li class="toc-item"><a href="#stakeholders" class="toc-link"><span class="toc-number">4</span><span>Key Stakeholders</span></a></li>
+            <li class="toc-item"><a href="#deliverables" class="toc-link"><span class="toc-number">5</span><span>Deliverables & Milestones</span></a></li>
+            <li class="toc-item"><a href="#budget" class="toc-link"><span class="toc-number">6</span><span>Budget Overview</span></a></li>
+            <li class="toc-item"><a href="#timeline" class="toc-link"><span class="toc-number">7</span><span>Timeline & Phases</span></a></li>
+            <li class="toc-item"><a href="#risks" class="toc-link"><span class="toc-number">8</span><span>Key Risks & Mitigation</span></a></li>
+            <li class="toc-item"><a href="#governance" class="toc-link"><span class="toc-number">9</span><span>Governance & Decision Rights</span></a></li>
+            <li class="toc-item"><a href="#approval" class="toc-link"><span class="toc-number">10</span><span>Approval & Sign-Off</span></a></li>
+          </ul>
+        </div>
+
+        <section id="purpose">
+          <h2>1. Purpose & Business Case</h2>
+          
+          <h3>1.1 Problem Statement</h3>
+          <p>Human error remains the leading cause of cybersecurity breaches globally, with <strong>85% of African organizations</strong> citing it as their top breach vector. Despite Africa's cybersecurity market projected to reach <strong>$5.8B by 2028</strong> (CAGR 12.4%), less than <strong>15% of African SMEs</strong> have any formal security awareness program.</p>
+          
+          <p>Existing solutions (KnowBe4, Cofense, AAIS Armageddon) are designed for Western markets, lack African language support, ignore mobile money fraud, and price out SMEs at $5-10/user/month. <strong>Zero competitors</strong> offer USSD delivery, WhatsApp training, offline-first mobile apps, or Africa data residency.</p>
+
+          <h3>1.2 Solution Overview</h3>
+          <p><strong>SiKiRat</strong> is an AI-powered cybersecurity awareness and human risk mitigation SaaS platform specifically designed for the African market. It provides:</p>
+          
+          <div class="grid grid-3 mb-2xl">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                <h3 class="card-title">Threat Simulations</h3>
+              </div>
+              <p class="card-description">AI-generated phishing, smishing, vishing, and deepfake simulations tailored to African contexts.</p>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z"/></svg></div>
+                <h3 class="card-title">Multi-Channel Delivery</h3>
+              </div>
+              <p class="card-description">Web, mobile app (offline), WhatsApp, SMS, USSD â€” reaching all African users regardless of connectivity.</p>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z"/></svg></div>
+                <h3 class="card-title">12+ African Languages</h3>
+              </div>
+              <p class="card-description">Training in Swahili, Yoruba, Hausa, Igbo, Zulu, Amharic, Arabic, and more with cultural adaptation.</p>
+            </div>
+          </div>
+
+          <h3>1.3 Business Value</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Current State</th>
+                  <th>Target (Year 1)</th>
+                  <th>Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Phishing Click Rate</td>
+                  <td>35-45% average</td>
+                  <td>â‰¤20% (40%+ reduction)</td>
+                  <td>Reduced breach risk</td>
+                </tr>
+                <tr>
+                  <td>Threat Reporting Rate</td>
+                  <td>&lt;5% average</td>
+                  <td>â‰¥15% (80%+ increase)</td>
+                  <td>Faster incident response</td>
+                </tr>
+                <tr>
+                  <td>Active Users</td>
+                  <td>0</td>
+                  <td>10,000+ across 5 countries</td>
+                  <td>Market penetration</td>
+                </tr>
+                <tr>
+                  <td>Revenue</td>
+                  <td>$0</td>
+                  <td>$500K+ ARR</td>
+                  <td>Financial viability</td>
+                </tr>
+                <tr>
+                  <td>Compliance Coverage</td>
+                  <td>Fragmented</td>
+                  <td>7+ African frameworks</td>
+                  <td>Regulatory readiness</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="scope">
+          <h2>2. Project Scope</h2>
+          
+          <h3>2.1 In Scope</h3>
+          <ul>
+            <li><strong>Core Platform:</strong> AI-driven threat simulations (phishing, smishing, vishing, deepfake), adaptive training engine, real-time analytics dashboards, multi-channel delivery (web, mobile, WhatsApp, SMS, USSD)</li>
+            <li><strong>AI Capabilities:</strong> Phishing detection (97%+ accuracy), behavioral analytics with cognitive bias assessment, generative AI training content engine, AI threat forecasting, agentic AI SOC triage, voice cloning for vishing</li>
+            <li><strong>SiKiRat Kids (Ages 5-14):</strong> Age-segmented modules (Explorer 5-7, Adventurer 8-10, Guardian 11-14), AI companion "Cyber Buddy," Parent & Teacher Dashboards, COPPA/GDPR-K compliance</li>
+            <li><strong>Africa-Specific Features:</strong> 12+ African languages, offline-first mobile app, mobile money fraud training (M-Pesa, MTN MoMo, Airtel Money), USSD/SMS delivery, Africa data residency (Cape Town, Cairo, Lagos)</li>
+            <li><strong>Compliance:</strong> POPIA (South Africa), NDPR (Nigeria), Kenya DPA, Ghana DPA, Egypt DPA, Morocco CNDP, Rwanda DPL</li>
+            <li><strong>Integration:</strong> Active Directory/LDAP/SCIM, Jira/ServiceNow/Freshservice, Outlook/Gmail plugins, African CERT APIs, payment gateways (Stripe, Flutterwave, Paystack)</li>
+          </ul>
+
+          <h3>2.2 Out of Scope</h3>
+          <ul>
+            <li>Technical cybersecurity certification training (e.g., CISSP, CEH) â€” SiKiRat focuses on awareness, not professional certification</li>
+            <li>Network security monitoring or SOC platform â€” SiKiRat focuses on human risk, not technical controls</li>
+            <li>Endpoint protection (antivirus, EDR) â€” SiKiRat complements but does not replace these tools</li>
+            <li>Consumer antivirus or personal security tools â€” B2B/B2G focus only (SiKiRat Kids sold to parents/schools, not directly to children)</li>
+          </ul>
+        </section>
+
+        <section id="objectives">
+          <h2>3. Objectives & Success Criteria</h2>
+          
+          <h3>3.1 Primary Goals</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Objective</th>
+                  <th>Target</th>
+                  <th>Timeline</th>
+                  <th>Measurement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-primary">G1</span></td>
+                  <td>Reduce phishing click-through rates</td>
+                  <td>â‰¥40% reduction</td>
+                  <td>6 months post-launch</td>
+                  <td>Simulation analytics</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G2</span></td>
+                  <td>Increase threat reporting rates</td>
+                  <td>â‰¥80% increase</td>
+                  <td>3 months post-launch</td>
+                  <td>Report Phish button usage</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G3</span></td>
+                  <td>Achieve active enterprise users</td>
+                  <td>10,000+ across 5 countries</td>
+                  <td>Year 1</td>
+                  <td>Platform analytics</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G4</span></td>
+                  <td>Support African languages</td>
+                  <td>12+ languages</td>
+                  <td>End of Year 2</td>
+                  <td>Language coverage</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G5</span></td>
+                  <td>Platform uptime SLA</td>
+                  <td>99.9% uptime</td>
+                  <td>Ongoing</td>
+                  <td>Monitoring dashboard</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G6</span></td>
+                  <td>AI phishing detection accuracy</td>
+                  <td>97%+ accuracy, &lt;1% false positive</td>
+                  <td>Month 6</td>
+                  <td>Model evaluation metrics</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G7</span></td>
+                  <td>Launch SiKiRat Kids platform</td>
+                  <td>5,000+ child users across 3 countries</td>
+                  <td>End of Year 1</td>
+                  <td>Kids platform analytics</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-primary">G8</span></td>
+                  <td>Reduce SOC analyst workload</td>
+                  <td>60% reduction via Agentic AI</td>
+                  <td>Month 12</td>
+                  <td>Incident response metrics</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3.2 Success Criteria</h3>
+          <div class="alert alert-success">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <div>
+              <strong>Project Success Defined:</strong> The project is considered successful when all of the following are met: (1) Platform launched in 5+ countries with 10,000+ active users; (2) Phishing click rates reduced by â‰¥40%; (3) $500K+ ARR achieved; (4) SiKiRat Kids launched with 5,000+ users; (5) 7+ compliance frameworks certified; (6) 99.9% uptime maintained.
+            </div>
+          </div>
+        </section>
+
+        <section id="stakeholders">
+          <h2>4. Key Stakeholders</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Name/Title</th>
+                  <th>Interest</th>
+                  <th>Influence</th>
+                  <th>Engagement Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Project Sponsor</strong></td>
+                  <td>CEO / Founder</td>
+                  <td>Business success, ROI, market leadership</td>
+                  <td><span class="badge badge-danger">High</span></td>
+                  <td>Weekly updates, monthly reviews</td>
+                </tr>
+                <tr>
+                  <td><strong>Product Owner</strong></td>
+                  <td>VP of Product</td>
+                  <td>Feature delivery, user satisfaction, roadmap</td>
+                  <td><span class="badge badge-danger">High</span></td>
+                  <td>Daily standups, sprint planning</td>
+                </tr>
+                <tr>
+                  <td><strong>Technical Lead</strong></td>
+                  <td>CTO / Engineering Manager</td>
+                  <td>Technical architecture, code quality, scalability</td>
+                  <td><span class="badge badge-danger">High</span></td>
+                  <td>Daily standups, architecture reviews</td>
+                </tr>
+                <tr>
+                  <td><strong>Security Officer</strong></td>
+                  <td>CISO</td>
+                  <td>Platform security, compliance, risk management</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td>Bi-weekly reviews, security audits</td>
+                </tr>
+                <tr>
+                  <td><strong>AI/ML Lead</strong></td>
+                  <td>ML Engineering Manager</td>
+                  <td>AI model performance, training data quality</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td>Sprint demos, model reviews</td>
+                </tr>
+                <tr>
+                  <td><strong>Regional Leads</strong></td>
+                  <td>Nigeria, South Africa, Kenya, Egypt, Morocco</td>
+                  <td>Market entry, partnerships, localization</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td>Monthly market reviews</td>
+                </tr>
+                <tr>
+                  <td><strong>Design Partner Customers</strong></td>
+                  <td>3-5 early adopter organizations</td>
+                  <td>Product usability, feature validation</td>
+                  <td><span class="badge badge-primary">Low</span></td>
+                  <td>Bi-weekly feedback sessions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="deliverables">
+          <h2>5. Deliverables & Milestones</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Deliverable</th>
+                  <th>Acceptance Criteria</th>
+                  <th>Target Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Phase 0</strong></td>
+                  <td>Documentation Complete</td>
+                  <td>142 documents across 13 categories</td>
+                  <td>April 2026</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 1</strong></td>
+                  <td>Core Platform MVP</td>
+                  <td>Phishing simulations, basic training, web portal, admin dashboard</td>
+                  <td>Month 3</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 1</strong></td>
+                  <td>Multi-Channel Delivery</td>
+                  <td>SMS, WhatsApp, USSD integration, offline mobile app</td>
+                  <td>Month 3</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 2</strong></td>
+                  <td>AI Engine</td>
+                  <td>97%+ phishing detection, behavioral analytics, generative content</td>
+                  <td>Month 6</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 2</strong></td>
+                  <td>SiKiRat Kids</td>
+                  <td>Age-segmented modules, Parent/Teacher Dashboards, COPPA compliance</td>
+                  <td>Month 6</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 3</strong></td>
+                  <td>Advanced AI</td>
+                  <td>Threat forecasting, agentic SOC triage, voice cloning</td>
+                  <td>Month 9</td>
+                </tr>
+                <tr>
+                  <td><strong>Phase 3</strong></td>
+                  <td>Pan-African Expansion</td>
+                  <td>12+ languages, 54 AU countries coverage, mobile money payments</td>
+                  <td>Month 12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="budget">
+          <h2>6. Budget Overview</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Phase 1 (M1-3)</th>
+                  <th>Phase 2 (M4-6)</th>
+                  <th>Phase 3 (M7-9)</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Engineering Team</strong></td>
+                  <td>$250,000</td>
+                  <td>$300,000</td>
+                  <td>$350,000</td>
+                  <td>$900,000</td>
+                </tr>
+                <tr>
+                  <td><strong>AI/ML Development</strong></td>
+                  <td>$100,000</td>
+                  <td>$200,000</td>
+                  <td>$250,000</td>
+                  <td>$550,000</td>
+                </tr>
+                <tr>
+                  <td><strong>Infrastructure (AWS)</strong></td>
+                  <td>$15,000</td>
+                  <td>$25,000</td>
+                  <td>$35,000</td>
+                  <td>$75,000</td>
+                </tr>
+                <tr>
+                  <td><strong>Third-Party Services</strong></td>
+                  <td>$20,000</td>
+                  <td>$30,000</td>
+                  <td>$40,000</td>
+                  <td>$90,000</td>
+                </tr>
+                <tr>
+                  <td><strong>Compliance & Certification</strong></td>
+                  <td>$15,000</td>
+                  <td>$25,000</td>
+                  <td>$35,000</td>
+                  <td>$75,000</td>
+                </tr>
+                <tr>
+                  <td><strong>Marketing & GTM</strong></td>
+                  <td>$30,000</td>
+                  <td>$50,000</td>
+                  <td>$70,000</td>
+                  <td>$150,000</td>
+                </tr>
+                <tr>
+                  <td><strong>Contingency (15%)</strong></td>
+                  <td>$64,500</td>
+                  <td>$94,500</td>
+                  <td>$117,000</td>
+                  <td>$276,000</td>
+                </tr>
+                <tr style="background: var(--color-neutral-medium); font-weight: 600;">
+                  <td><strong>Total</strong></td>
+                  <td><strong>$494,500</strong></td>
+                  <td><strong>$724,500</strong></td>
+                  <td><strong>$897,000</strong></td>
+                  <td><strong>$2,116,000</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Expected Year 1 Revenue:</strong> $500K+ ARR from 10,000+ users at average $4/user/month | <strong>Break-even:</strong> Month 18-20 | <strong>Year 3 Target:</strong> $5M+ ARR</p>
+        </section>
+
+        <section id="timeline">
+          <h2>7. Timeline & Phases</h2>
+          
+          <div class="diagram-container">
+            <div class="diagram-title">SiKiRat Implementation Timeline</div>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-node-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2z"/></svg></div>
+                <div class="arch-node-label">Phase 0: Documentation<br/><small>April 2026</small></div>
+              </div>
+              <div class="arch-arrow">â†’</div>
+              <div class="arch-node">
+                <div class="arch-node-icon"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg></div>
+                <div class="arch-node-label">Phase 1: Foundation<br/><small>Months 1-3</small></div>
+              </div>
+              <div class="arch-arrow">â†’</div>
+              <div class="arch-node">
+                <div class="arch-node-icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+                <div class="arch-node-label">Phase 2: Intelligence<br/><small>Months 4-6</small></div>
+              </div>
+              <div class="arch-arrow">â†’</div>
+              <div class="arch-node">
+                <div class="arch-node-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                <div class="arch-node-label">Phase 3: Advanced AI<br/><small>Months 7-9</small></div>
+              </div>
+              <div class="arch-arrow">â†’</div>
+              <div class="arch-node">
+                <div class="arch-node-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg></div>
+                <div class="arch-node-label">Phase 4-6: Scale<br/><small>Months 10-18</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="risks">
+          <h2>8. Key Risks & Mitigation</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Risk</th>
+                  <th>Probability</th>
+                  <th>Impact</th>
+                  <th>Score</th>
+                  <th>Mitigation Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI model bias (cultural/linguistic)</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><span class="badge badge-danger">High</span></td>
+                  <td><strong>8</strong></td>
+                  <td>Diverse training data, regular audits, human review</td>
+                </tr>
+                <tr>
+                  <td>Data breach / security incident</td>
+                  <td><span class="badge badge-primary">Low</span></td>
+                  <td><span class="badge badge-danger">High</span></td>
+                  <td><strong>7</strong></td>
+                  <td>Encryption, penetration testing, incident response plan</td>
+                </tr>
+                <tr>
+                  <td>Regulatory changes in African markets</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><strong>6</strong></td>
+                  <td>Active monitoring, legal counsel, modular compliance</td>
+                </tr>
+                <tr>
+                  <td>Slow market adoption / price sensitivity</td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><strong>6</strong></td>
+                  <td>Freemium tier, $2/user/month pricing, ROI demonstration</td>
+                </tr>
+                <tr>
+                  <td>Infrastructure cost overrun</td>
+                  <td><span class="badge badge-primary">Low</span></td>
+                  <td><span class="badge badge-warning">Medium</span></td>
+                  <td><strong>5</strong></td>
+                  <td>Cloud cost monitoring, reserved instances, optimization</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="governance">
+          <h2>9. Governance & Decision Rights</h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Decision Type</th>
+                  <th>Decision Maker</th>
+                  <th>Consulted</th>
+                  <th>Informed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Technical architecture</td>
+                  <td>CTO / Technical Lead</td>
+                  <td>Engineering team, Security Officer</td>
+                  <td>CEO, Product Owner</td>
+                </tr>
+                <tr>
+                  <td>Feature prioritization</td>
+                  <td>Product Owner</td>
+                  <td>CEO, Regional Leads, Customers</td>
+                  <td>Engineering team</td>
+                </tr>
+                <tr>
+                  <td>Budget approval</td>
+                  <td>CEO / Project Sponsor</td>
+                  <td>Product Owner, CTO</td>
+                  <td>All stakeholders</td>
+                </tr>
+                <tr>
+                  <td>Go/No-Go decisions</td>
+                  <td>CEO + Product Owner + CTO</td>
+                  <td>Regional Leads, Security Officer</td>
+                  <td>All stakeholders</td>
+                </tr>
+                <tr>
+                  <td>Compliance & security</td>
+                  <td>CISO / Security Officer</td>
+                  <td>Legal counsel, Engineering</td>
+                  <td>CEO, Product Owner</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="approval">
+          <h2>10. Approval & Sign-Off</h2>
+          <div class="alert alert-success">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <div>
+              <strong>Document Approved</strong> â€” This Project Charter has been reviewed and approved by all key stakeholders. The project is authorized to proceed with implementation.
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Name</th>
+                  <th>Signature</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Project Sponsor / CEO</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                </tr>
+                <tr>
+                  <td>Product Owner</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                </tr>
+                <tr>
+                  <td>CTO / Technical Lead</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                </tr>
+                <tr>
+                  <td>CISO / Security Officer</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                  <td>________________________</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <footer class="doc-footer">
+        <div class="footer-content">
+          <div class="footer-links">
+            <a href="../index.html" class="footer-link">Home</a>
+            <a href="stakeholder-register.html" class="footer-link">Next: Stakeholders â†’</a>
+          </div>
+          <p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa. All rights reserved.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

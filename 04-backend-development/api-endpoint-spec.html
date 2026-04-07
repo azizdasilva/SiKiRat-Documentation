@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Endpoint Specification - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>API Endpoint Specification</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Endpoint Specification</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Style:</strong> RESTful, JSON:API-inspired</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#conventions" class="toc-link"><span class="toc-number">1</span><span>API Conventions</span></a></li><li class="toc-item"><a href="#auth" class="toc-link"><span class="toc-number">2</span><span>Authentication Endpoints</span></a></li><li class="toc-item"><a href="#users" class="toc-link"><span class="toc-number">3</span><span>User Management</span></a></li><li class="toc-item"><a href="#campaigns" class="toc-link"><span class="toc-number">4</span><span>Campaigns & Simulations</span></a></li><li class="toc-item"><a href="#analytics" class="toc-link"><span class="toc-number">5</span><span>Analytics & Reports</span></a></li><li class="toc-item"><a href="#response" class="toc-link"><span class="toc-number">6</span><span>Standard Response Format</span></a></li></ul></div>
+        <section id="conventions"><h2>1. API Conventions</h2><div class="table-container"><table><thead><tr><th>Convention</th><th>Standard</th><th>Example</th></tr></thead><tbody><tr><td><strong>Base URL</strong></td><td><code>/api/v1/</code></td><td><code>https://api.sikirat.com/api/v1/</code></td></tr><tr><td><strong>Versioning</strong></td><td>URL-based, 12-month deprecation</td><td><code>/api/v1/</code>, <code>/api/v2/</code> (future)</td></tr><tr><td><strong>Authentication</strong></td><td>Bearer JWT in Authorization header</td><td><code>Authorization: Bearer &lt;token&gt;</code></td></tr><tr><td><strong>Content Type</strong></td><td>application/json</td><td>All requests and responses are JSON</td></tr><tr><td><strong>Date Format</strong></td><td>ISO 8601 UTC</td><td><code>2026-04-06T10:00:00Z</code></td></tr><tr><td><strong>IDs</strong></td><td>UUID v4</td><td><code>550e8400-e29b-41d4-a716-446655440000</code></td></tr><tr><td><strong>Pagination</strong></td><td>Cursor-based (after/before)</td><td><code>?limit=20&after=cursor_token</code></td></tr><tr><td><strong>Error Codes</strong></td><td>HTTP status + application code</td><td><code>401 UNAUTHORIZED</code> + <code>"AUTH_001"</code></td></tr></tbody></table></div></section>
+        <section id="auth"><h2>2. Authentication Endpoints</h2><div class="table-container"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr></thead><tbody><tr><td><code>POST</code></td><td><code>/api/v1/auth/login</code></td><td>Authenticate user, return access + refresh tokens</td><td>No</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/register</code></td><td>Create new user account (admin creates org users)</td><td>No</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/refresh</code></td><td>Refresh access token using refresh token</td><td>Refresh token</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/logout</code></td><td>Invalidate refresh token (blacklist in Redis)</td><td>Refresh token</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/forgot-password</code></td><td>Send password reset email</td><td>No</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/reset-password</code></td><td>Reset password with token</td><td>Reset token</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/mfa/setup</code></td><td>Initialize MFA (TOTP)</td><td>Access token</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/auth/mfa/verify</code></td><td>Verify MFA code during login</td><td>Session token</td></tr></tbody></table></div></section>
+        <section id="users"><h2>3. User Management Endpoints</h2><div class="table-container"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Role Required</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/v1/users</code></td><td>List users (paginated, filtered, searchable)</td><td>admin+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/users/{id}</code></td><td>Get user details</td><td>admin+ or self</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/users</code></td><td>Create user (with role assignment)</td><td>admin+</td></tr><tr><td><code>PATCH</code></td><td><code>/api/v1/users/{id}</code></td><td>Update user profile, role, department</td><td>admin+ or self</td></tr><tr><td><code>DELETE</code></td><td><code>/api/v1/users/{id}</code></td><td>Soft delete user (deactivate)</td><td>admin+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/users/bulk-import</code></td><td>Bulk upload users via CSV/Excel</td><td>admin+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/users/me</code></td><td>Get current user profile</td><td>Any authenticated</td></tr><tr><td><code>PATCH</code></td><td><code>/api/v1/users/me/preferences</code></td><td>Update notification/language preferences</td><td>Any authenticated</td></tr></tbody></table></div></section>
+        <section id="campaigns"><h2>4. Campaigns & Simulations</h2><div class="table-container"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Role Required</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/v1/campaigns</code></td><td>List campaigns (filtered by status, type, date)</td><td>manager+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/campaigns</code></td><td>Create new campaign (phishing/smishing/vishing)</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/campaigns/{id}</code></td><td>Get campaign details + results summary</td><td>manager+</td></tr><tr><td><code>PATCH</code></td><td><code>/api/v1/campaigns/{id}</code></td><td>Update campaign (schedule, targets, templates)</td><td>manager+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/campaigns/{id}/launch</code></td><td>Launch campaign immediately</td><td>manager+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/campaigns/{id}/pause</code></td><td>Pause active campaign</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/campaigns/{id}/results</code></td><td>Get detailed campaign results (per-user)</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/templates</code></td><td>List simulation templates (filter by type, language, difficulty)</td><td>manager+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/templates</code></td><td>Create custom template</td><td>admin+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/simulations/{id}/report</code></td><td>Report phish (from user plugin/app)</td><td>Any user</td></tr></tbody></table></div></section>
+        <section id="analytics"><h2>5. Analytics & Reports</h2><div class="table-container"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Role Required</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/v1/analytics/dashboard</code></td><td>Dashboard overview (risk score, click rate, reporting rate)</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/analytics/risk-trends</code></td><td>Risk score trends over time (daily/weekly/monthly)</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/analytics/department</code></td><td>Department-level risk comparison</td><td>manager+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/analytics/roi</code></td><td>ROI calculation (pre/post training comparison)</td><td>admin+</td></tr><tr><td><code>POST</code></td><td><code>/api/v1/reports/generate</code></td><td>Generate compliance report (POPIA, NDPR, etc.)</td><td>admin+</td></tr><tr><td><code>GET</code></td><td><code>/api/v1/reports/{id}/download</code></td><td>Download generated report (PDF, CSV)</td><td>admin+</td></tr></tbody></table></div></section>
+        <section id="response"><h2>6. Standard Response Format</h2><h4>Success Response:</h4><pre><code class="language-json">{
+  "success": true,
+  "data": { /* response payload */ },
+  "meta": {
+    "page": 1,
+    "limit": 20,
+    "total": 150,
+    "has_next": true,
+    "next_cursor": "eyJpZCI6MTUwfQ=="
+  }
+}</code></pre><h4>Error Response:</h4><pre><code class="language-json">{
+  "success": false,
+  "error": {
+    "code": "AUTH_001",
+    "message": "Invalid or expired access token",
+    "details": { /* optional field-level errors */ }
+  }
+}</code></pre></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="../03-frontend-development/offline-first-strategy.html" class="footer-link">â† Offline Strategy</a><a href="auth-flows.html" class="footer-link">Auth Flows â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

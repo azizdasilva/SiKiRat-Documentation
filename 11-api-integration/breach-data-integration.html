@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breach Data Source Integration - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+          <a href="email-plugins.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Plugins</span></a>
+          <a href="breach-data-integration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg><span class="nav-link-text">Breach Data Sources</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>Breach Data Sources</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Breach Data Source Integration</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Sources:</strong> Have I Been Pwned, DeHashed, Dark Web Feeds</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Breach Monitoring Overview</span></a></li><li class="toc-item"><a href="#sources" class="toc-link"><span class="toc-number">2</span><span>Data Sources</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">3</span><span>Monitoring Workflow</span></a></li><li class="toc-item"><a href="#alerts" class="toc-link"><span class="toc-number">4</span><td>Alert & Response</td></tr></thead><tbody><tr><td><strong>Have I Been Pwned</strong></td><td>700M+ breached accounts, 15B+ breached records</td><td>API key ($3.50/mo)</td><td>Domain monitoring for customer email domains</td></tr><tr><td><strong>DeHashed</strong></td><td>Multi-source breach data, dark web mentions</td><td>Subscription ($99-999/mo)</td><td>Real-time alerts for exposed credentials</td></tr><tr><td><strong>Dark Web Feeds</strong></td><td>Threat intelligence feeds from dark web monitoring</td><td>Threat intelligence provider (custom)</td><td>Proactive threat alerts, credential exposure detection</td></tr><tr><td><strong>Paste Sites</strong></td><td>Public paste sites (Pastebin, Ghostbin, etc.)</td><td>Web scraping + API</td><td>Monitor for customer data exposure</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>3. Monitoring Workflow</h2><div class="diagram-container"><div class="diagram-title">Breach Monitoring Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Breach data ingested<br/>from multiple sources<br/>(HIBP, DeHashed, dark web)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Cross-reference<br/>with customer tenant<br/>email domains</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Match found?<br/>Yes â†’ generate alert<br/>No â†’ continue monitoring</div></div><div class="arch-arrow">â†’ Yes â†’</div><div class="arch-node" style="border-color:var(--color-danger)"><div class="arch-node-label">Alert admin +<br/>affected users<br/>Force password reset</div></div></div></div></section>
+        <section id="alerts"><h2>4. Alert & Response</h2><div class="table-container"><table><thead><tr><th>Severity</th><th>Trigger</th><td>Response</td><td>SLA</td></tr></thead><tbody><tr><td><span class="badge badge-danger">Critical</span></td><td>Admin credentials found in breach</td><td>Immediate forced password reset. Admin notified. Incident created.</td><td>15 minutes</td></tr><tr><td><span class="badge badge-warning">High</span></td><td>10+ user credentials found in breach</td><td>Notify admin. Offer forced password reset for affected users.</td><td>1 hour</td></tr><tr><td><span class="badge badge-primary">Medium</span></td><td>1-9 user credentials found in breach</td><td>Notify affected users directly. Recommend password change.</td><td>4 hours</td></tr><tr><td><span class="badge badge-success">Low</span></td><td>Email addresses found (no credentials)</td><td>Include in weekly breach summary report to admin.</td><td>24 hours</td></tr></tbody></table></div></section>
+        <section id="privacy"><h2>5. Privacy & Compliance</h2><ul><li><strong>Data minimization:</strong> Only email domains and hashes are checked. No full credentials stored.</li><li><strong>Consent:</strong> Tenant admin consents to breach monitoring during onboarding.</li><li><strong>Retention:</strong> Breach match records retained for 90 days, then deleted.</li><li><strong>Notification:</strong> Affected users notified within SLA. Admin receives aggregate breach summary.</li></ul><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Important:</strong> SiKiRat does NOT store breached passwords or sensitive data. We only store the fact that a particular email was found in a breach, which breach, and when. All breach data is processed in memory and not persisted beyond the monitoring cycle.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="email-plugins.html" class="footer-link">â† Email Plugins</a><a href="../12-documentation-training/developer-onboarding.html" class="footer-link">Developer Onboarding â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Schema Design - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+          <a href="database-schema-design.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg><span class="nav-link-text">Database Schema Design</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Database Schema Design</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Database Schema Design (PostgreSQL 16+)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Database:</strong> PostgreSQL 16+ with UUID v4 primary keys</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Schema Overview</span></a></li><li class="toc-item"><a href="#core" class="toc-link"><span class="toc-number">2</span><td>Core Tables</td></tr></thead><tbody><tr><td><strong>Primary Keys</strong></td><td>UUID v4 (<code>gen_random_uuid()</code>)</td><td>Globally unique, non-sequential, secure</td></tr><tr><td><strong>Tenant Isolation</strong></td><td><code>tenant_id UUID</code> on every table</td><td>Row-level multi-tenancy with partial indexes</td></tr><tr><td><strong>Soft Deletes</strong></td><td><code>deleted_at TIMESTAMPTZ</code></td><td>Logical deletion with partial indexes for active records</td></tr><tr><td><strong>Audit Columns</strong></td><td><code>created_at</code>, <code>updated_at</code>, <code>created_by</code>, <code>updated_by</code></td><td>Automatic via database triggers</td></tr><tr><td><strong>JSONB Columns</strong></td><td>Flexible metadata, configuration, custom fields</td><td>Indexed with GIN for fast queries</td></tr></tbody></table></div></section>
+        <section id="core"><h2>2. Core Tables</h2><div class="table-container"><table><thead><tr><th>Table</th><td>Key Columns</td><td>Relationships</td></tr></thead><tbody><tr><td><code>tenants</code></td><td>id, name, subdomain, plan, settings (JSONB), created_at, deleted_at</td><td>1:N users, 1:N campaigns</td></tr><tr><td><code>users</code></td><td>id, tenant_id, email, password_hash, role, department, risk_score, created_at, deleted_at</td><td>N:1 tenants, 1:N simulations, 1:N training_records</td></tr><tr><td><code>campaigns</code></td><td>id, tenant_id, name, type (phishing/smishing/vishing), status, schedule (JSONB), created_at</td><td>N:1 tenants, 1:N simulation_results</td></tr><tr><td><code>simulation_results</code></td><td>id, tenant_id, campaign_id, user_id, action (clicked/reported/ignored), timestamp, risk_delta</td><td>N:1 campaigns, N:1 users. Partitioned by month.</td></tr><tr><td><code>training_records</code></td><td>id, tenant_id, user_id, module_id, score, completed_at, certificate_url</td><td>N:1 users, N:1 training_modules</td></tr><tr><td><code>audit_logs</code></td><td>id, tenant_id, actor_id, action, target, details (JSONB), ip_address, timestamp</td><td>Partitioned by month. Append-only.</td></tr></tbody></table></div></section>
+        <section id="partitioning"><h2>3. Table Partitioning</h2><p>High-volume tables are partitioned by month for performance:</p><pre><code class="language-sql">-- Partitioned simulation_results table
+CREATE TABLE simulation_results (
+    id UUID DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id),
+    campaign_id UUID NOT NULL REFERENCES campaigns(id),
+    user_id UUID NOT NULL REFERENCES users(id),
+    action VARCHAR(20) NOT NULL,
+    timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    risk_delta INTEGER
+) PARTITION BY RANGE (timestamp);
+
+-- Monthly partitions
+CREATE TABLE simulation_results_2026_01 PARTITION OF simulation_results
+    FOR VALUES FROM ('2026-01-01') TO ('2026-02-01');
+CREATE TABLE simulation_results_2026_02 PARTITION OF simulation_results
+    FOR VALUES FROM ('2026-02-01') TO ('2026-03-01');
+-- Auto-create future partitions via pg_partman extension</code></pre></section>
+        <section id="indexes"><h2>4. Index Strategy</h2><div class="table-container"><table><thead><tr><th>Index Type</th><td>Use Case</td><td>Example</td></tr></thead><tbody><tr><td><strong>B-tree (default)</strong></td><td>Equality and range queries on single columns</td><td><code>CREATE INDEX idx_users_tenant ON users(tenant_id)</code></td></tr><tr><td><strong>Composite B-tree</strong></td><td>Multi-column queries with tenant scoping</td><td><code>CREATE INDEX idx_campaigns_tenant_status ON campaigns(tenant_id, status)</code></td></tr><tr><td><strong>Partial index</strong></td><td>Queries on active (non-deleted) records only</td><td><code>CREATE INDEX idx_users_active ON users(tenant_id, email) WHERE deleted_at IS NULL</code></td></tr><tr><td><strong>GIN index</strong></td><td>JSONB column queries</td><td><code>CREATE INDEX idx_tenants_settings ON tenants USING GIN(settings)</code></td></tr></tbody></table></div></section>
+        <section id="constraints"><h2>5. Constraints & Data Integrity</h2><ul><li><strong>NOT NULL:</strong> All required fields. <code>tenant_id</code> is NOT NULL on every table.</li><li><strong>Foreign Keys:</strong> All relationships enforced at database level. <code>ON DELETE RESTRICT</code> for critical relationships.</li><li><strong>Check Constraints:</strong> <code>risk_score</code> between 0-100. <code>action</code> in valid enum values.</li><li><strong>Unique Constraints:</strong> <code>(tenant_id, email)</code> unique on users (active only). <code>subdomain</code> unique on tenants.</li></ul><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Full Schema:</strong> The complete database schema with all tables, indexes, constraints, and partitions is documented in <code>TECHNICAL/02_Database_Schema_Design.md</code>. This document provides a high-level overview of the schema design principles.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="api-versioning.html" class="footer-link">â† API Versioning</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

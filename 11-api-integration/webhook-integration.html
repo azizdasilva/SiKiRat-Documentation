@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webhook Integration Guide - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+          <a href="email-plugins.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Plugins</span></a>
+          <a href="breach-data-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Breach Data Sources</span></a>
+          <a href="threat-intelligence-api.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Intelligence API</span></a>
+          <a href="payment-gateway-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="nav-link-text">Payment Gateways</span></a>
+          <a href="soc-siem-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">SOC & SIEM Integration</span></a>
+          <a href="slack-teams-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Slack & Teams</span></a>
+          <a href="webhook-integration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span class="nav-link-text">Webhook Integration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>Webhook Integration</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Webhook Integration Guide</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Protocol:</strong> HTTPS POST with HMAC signature</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Webhook Overview</span></a></li><li class="toc-item"><a href="#events" class="toc-link"><span class="toc-number">2</span><span>Webhook Events</span></a></li><li class="toc-item"><a href="#setup" class="toc-link"><span class="toc-number">3</span><span>Setup & Configuration</span></a></li><li class="toc-item"><a href="#security" class="toc-link"><span class="toc-number">4</span><span>Security & Verification</span></a></li><li class="toc-item"><a href="#retry" class="toc-link"><span class="toc-number">5</span><span>Retry & Error Handling</span></a></li></ul></div>
+        <section id="overview"><h2>1. Webhook Overview</h2><p>SiKiRat webhooks allow external systems to receive real-time notifications when events occur in the platform. This enables custom integrations, automated workflows, and real-time dashboards.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">20+</h3><p>Webhook Event Types</p></div><div class="card text-center"><h3 class="text-accent">&lt;5s</h3><p>Delivery Latency (p95)</p></div><div class="card text-center"><h3 class="text-accent">HMAC</h3><p>Signature Verification</p></div></div></section>
+        <section id="events"><h2>2. Webhook Events</h2><div class="table-container"><table><thead><tr><th>Event Type</th><td>Trigger</td><td>Payload</td></tr></thead><tbody><tr><td><code>campaign.launched</code></td><td>New simulation campaign launched</td><td>Campaign ID, type, target count, scheduled time</td></tr><tr><td><code>simulation.completed</code></td><td>User completes a simulation (clicks, reports, ignores)</td><td>User ID, campaign ID, action taken, risk score delta</td></tr><tr><td><code>training.completed</code></td><td>User completes a training module</td><td>User ID, module ID, score, time spent</td></tr><tr><td><code>user.risk_score_changed</code></td><td>User risk score changes by &gt;10 points</td><td>User ID, old score, new score, trend direction</td></tr><tr><td><code>breach.detected</code></td><td>Customer email found in data breach</td><td>Breach source, affected email count, severity</td></tr><tr><td><code>phish.reported</code></td><td>User reports suspicious email via plugin/app</td><td>Report ID, user ID, email metadata, AI risk score</td></tr><tr><td><code>payment.received</code></td><td>Subscription payment processed successfully</td><td>Tenant ID, amount, plan, payment method</td></tr><tr><td><code>payment.failed</code></td><td>Subscription payment failed</td><td>Tenant ID, amount, failure reason, retry count</td></tr></tbody></table></div></section>
+        <section id="setup"><h2>3. Setup & Configuration</h2><p>Admins configure webhooks from the SiKiRat dashboard:</p><div class="table-container"><table><thead><tr><th>Setting</th><td>Description</td><td>Example</td></tr></thead><tbody><tr><td><strong>Endpoint URL</strong></td><td>HTTPS URL that receives webhook POST requests</td><td><code>https://your-server.com/webhooks/sikirat</code></td></tr><tr><td><strong>Secret Key</strong></td><td>Used to sign webhook payloads (HMAC-SHA256)</td><td><code>whsec_abc123def456...</code></td></tr><tr><td><strong>Event Filters</strong></td><td>Select which events to receive (subscribe to specific events)</td><td><code>["simulation.completed", "phish.reported"]</code></td></tr><tr><td><strong>Retry Policy</strong></td><td>Number of retries on failure, backoff strategy</td><td>3 retries, exponential backoff</td></tr></tbody></table></div></section>
+        <section id="security"><h2>4. Security & Verification</h2><p>Every webhook includes an HMAC signature for verification:</p><pre><code class="language-python"># Example webhook verification (Python/Flask)
+import hmac
+import hashlib
+
+def verify_webhook(payload, signature, secret):
+    """Verify webhook signature to ensure it's from SiKiRat."""
+    expected = hmac.new(
+        secret.encode('utf-8'),
+        payload.encode('utf-8'),
+        hashlib.sha256
+    ).hexdigest()
+    
+    return hmac.compare_digest(expected, signature)
+
+# In your webhook handler:
+@app.route('/webhooks/sikirat', methods=['POST'])
+def handle_webhook():
+    payload = request.get_data(as_text=True)
+    signature = request.headers.get('X-Sikirat-Signature')
+    
+    if not verify_webhook(payload, signature, WEBHOOK_SECRET):
+        return jsonify({'error': 'Invalid signature'}), 401
+    
+    event = request.json
+    # Process event...
+    return jsonify({'status': 'received'}), 200</code></pre></section>
+        <section id="retry"><h2>5. Retry & Error Handling</h2><div class="table-container"><table><thead><tr><th>HTTP Status</th><td>SiKiRat Behavior</td></tr></thead><tbody><tr><td><code>2xx</code></td><td>Success. No retry needed.</td></tr><tr><td><code>4xx</code></td><td>Client error. No retry (fix your endpoint).</td></tr><tr><td><code>5xx</code></td><td>Server error. Retry up to 3 times with exponential backoff (1min, 5min, 15min).</td></tr><tr><td><strong>Timeout (&gt;30s)</strong></td><td>Treated as 5xx. Retry up to 3 times.</td></tr><tr><td><strong>All retries failed</strong></td><td>Webhook marked as failed. Admin notified via email. Manual retry available in dashboard.</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Best Practice:</strong> Always respond with <code>200 OK</code> immediately, then process the webhook asynchronously. This prevents timeouts and ensures reliable delivery. SiKiRat webhooks are delivered at least once â€” design your endpoint to be idempotent.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="slack-teams-integration.html" class="footer-link">â† Slack & Teams</a><a href="../12-documentation-training/developer-onboarding.html" class="footer-link">Developer Onboarding â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

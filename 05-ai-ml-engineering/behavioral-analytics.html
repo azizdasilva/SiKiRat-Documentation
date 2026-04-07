@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behavioral Analytics Engine - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+          <a href="phishing-detection-engine.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Phishing Detection Engine</span></a>
+          <a href="behavioral-analytics.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg><span class="nav-link-text">Behavioral Analytics</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>Behavioral Analytics</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Behavioral Analytics Engine</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Models:</strong> XGBoost + Random Forest + Rules Engine</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Behavioral Analytics Overview</span></a></li><li class="toc-item"><a href="#risk-score" class="toc-link"><span class="toc-number">2</span><td>Risk Score Calculation</td></tr></thead><tbody><tr><td><strong>Simulation Performance</strong></td><td>Click rate, reporting rate, time-to-action, repeat failures</td><td>35%</td></tr><tr><td><strong>Training Engagement</strong></td><td>Module completion rate, time spent, quiz scores, re-takes</td><td>25%</td></tr><tr><td><strong>Cognitive Bias Assessment</strong></td><td>Urgency bias, authority bias, reciprocity bias, social proof bias</td><td>20%</td></tr><tr><td><strong>Contextual Factors</strong></td><td>Role, department, tenure, prior incidents, geographic region</td><td>20%</td></tr></tbody></table></div></section>
+        <section id="risk-score"><h2>2. Risk Score Calculation</h2><p>User risk score (0-100) is calculated using an ensemble model:</p><pre><code class="language-python"># app/services/behavioral/risk_scorer.py
+import xgboost as xgb
+from sklearn.ensemble import RandomForestClassifier
+
+class UserRiskScorer:
+    def __init__(self):
+        self.xgb_model = xgb.XGBClassifier()
+        self.rf_model = RandomForestClassifier()
+        self.rules_engine = BiasRulesEngine()
+        
+    def calculate_risk_score(self, user_data):
+        """Calculate user risk score from 0 (lowest) to 100 (highest)."""
+        # Extract features
+        features = self.extract_features(user_data)
+        
+        # Ensemble prediction
+        xgb_pred = self.xgb_model.predict_proba([features])[0]
+        rf_pred = self.rf_model.predict_proba([features])[0]
+        
+        # Weighted ensemble (XGBoost 60%, RF 40%)
+        ensemble_score = 0.6 * xgb_pred[1] + 0.4 * rf_pred[1]
+        
+        # Apply rules engine adjustments
+        bias_adjustments = self.rules_engine.evaluate(user_data.biases)
+        
+        # Final score (0-100)
+        final_score = min(100, max(0, ensemble_score * 100 + bias_adjustments))
+        
+        return {
+            'risk_score': round(final_score, 1),
+            'risk_level': self.categorize_risk(final_score),
+            'factors': self.explain_factors(features, bias_adjustments),
+            'trend': self.calculate_trend(user_data.historical_scores),
+            'recommended_interventions': self.recommend_interventions(final_score, user_data)
+        }</code></pre></section>
+        <section id="bias"><h2>3. Cognitive Bias Assessment</h2><p>Interactive assessments measure susceptibility to social engineering biases:</p><div class="table-container"><table><thead><tr><th>Bias</th><td>Assessment Method</td><td>Example Scenario</td></tr></thead><tbody><tr><td><strong>Urgency Bias</strong></td><td>Present time-pressured messages, measure click speed</td><td>"Your M-Pesa account will be suspended in 1 hour. Click here to verify."</td></tr><tr><td><strong>Authority Bias</strong></td><td>Present messages from authority figures, measure compliance</td><td>"CEO requests urgent wire transfer. Do not discuss with anyone."</td></tr><tr><td><strong>Reciprocity Bias</strong></td><td>Offer something first, then request sensitive information</td><td>"You've won a free gift! Enter your password to claim."</td></tr><tr><td><strong>Social Proof Bias</strong></td><td>Show what "others" did, measure conformity</td><td>"85% of employees have already verified their accounts."</td></tr></tbody></table></div></section>
+        <section id="predictive"><h2>4. Predictive Risk Modeling</h2><p>The engine predicts which users are most likely to fall for future simulations:</p><div class="table-container"><table><thead><tr><th>Prediction</th><td>Model</td><td>Accuracy Target</td><td>Use Case</td></tr></thead><tbody><tr><td><strong>Next-simulation failure probability</strong></td><td>XGBoost classifier</td><td>â‰¥85%</td><td>Pre-emptive training assignment</td></tr><tr><td><strong>Time-to-next-failure</strong></td><td>Survival analysis</td><td>Â±3 days</td><td>Optimal training scheduling</td></tr><tr><td><strong>Department-level risk trend</strong></td><td>Time series forecasting</td><td>â‰¥80%</td><td>Resource allocation, targeted interventions</td></tr></tbody></table></div></section>
+        <section id="interventions"><h2>5. Just-in-Time Interventions</h2><p>When the model detects elevated risk, it triggers personalized interventions:</p><div class="table-container"><table><thead><tr><th>Risk Level</th><td>Intervention</td><td>Timing</td></tr></thead><tbody><tr><td><span class="badge badge-success">Low (0-30)</span></td><td>Monthly refresher training, positive reinforcement</td><td>Scheduled</td></tr><tr><td><span class="badge badge-primary">Medium (31-60)</span></td><td>Targeted micro-learning based on specific weakness</td><td>Within 24 hours of detection</td></tr><tr><td><span class="badge badge-warning">High (61-80)</span></td><td>Mandatory training module + manager notification</td><td>Immediate</td></tr><tr><td><span class="badge badge-danger">Critical (81-100)</span></td><td>1-on-1 coaching session, restricted access until training completed</td><td>Immediate + escalation</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Competitive Advantage:</strong> No African competitor offers behavioral science-based risk scoring. SiKiRat measures actual behavior change, not just training completion. This is a key differentiator in sales conversations with enterprise customers.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="phishing-detection-engine.html" class="footer-link">â† Phishing Detection</a><a href="../06-security-compliance/threat-model.html" class="footer-link">Threat Model â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

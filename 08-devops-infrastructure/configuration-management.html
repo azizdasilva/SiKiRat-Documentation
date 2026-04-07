@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration Management - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+          <a href="cloud-cost-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Cloud Cost Optimization</span></a>
+          <a href="ssl-tls-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">SSL/TLS Management</span></a>
+          <a href="log-aggregation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Log Aggregation</span></a>
+          <a href="multi-cloud-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span class="nav-link-text">Multi-Cloud Strategy</span></a>
+          <a href="configuration-management.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span class="nav-link-text">Configuration Management</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Configuration Management</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Configuration Management & Environment Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> Helm values + SSM Parameter Store</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Configuration Overview</span></a></li><li class="toc-item"><a href="#environments" class="toc-link"><span class="toc-number">2</span><td>Environment Strategy</td></tr></thead><tbody><tr><td><strong>Local Development</strong></td><td>Developer machine</td><td>Docker Compose</td><td>Mock services, seed data, hot-reload enabled</td></tr><tr><td><strong>Development</strong></td><td>AWS af-south-1 (dev account)</td><td>EKS (1 pod per service)</td><td>Shared test data, feature branch deployments</td></tr><tr><td><strong>Staging</strong></td><td>AWS af-south-1 (staging account)</td><td>EKS (prod-like, smaller scale)</td><td>Anonymized production data copy, production config</td></tr><tr><td><strong>Production</strong></td><td>AWS af-south-1 (prod account)</td><td>EKS (full scale, Multi-AZ)</td><td>Live customer data, strict access controls</td></tr></tbody></table></div></section>
+        <section id="hierarchy"><h2>3. Configuration Hierarchy</h2><div class="table-container"><table><thead><tr><th>Configuration Type</th><td>Storage</td><td>Examples</td></tr></thead><tbody><tr><td><strong>Non-sensitive config</strong></td><td>Helm values.yaml (git)</td><td>Feature flags, replica counts, resource limits, image tags</td></tr><tr><td><strong>Environment-specific config</strong></td><td>Helm values-{env}.yaml (git)</td><td>API URLs, log levels, CORS origins</td></tr><tr><td><strong>Secrets</strong></td><td>AWS SSM Parameter Store (SecureString)</td><td>Database passwords, API keys, JWT secrets</td></tr><tr><td><strong>Runtime config</strong></td><td>ConfigMaps (Kubernetes)</td><td>Nginx config, application settings that change without redeploy</td></tr></tbody></table></div></section>
+        <section id="secrets"><h2>4. Secrets Management</h2><p>All secrets are stored in AWS SSM Parameter Store and injected into pods at runtime:</p><div class="table-container"><table><thead><tr><th>Secret</th><td>SSM Path</td><td>Rotation</td></tr></thead><tbody><tr><td><strong>Database password</strong></td><td><code>/sikirat/prod/DATABASE_PASSWORD</code></td><td>Every 90 days (automated)</td></tr><tr><td><strong>JWT signing key</strong></td><td><code>/sikirat/prod/JWT_SECRET</code></td><td>Every 90 days (automated)</td></tr><tr><td><strong>Twilio API key</strong></td><td><code>/sikirat/prod/TWILIO_API_KEY</code></td><td>Every 180 days (manual)</td></tr><tr><td><strong>Stripe secret key</strong></td><td><code>/sikirat/prod/STRIPE_SECRET_KEY</code></td><td>Never (Stripe key doesn't expire)</td></tr></tbody></table></div></section>
+        <section id="changes"><h2>5. Configuration Change Process</h2><div class="diagram-container"><div class="diagram-title">Configuration Change Workflow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Developer modifies<br/>Helm values or SSM<br/>parameter</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. PR created with<br/>change description<br/>(required for all config)</td></tr></thead><tbody><tr><td><strong>Dev</strong></td><td><code>helm install sikirat-dev ./helm -f values-dev.yaml</code></td><td>Hot-reload, debug logging</td></tr><tr><td><strong>Staging</strong></td><td><code>helm upgrade sikirat-staging ./helm -f values-staging.yaml</code></td><td>Production-like, anonymized data</td></tr><tr><td><strong>Production</strong></td><td><code>helm upgrade sikirat-prod ./helm -f values-prod.yaml --atomic --timeout 300s</code></td><td>Rolling update, health checks, auto-rollback</td></tr></tbody></table></div></section>
+        <section id="validation"><h2>6. Configuration Validation</h2><p>All configuration changes are validated before deployment:</p><div class="table-container"><table><thead><tr><th>Validation</th><td>Tool</td><td>When</td></tr></thead><tbody><tr><td><strong>Schema validation</strong></td><td>JSON Schema + Helm lint</td><td>On every PR</td></tr><tr><td><strong>Secret detection</strong></td><td>git-secrets + truffleHog</td><td>On every commit</td></tr><tr><td><strong>Diff review</strong></td><td>helm diff plugin</td><td>Before every production deployment</td></tr><tr><td><strong>Dry-run deployment</strong></td><td><code>helm upgrade --dry-run</code></td><td>Before every production deployment</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Golden Rule:</strong> No manual configuration changes in production. All changes must go through the Helm + Git workflow. Emergency changes are documented and backfilled into git within 24 hours.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="multi-cloud-strategy.html" class="footer-link">â† Multi-Cloud</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

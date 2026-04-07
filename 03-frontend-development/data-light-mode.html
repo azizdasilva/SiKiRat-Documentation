@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data-Light Mode - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">03 - Frontend Development</div>
+          <a href="component-library.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4z"/></svg><span class="nav-link-text">Component Library</span></a>
+          <a href="state-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">State Management</span></a>
+          <a href="i18n-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35z"/></svg><span class="nav-link-text">Internationalization</span></a>
+          <a href="accessibility-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility</span></a>
+          <a href="data-light-mode.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/></svg><span class="nav-link-text">Data-Light Mode</span></a>
+          <a href="offline-first-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M23.64 7c-.45-.34-4.93-4-11.64-4-1.5 0-2.89.19-4.15.48L18.18 13.8 23.64 7z"/></svg><span class="nav-link-text">Offline-First</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Frontend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Data-Light Mode</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Data-Light Mode Implementation Guide</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Target:</strong> Page weight &lt;500KB on 3G connections</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Data-Light Overview</span></a></li><li class="toc-item"><a href="#detection" class="toc-link"><span class="toc-number">2</span><span>Connection-Speed Detection</span></a></li><li class="toc-item"><a href="#optimizations" class="toc-link"><span class="toc-number">3</span><span>Optimization Techniques</span></a></li><li class="toc-item"><a href="#assets" class="toc-link"><span class="toc-number">4</span><span>Asset Optimization</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">5</span><span>Performance Monitoring</span></a></li></ul></div>
+        <section id="overview"><h2>1. Data-Light Overview</h2><p>Many African users face slow or expensive internet connections. SiKiRat's Data-Light Mode ensures the platform is usable on 3G and slower connections, with a target of <strong>&lt;500KB per page load</strong> (including JavaScript, CSS, and images).</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">&lt;500KB</h3><p>Max Page Weight (3G)</p></div><div class="card text-center"><h3 class="text-accent">&lt;3s</h3><p>Time to Interactive (3G)</p></div><div class="card text-center"><h3 class="text-accent">80%</h3><p>Image Size Reduction</p></div></div></section>
+        <section id="detection"><h2>2. Connection-Speed Detection</h2><p>SiKiRat automatically detects connection quality and adjusts the experience:</p><pre><code class="language-typescript">// lib/utils/connection-detection.ts
+function getConnectionQuality(): 'slow' | 'moderate' | 'fast' {
+  const conn = (navigator as any).connection;
+  if (!conn) return 'fast'; // Assume fast if API unavailable
+
+  if (conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g') {
+    return 'slow';
+  }
+  if (conn.effectiveType === '3g' || conn.saveData) {
+    return 'moderate';
+  }
+  return 'fast';
+}
+
+// Apply optimizations based on connection quality
+export function applyDataLightMode() {
+  const quality = getConnectionQuality();
+  if (quality === 'slow') {
+    document.documentElement.classList.add('data-light');
+    document.documentElement.classList.add('data-slow');
+  } else if (quality === 'moderate') {
+    document.documentElement.classList.add('data-light');
+  }
+}</code></pre></section>
+        <section id="optimizations"><h2>3. Optimization Techniques</h2><div class="table-container"><table><thead><tr><th>Optimization</th><th>Normal Mode</th><th>Data-Light Mode</th><th>Savings</th></tr></thead><tbody><tr><td><strong>Images</strong></td><td>WebP, 1x-2x resolution</td><td>WebP, 0.5x resolution, max 50KB each</td><td>60-80%</td></tr><tr><td><strong>Fonts</strong></td><td>Poppins + Inter (full subsets)</td><td>System fonts only (no web font downloads)</td><td>150-200KB</td></tr><tr><td><strong>JavaScript</strong></td><td>Full bundle with all features</td><td>Code-split, lazy-loaded, no non-essential scripts</td><td>30-40%</td></tr><tr><td><strong>Animations</strong></td><td>Full CSS + JS animations</td><td>Disabled (prefers-reduced-motion forced)</td><td>50-100KB</td></tr><tr><td><strong>Charts</strong></td><td>Interactive Recharts with tooltips</td><td>Static SVG or simplified tables</td><td>70-80%</td></tr><tr><td><strong>Maps</strong></td><td>Interactive Leaflet with tiles</td><td>Static image or text-based location list</td><td>200-500KB</td></tr></tbody></table></div></section>
+        <section id="assets"><h2>4. Asset Optimization</h2><h4>Image Optimization Pipeline</h4><pre><code class="language-bash"># Next.js Image optimization (built-in)
+# All images automatically:
+# 1. Converted to WebP (or AVIF if supported)
+# 2. Resized to viewport dimensions
+# 3. Served via CloudFront CDN with caching
+# 4. Lazy-loaded with blur-up placeholder
+
+# Data-Light mode uses lower quality:
+# - quality={50} instead of quality={80}
+# - sizes="50vw" instead of "100vw"
+# - loading="lazy" on all images below the fold</code></pre><h4>Font Strategy</h4><div class="table-container"><table><thead><tr><th>Mode</th><th>Fonts Loaded</th><th>Size</th><th>Fallback</th></tr></thead><tbody><tr><td><strong>Fast (4G+)</strong></td><td>Poppins (headings), Inter (body)</td><td>~180KB</td><td>System sans-serif</td></tr><tr><td><strong>Moderate (3G)</strong></td><td>Inter only (Poppins replaced with system)</td><td>~60KB</td><td>System sans-serif</td></tr><tr><td><strong>Slow (2G)</strong></td><td>System fonts only</td><td>0KB</td><td>-apple-system, Segoe UI, Roboto</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>5. Performance Monitoring</h2><div class="table-container"><table><thead><tr><th>Metric</th><th>Target (Fast)</th><th>Target (Data-Light)</th><th>Measurement</th></tr></thead><tbody><tr><td><strong>Page Weight</strong></td><td>&lt;1MB</td><td>&lt;500KB</td><td>Lighthouse, WebPageTest</td></tr><tr><td><strong>Time to Interactive</strong></td><td>&lt;2s</td><td>&lt;5s</td><td>Core Web Vitals (INP)</td></tr><tr><td><strong>First Contentful Paint</strong></td><td>&lt;1s</td><td>&lt;2s</td><td>Core Web Vitals (FCP)</td></tr><tr><td><strong>Total Blocking Time</strong></td><td>&lt;200ms</td><td>&lt;500ms</td><td>Core Web Vitals (TBT)</td></tr><tr><td><strong>Image Payload</strong></td><td>&lt;300KB</td><td>&lt;100KB</td><td>Chrome DevTools Network panel</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Automatic:</strong> Data-Light Mode is detected and applied automatically based on the user's connection. Users on fast connections get the full experience; users on slow connections get an optimized experience that still includes all core functionality.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="accessibility-compliance.html" class="footer-link">â† Accessibility</a><a href="offline-first-strategy.html" class="footer-link">Offline-First â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

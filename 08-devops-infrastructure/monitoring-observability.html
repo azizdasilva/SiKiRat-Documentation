@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring & Observability - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Monitoring & Observability</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Monitoring & Observability Stack</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Stack:</strong> CloudWatch + Grafana + structlog</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Observability Overview</span></a></li><li class="toc-item"><a href="#metrics" class="toc-link"><span class="toc-number">2</span><span>Key Metrics (RED + USE)</span></a></li><li class="toc-item"><a href="#logging" class="toc-link"><span class="toc-number">3</span><span>Logging Strategy</span></a></li><li class="toc-item"><a href="#alerting" class="toc-link"><span class="toc-number">4</span><span>Alerting Rules</span></a></li><li class="toc-item"><a href="#dashboards" class="toc-link"><span class="toc-number">5</span><span>Dashboards</span></a></li></ul></div>
+        <section id="overview"><h2>1. Observability Overview</h2><p>SiKiRat follows the <strong>three pillars of observability</strong>: Metrics, Logs, and Traces. Combined, these provide complete visibility into system health, user experience, and operational efficiency.</p><div class="grid grid-3"><div class="card"><h4>Metrics</h4><p><strong>Tool:</strong> AWS CloudWatch + Prometheus<br/><strong>Purpose:</strong> Quantitative system health (CPU, latency, error rates)</p></div><div class="card"><h4>Logs</h4><p><strong>Tool:</strong> structlog (Python) + CloudWatch Logs<br/><strong>Purpose:</strong> Detailed event records for debugging and auditing</p></div><div class="card"><h4>Traces</h4><p><strong>Tool:</strong> AWS X-Ray<br/><strong>Purpose:</strong> End-to-end request flow visualization across services</p></div></div></section>
+        <section id="metrics"><h2>2. Key Metrics (RED + USE)</h2><div class="table-container"><table><thead><tr><th>Framework</th><th>Metric</th><th>Alert Threshold</th><th>Dashboard</th></tr></thead><tbody><tr><td><strong>RED</strong> (Request rate)</td><td>API requests/second</td><td>&lt;10 req/s (unexpectedly low)</td><td>API Overview</td></tr><tr><td><strong>RED</strong> (Errors)</td><td>HTTP 5xx rate</td><td>&gt;1% over 5 minutes</td><td>API Overview</td></tr><tr><td><strong>RED</strong> (Duration)</td><td>API p95 latency</td><td>&gt;300ms over 5 minutes</td><td>API Overview</td></tr><tr><td><strong>USE</strong> (Utilization)</td><td>CPU usage (API pods)</td><td>&gt;85% average over 10 min</td><td>Infrastructure</td></tr><tr><td><strong>USE</strong> (Saturation)</td><td>DB connection pool usage</td><td>&gt;90% utilized</td><td>Database</td></tr><tr><td><strong>USE</strong> (Errors)</td><td>Pod restart count</td><td>&gt;3 restarts in 1 hour</td><td>Infrastructure</td></tr><tr><td><strong>Business</strong></td><td>Active users (last 24h)</td><td>&lt;50% of expected baseline</td><td>Business KPIs</td></tr><tr><td><strong>Business</strong></td><td>Campaign send failure rate</td><td>&gt;5% of sends failed</td><td>Operations</td></tr></tbody></table></div></section>
+        <section id="logging"><h2>3. Logging Strategy</h2><p>All application logs use <strong>structlog</strong> for structured, machine-parseable JSON output:</p><pre><code class="language-python">import structlog
+logger = structlog.get_logger()
+
+# Good: Structured log with context
+logger.info(
+    "campaign_launched",
+    campaign_id=str(campaign.id),
+    tenant_id=str(tenant.id),
+    user_id=str(user.id),
+    simulation_count=500
+)
+
+# Output (JSON):
+# {"event": "campaign_launched", "campaign_id": "uuid", "tenant_id": "uuid", 
+#  "user_id": "uuid", "simulation_count": 500, "timestamp": "...", "level": "info"}</code></pre><div class="table-container"><table><thead><tr><th>Log Level</th><th>When to Use</th><th>Example</th></tr></thead><tbody><tr><td><code>DEBUG</code></td><td>Detailed debugging, disabled in production</td><td>SQL query text, variable values</td></tr><tr><td><code>INFO</code></td><td>Normal operational events</td><td>User login, campaign launched, payment received</td></tr><tr><td><code>WARNING</code></td><td>Something unexpected but handled</td><td>Rate limit approaching, retry attempt, fallback provider used</td></tr><tr><td><code>ERROR</code></td><td>Operation failed but system continues</td><td>External API timeout, failed email send, invalid input</td></tr><tr><td><code>CRITICAL</code></td><td>System cannot continue</td><td>Database connection lost, encryption key unavailable</td></tr></tbody></table></div></section>
+        <section id="alerting"><h2>4. Alerting Rules</h2><div class="table-container"><table><thead><tr><th>Alert</th><th>Condition</th><th>Severity</th><th>Notification</th></tr></thead><tbody><tr><td><strong>High Error Rate</strong></td><td>5xx rate &gt;1% for 5 min</td><td><span class="badge badge-danger">P0</span></td><td>PagerDuty + Slack #incidents</td></tr><tr><td><strong>High Latency</strong></td><td>p95 &gt;500ms for 10 min</td><td><span class="badge badge-warning">P1</span></td><td>Slack #engineering</td></tr><tr><td><strong>Database Connection Pool Exhaustion</strong></td><td>&gt;90% for 5 min</td><td><span class="badge badge-danger">P0</span></td><td>PagerDuty + Slack #incidents</td></tr><tr><td><strong>Disk Space Low</strong></td><td>&lt;15% remaining on any volume</td><td><span class="badge badge-warning">P1</span></td><td>Slack #engineering</td></tr><tr><td><strong>Queue Depth High</strong></td><td>Celery queue &gt;1000 pending tasks</td><td><span class="badge badge-warning">P1</span></td><td>Slack #engineering</td></tr><tr><td><strong>SSL Certificate Expiring</strong></td><td>&lt;30 days until expiry</td><td><span class="badge badge-primary">P2</span></td><td>Email to DevOps</td></tr></tbody></table></div></section>
+        <section id="dashboards"><h2>5. Dashboards</h2><div class="table-container"><table><thead><tr><th>Dashboard</th><th>Content</th><th>Audience</th><th>Refresh</th></tr></thead><tbody><tr><td><strong>API Overview</strong></td><td>Request rate, error rate, latency (p50/p95/p99), active connections</td><td>Engineering, On-call</td><td>Real-time (30s)</td></tr><tr><td><strong>Infrastructure</strong></td><td>CPU, memory, disk, network per pod/node, HPA status</td><td>DevOps, SRE</td><td>Real-time (30s)</td></tr><tr><td><strong>Database</strong></td><td>Query performance, connection pool, slow queries, replication lag</td><td>DBA, Engineering</td><td>Real-time (30s)</td></tr><tr><td><strong>Business KPIs</strong></td><td>Active users, campaigns launched, simulations sent, revenue</td><td>Leadership, Product</td><td>5 minutes</td></tr><tr><td><strong>Operations</strong></td><td>Queue depths, worker utilization, external API status, delivery rates</td><td>Operations, Support</td><td>1 minute</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Golden Rule:</strong> If it isn't monitored, it doesn't exist. Every production service must have metrics, logs, and at least one alert. No exceptions.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="cicd-pipeline.html" class="footer-link">â† CI/CD Pipeline</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

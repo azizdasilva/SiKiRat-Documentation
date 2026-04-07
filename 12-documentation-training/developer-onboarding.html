@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Onboarding - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">12 - Documentation & Training</div>
+          <a href="developer-onboarding.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M9 11H7v9h2v-9zm4-4h-2v13h2V7zm4-4h-2v17h2V3z"/></svg><span class="nav-link-text">Developer Onboarding</span></a>
+          <a href="api-portal.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Developer Portal</span></a>
+          <a href="end-user-help.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg><span class="nav-link-text">End-User Help</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Documentation & Training</a><span class="header-breadcrumb-separator">â€º</span><span>Developer Onboarding</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Developer Onboarding Guide</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Target:</strong> New developer â†’ First PR in 2 days</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#day0" class="toc-link"><span class="toc-number">1</span><span>Day 0: Before You Start</span></a></li><li class="toc-item"><a href="#day1" class="toc-link"><span class="toc-number">2</span><span>Day 1: Setup & Orientation</span></a></li><li class="toc-item"><a href="#day2" class="toc-link"><span class="toc-number">3</span><span>Day 2: First Contribution</span></a></li><li class="toc-item"><a href="#week1" class="toc-link"><span class="toc-number">4</span><span>Week 1: Deep Dive</span></a></li><li class="toc-item"><a href="#resources" class="toc-link"><span class="toc-number">5</span><span>Resources & Support</span></a></li></ul></div>
+        <section id="day0"><h2>1. Day 0: Before You Start</h2><div class="table-container"><table><thead><tr><th>Task</th><th>Details</th><th>Owner</th></tr></thead><tbody><tr><td>GitHub invite</td><td>Accept invitation to SiKiRat GitHub organization</td><td>CTO</td></tr><tr><td>Slack invite</td><td>Join #engineering, #general, your team channel</td><td>CTO</td></tr><tr><td>Linear invite</td><td>Access project board, assigned to your team</td><td>Product Owner</td></tr><tr><td>AWS access</td><td>SSO login to AWS Console (read-only for devs)</td><td>DevOps</td></tr><tr><td>Laptop setup</td><td>Python 3.12+, Node.js 20+, Docker Desktop, VS Code</td><td>You</td></tr></tbody></table></div></section>
+        <section id="day1"><h2>2. Day 1: Setup & Orientation</h2><h3>2.1 Clone & Run the Project</h3><pre><code class="language-bash"># Clone repositories
+git clone git@github.com:sikirat/backend.git
+git clone git@github.com:sikirat/frontend.git
+
+# Start local environment (Docker Compose)
+cd backend
+docker-compose up -d
+
+# Run migrations
+docker-compose exec backend alembic upgrade head
+
+# Start frontend
+cd ../frontend
+npm install
+npm run dev</code></pre><h3>2.2 Verify Setup</h3><ul><li>âœ… Frontend: http://localhost:3000</li><li>âœ… Backend API: http://localhost:8000/docs (Swagger UI)</li><li>âœ… pgAdmin: http://localhost:5050 (admin@sikirat.com / admin)</li><li>âœ… All tests pass: <code>docker-compose exec backend pytest</code></li></ul><h3>2.3 Read Key Documents</h3><ul><li>SRS (Software Requirements Specification)</li><li>Architecture Decision Records (ADRs)</li><li>API Endpoint Specification</li><li>Component Library & Design System</li><li>Test Strategy</li></ul></section>
+        <section id="day2"><h2>3. Day 2: First Contribution</h2><h3>3.1 Pick a "Good First Issue"</h3><p>Your team lead will assign you a <code>good-first-issue</code> labeled ticket in Linear. These are small, well-scoped bugs or features designed to get you familiar with the codebase.</p><h3>3.2 Development Workflow</h3><pre><code class="language-bash"># Create feature branch
+git checkout -b feat/SK-123-add-user-avatar
+
+# Make changes, write tests
+# ... code ...
+
+# Run tests locally
+pytest tests/unit/
+npm test
+
+# Commit & push
+git add .
+git commit -m "feat: add user avatar upload (SK-123)"
+git push -u origin feat/SK-123-add-user-avatar</code></pre><h3>3.3 Create Pull Request</h3><ul><li>Open PR against <code>main</code> branch</li><li>Fill PR template: description, screenshots, testing notes</li><li>Request review from 2 team members</li><li>CI must pass: lint, type-check, unit tests, coverage</li></ul></section>
+        <section id="week1"><h2>4. Week 1: Deep Dive</h2><div class="table-container"><table><thead><tr><th>Day</th><th>Focus</th><th>Activities</th></tr></thead><tbody><tr><td><strong>Monday</strong></td><td>Backend deep dive</td><td>Walk through FastAPI app structure, database models, API routes, Celery workers</td></tr><tr><td><strong>Tuesday</strong></td><td>Frontend deep dive</td><td>Walk through Next.js App Router, Redux store, component library, RTK Query</td></tr><tr><td><strong>Wednesday</strong></td><td>AI/ML systems</td><td>Understand ML model pipeline, training data flow, inference endpoints</td></tr><tr><td><strong>Thursday</strong></td><td>Infrastructure & CI/CD</td><td>Review GitHub Actions workflows, Docker images, AWS infrastructure, monitoring</td></tr><tr><td><strong>Friday</strong></td><td>Retrospective</td><td>Share learnings, ask questions, plan Week 2 assignments</td></tr></tbody></table></div></section>
+        <section id="resources"><h2>5. Resources & Support</h2><div class="grid grid-2"><div class="card"><h4>ðŸ‘¥ Your Buddies</h4><p><strong>Technical Buddy:</strong> Senior engineer on your team â€” your go-to for code questions</p><p><strong>Onboarding Buddy:</strong> Recent hire (within 3 months) â€” your go-to for process questions</p></div><div class="card"><h4>ðŸ“š Documentation</h4><ul><li>This documentation hub (all 142 docs)</li><li>Code comments and docstrings</li><li>ADR log (architecture decisions)</li><li>Runbooks (operational procedures)</li></ul></div></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Goal:</strong> Your first PR should be merged within 2 days. By the end of Week 1, you should be independently picking up and completing small-to-medium tickets. By Week 4, you're a full contributing member of the team.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="../11-api-integration/sso-scim.html" class="footer-link">â† SSO/SCIM</a><a href="api-portal.html" class="footer-link">API Portal â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

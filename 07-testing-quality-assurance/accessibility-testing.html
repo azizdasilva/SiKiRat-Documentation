@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Testing Checklist - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+          <a href="chaos-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Chaos Engineering</span></a>
+          <a href="test-data-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Test Data Management</span></a>
+          <a href="accessibility-testing.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility Testing</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Accessibility Testing Checklist</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Accessibility Testing Checklist</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Standard:</strong> WCAG 2.1 Level AA</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#automated" class="toc-link"><span class="toc-number">1</span><span>Automated Testing</span></a></li><li class="toc-item"><a href="#manual" class="toc-link"><span class="toc-number">2</span><span>Manual Testing</span></a></li><li class="toc-item"><a href="#screen-reader" class="toc-link"><span class="toc-number">3</span><span>Screen Reader Testing</span></a></li><li class="toc-item"><a href="#keyboard" class="toc-link"><span class="toc-number">4</span><span>Keyboard Navigation</span></a></li><li class="toc-item"><a href="#color" class="toc-link"><span class="toc-number">5</span><span>Color & Visual</span></a></li></ul></div>
+        <section id="automated"><h2>1. Automated Testing (CI-Integrated)</h2><div class="table-container"><table><thead><tr><th>Check</th><th>Tool</th><th>Pass Criteria</th><th>Frequency</th></tr></thead><tbody><tr><td><strong>axe-core violations</strong></td><td>jest-axe in unit tests</td><td>0 critical + 0 serious violations</td><td>Every PR</td></tr><tr><td><strong>Color contrast</strong></td><td>axe DevTools / Lighthouse CI</td><td>All text â‰¥4.5:1, large text â‰¥3:1</td><td>Every PR</td></tr><tr><td><strong>Missing alt text</strong></td><td>eslint-plugin-jsx-a11y</td><td>0 missing alt attributes on &lt;img&gt;</td><td>Every PR</td></tr><tr><td><strong>ARIA attributes</strong></td><td>axe DevTools</td><td>0 invalid ARIA attributes or roles</td><td>Every PR</td></tr><tr><td><strong>Form labels</strong></td><td>eslint-plugin-jsx-a11y</td><td>All &lt;input&gt; have associated &lt;label&gt;</td><td>Every PR</td></tr></tbody></table></div></section>
+        <section id="manual"><h2>2. Manual Testing Checklist</h2><p>Complete this checklist before each release:</p><div class="table-container"><table><thead><tr><th>Test</th><th>How to Test</th><th>Pass Criteria</th></tr></thead><tbody><tr><td><strong>Zoom to 200%</strong></td><td>Browser zoom to 200%, check all pages</td><td>No content overlap, no horizontal scrolling, all features accessible</td></tr><tr><td><strong>Text resize to 200%</strong></td><td>Browser text-only resize to 200%</td><td>Text readable, layout doesn't break</td></tr><tr><td><strong>Page orientation</strong></td><td>Rotate device to landscape and portrait</td><td>Content reflows correctly in both orientations</td></tr><tr><td><strong>Touch targets</strong></td><td>Measure all interactive elements on mobile</td><td>All touch targets â‰¥44Ã—44px (WCAG 2.5.5)</td></tr><tr><td><strong>Motion preferences</strong></td><td>Enable prefers-reduced-motion in OS</td><td>All animations reduced or eliminated</td></tr></tbody></table></div></section>
+        <section id="screen-reader"><h2>3. Screen Reader Testing</h2><div class="table-container"><table><thead><tr><th>Screen Reader</th><th>Platform</th><th>Test Scenarios</th></tr></thead><tbody><tr><td><strong>NVDA</strong></td><td>Windows + Firefox/Chrome</td><td>Navigate entire dashboard, complete training module, submit form</td></tr><tr><td><strong>VoiceOver</strong></td><td>Mac + Safari, iPhone + Safari</td><td>Same as NVDA + test all mobile app screens</td></tr><tr><td><strong>TalkBack</strong></td><td>Android + Chrome</td><td>Same as VoiceOver mobile</td></tr></tbody></table></div><h4>Screen Reader Pass Criteria:</h4><ul><li>âœ… All page titles announced correctly</li><li>âœ… Navigation landmarks (nav, main, aside) announced</li><li>âœ… All interactive elements focusable and labeled</li><li>âœ… Form errors announced and associated with fields</li><li>âœ… Dynamic content changes announced (ARIA live regions)</li><li>âœ… No "div soup" (unnecessary elements announced)</li></ul></section>
+        <section id="keyboard"><h2>4. Keyboard Navigation Checklist</h2><div class="table-container"><table><thead><tr><th>Check</th><th>How to Test</th><th>Pass Criteria</th></tr></thead><tbody><tr><td><strong>Tab order</strong></td><td>Tab through entire page</td><td>Logical order matching visual layout. No skipping elements.</td></tr><tr><td><strong>Focus visible</strong></td><td>Tab through page, watch focus indicator</td><td>Focus always visible. Meets 3:1 contrast ratio against background.</td></tr><tr><td><strong>No keyboard traps</strong></td><td>Tab forward and backward through all components</td><td>Can always move focus away from any element using Tab/Shift+Tab</td></tr><tr><td><strong>Modal management</strong></td><td>Open modal, navigate inside, close modal</td><td>Focus moves to modal on open. Trapped inside. Returns to trigger on close.</td></tr><tr><td><strong>Custom widgets</strong></td><td>Test date pickers, dropdowns, sliders with keyboard only</td><td>Arrow keys navigate options. Enter/Space selects. Escape closes.</td></tr></tbody></table></div></section>
+        <section id="color"><h2>5. Color & Visual Testing</h2><div class="table-container"><table><thead><tr><th>Check</th><th>Tool</th><th>Pass Criteria</th></tr></thead><tbody><tr><td><strong>Color contrast (normal text)</strong></td><td>Contrast Checker / axe DevTools</td><td>â‰¥4.5:1 ratio for all text &lt;18px (or &lt;14px bold)</td></tr><tr><td><strong>Color contrast (large text)</strong></td><td>Contrast Checker</td><td>â‰¥3:1 ratio for all text â‰¥18px (or â‰¥14px bold)</td></tr><tr><tr><td><strong>Non-color indicators</strong></td><td>Grayscale browser extension</td><td>All information conveyed by color is ALSO conveyed by text, icon, or pattern</td></tr><tr><td><strong>Color blindness simulation</strong></td><td>Colorblindly Chrome extension</td><td>Content distinguishable under protanopia, deuteranopia, tritanopia</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Release Gate:</strong> A release cannot ship if ANY critical or serious accessibility violation is open. Accessibility bugs are treated with the same priority as security bugs.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="test-data-management.html" class="footer-link">â† Test Data</a><a href="../08-devops-infrastructure/infrastructure-as-code.html" class="footer-link">Infrastructure as Code â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes & Helm - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Kubernetes & Helm</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Kubernetes & Helm Charts Specification</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Platform:</strong> AWS EKS 1.28+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#cluster" class="toc-link"><span class="toc-number">1</span><span>EKS Cluster Architecture</span></a></li><li class="toc-item"><a href="#deployments" class="toc-link"><span class="toc-number">2</span><span>Deployments & Replicas</span></a></li><li class="toc-item"><a href="#helm" class="toc-link"><span class="toc-number">3</span><span>Helm Chart Structure</span></a></li><li class="toc-item"><a href="#hpa" class="toc-link"><span class="toc-number">4</span><span>Horizontal Pod Autoscaler</span></a></li><li class="toc-item"><a href="#health" class="toc-link"><span class="toc-number">5</span><span>Health Checks & Probes</span></a></li></ul></div>
+        <section id="cluster"><h2>1. EKS Cluster Architecture</h2><div class="table-container"><table><thead><tr><th>Component</th><th>Configuration</th><th>Notes</th></tr></thead><tbody><tr><td><strong>EKS Version</strong></td><td>1.28+</td><td>Stay within 2 minor versions of latest</td></tr><tr><td><strong>Region</strong></td><td>af-south-1 (Cape Town)</td><td>Africa data residency</td></tr><tr><td><strong>Node Groups</strong></td><td>3 groups: api (3-10 pods), worker (2-10 pods), ai (1-5 GPU pods)</td><td>Separate scaling per workload</td></tr><tr><td><strong>Instance Types</strong></td><td>API: m6i.xlarge, Worker: c6i.2xlarge, AI: g5.xlarge (GPU)</td><td>Cost-optimized per workload</td></tr><tr><td><strong>Networking</strong></td><td>VPC CNI, 3 AZs, private subnets for pods, public subnets for ALB</td><td>High availability across AZs</td></tr><tr><td><strong>Storage</strong></td><td>EBS gp3 for persistent volumes, EFS for shared assets</td><td>IOPS provisioned for database workloads</td></tr></tbody></table></div></section>
+        <section id="deployments"><h2>2. Deployments & Replicas</h2><div class="table-container"><table><thead><tr><th>Deployment</th><th>Min Replicas</th><th>Max Replicas</th><th>Resources (per pod)</th><th>Priority</th></tr></thead><tbody><tr><td><strong>API (FastAPI)</strong></td><td>3</td><td>10</td><td>CPU: 500m-2000m, Memory: 512Mi-2Gi</td><td>High</td></tr><tr><td><strong>Celery Worker</strong></td><td>2</td><td>10</td><td>CPU: 1000m-4000m, Memory: 1Gi-4Gi</td><td>Medium</td></tr><tr><td><strong>Celery Beat</strong></td><td>1</td><td>1</td><td>CPU: 250m, Memory: 256Mi</td><td>Medium</td></tr><tr><td><strong>AI Inference</strong></td><td>1</td><td>5</td><td>CPU: 2000m, Memory: 4Gi, GPU: 1</td><td>Medium</td></tr><tr><td><strong>Next.js (SSR)</strong></td><td>2</td><td>6</td><td>CPU: 500m-1500m, Memory: 512Mi-1Gi</td><td>High</td></tr></tbody></table></div></section>
+        <section id="helm"><h2>3. Helm Chart Structure</h2><pre><code class="language-text">helm/sikirat/
+â”œâ”€â”€ Chart.yaml                    # Chart metadata (version, dependencies)
+â”œâ”€â”€ values.yaml                   # Default values
+â”œâ”€â”€ values-dev.yaml               # Dev overrides
+â”œâ”€â”€ values-staging.yaml           # Staging overrides
+â”œâ”€â”€ values-production.yaml        # Production overrides
+â”œâ”€â”€ templates/
+â”‚   â”œâ”€â”€ _helpers.tpl              # Named templates (labels, selectors)
+â”‚   â”œâ”€â”€ namespace.yaml            # Namespace definition
+â”‚   â”œâ”€â”€ deployment-api.yaml       # FastAPI deployment
+â”‚   â”œâ”€â”€ deployment-worker.yaml    # Celery worker deployment
+â”‚   â”œâ”€â”€ deployment-frontend.yaml  # Next.js deployment
+â”‚   â”œâ”€â”€ service-api.yaml          # API ClusterIP service
+â”‚   â”œâ”€â”€ service-frontend.yaml     # Frontend ClusterIP service
+â”‚   â”œâ”€â”€ ingress.yaml              # ALB Ingress (AWS Load Balancer Controller)
+â”‚   â”œâ”€â”€ hpa-api.yaml              # HPA for API
+â”‚   â”œâ”€â”€ hpa-worker.yaml           # HPA for workers
+â”‚   â”œâ”€â”€ configmap.yaml            # Environment variables (non-sensitive)
+â”‚   â”œâ”€â”€ secret.yaml               # Secrets (referenced from AWS Secrets Manager)
+â”‚   â”œâ”€â”€ pdb-api.yaml              # Pod Disruption Budget
+â”‚   â”œâ”€â”€ networkpolicy.yaml        # Network policies (pod-to-pod)
+â”‚   â””â”€â”€ servicemonitor.yaml       # Prometheus ServiceMonitor
+â””â”€â”€ tests/
+    â””â”€â”€ test-connection.yaml      # Helm test</code></pre></section>
+        <section id="hpa"><h2>4. Horizontal Pod Autoscaler (HPA)</h2><pre><code class="language-yaml"># templates/hpa-api.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sikirat-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sikirat-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+    - type: Pods
+      pods:
+        metric:
+          name: queue_depth
+        target:
+          type: AverageValue
+          averageValue: "100"</code></pre></section>
+        <section id="health"><h2>5. Health Checks & Probes</h2><div class="table-container"><table><thead><tr><th>Probe</th><th>Endpoint</th><th>Initial Delay</th><th>Period</th><th>Failure Threshold</th></tr></thead><tbody><tr><td><strong>Liveness</strong></td><td><code>GET /health</code></td><td>10s</td><td>10s</td><td>3 (restart pod if fails)</td></tr><tr><td><strong>Readiness</strong></td><td><code>GET /ready</code></td><td>5s</td><td>5s</td><td>3 (remove from service if fails)</td></tr><tr><td><strong>Startup</strong></td><td><code>GET /health</code></td><td>0s</td><td>10s</td><td>30 (give pod 5 min to start)</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Zero-Downtime Deployments:</strong> Rolling updates with <code>maxUnavailable: 0</code> and <code>maxSurge: 1</code> â€” new pods are ready before old pods are terminated. Pod Disruption Budget ensures minimum 2 API pods are always available during voluntary disruptions.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="docker-compose.html" class="footer-link">â† Docker Compose</a><a href="cicd-pipeline.html" class="footer-link">CI/CD Pipeline â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

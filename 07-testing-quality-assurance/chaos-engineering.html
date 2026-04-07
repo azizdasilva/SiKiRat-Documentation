@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaos Engineering Plan - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+          <a href="chaos-engineering.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Chaos Engineering</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Chaos Engineering Plan</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Chaos Engineering Plan (Resilience Testing)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> Chaos Mesh / Litmus</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Chaos Engineering Overview</span></a></li><li class="toc-item"><a href="#experiments" class="toc-link"><span class="toc-number">2</span><span>Chaos Experiments</span></a></li><li class="toc-item"><a href="#steady" class="toc-link"><span class="toc-number">3</span><span>Steady State Hypothesis</span></a></li><li class="toc-item"><a href="#safety" class="toc-link"><span class="toc-number">4</span><span>Safety & Blast Radius</span></a></li><li class="toc-item"><a href="#schedule" class="toc-link"><span class="toc-number">5</span><span>Experiment Schedule</span></a></li></ul></div>
+        <section id="overview"><h2>1. Chaos Engineering Overview</h2><p>Chaos engineering proactively injects failures into SiKiRat's infrastructure to verify that the system can withstand real-world disruptions. We test in staging first, then production (with safety guardrails).</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">Monthly</h3><p>Experiment Frequency</p></div><div class="card text-center"><h3 class="text-accent">Staging</h3><p>First, Always</p></div><div class="card text-center"><h3 class="text-accent">&lt;5 min</h3><p>Max Recovery Time</p></div></div></section>
+        <section id="experiments"><h2>2. Chaos Experiments</h2><div class="table-container"><table><thead><tr><th>Experiment</th><th>What We Break</th><th>Expected Behavior</th><th>Success Criteria</th></tr></thead><tbody><tr><td><strong>Pod Kill</strong></td><td>Randomly terminate 1 API pod</td><td>HPA launches replacement pod. No user-facing errors during transition.</td><td>Zero downtime. New pod ready within 60 seconds.</td></tr><tr><td><strong>Database Failover</strong></td><td>Simulate primary RDS failure</td><td>Multi-AZ failover to standby. App reconnects automatically.</td><td>Recovery within 2 minutes. No data loss.</td></tr><tr><td><strong>Redis Failure</strong></td><td>Kill Redis primary node</td><td>Redis sentinel promotes replica. Sessions temporarily lost but app continues.</td><td>Recovery within 30 seconds. Cache warm-up within 5 minutes.</td></tr><tr><td><strong>Network Partition</strong></td><td>Block network between API pods and database</td><td>API returns 503 for dependent endpoints. Health check fails. Auto-recovery when network restored.</td><td>Graceful degradation. No data corruption.</td></tr><tr><td><strong>External API Failure</strong></td><td>Block SMS provider (Twilio/Africa's Talking)</td><td>SMS messages queued. Fallback provider activated after 3 retries. Users notified of delay.</td><td>No message loss. Fallback within 2 minutes.</td></tr><tr><td><strong>High Latency Injection</strong></td><td>Add 500ms latency to all API responses</td><td>Timeouts triggered. Circuit breakers open. Fallback responses served.</td><td>User sees meaningful error message. No cascading failures.</td></tr></tbody></table></div></section>
+        <section id="steady"><h2>3. Steady State Hypothesis</h2><p>Before every chaos experiment, we define the "steady state" â€” normal system behavior that must be maintained during the experiment:</p><ul><li><strong>API error rate:</strong> &lt;1% (5xx responses)</li><li><strong>API p95 latency:</strong> &lt;500ms</li><li><strong>Active users:</strong> No unexpected drop-off (&lt;5% change)</li><li><strong>Database connections:</strong> Within normal range (50-80% of pool)</li><li><strong>Queue depth:</strong> Celery queue &lt;100 pending tasks</li></ul><p>If any steady state metric is violated beyond thresholds during an experiment, the experiment is immediately aborted and the system is restored.</p></section>
+        <section id="safety"><h2>4. Safety & Blast Radius</h2><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Rule #1:</strong> Chaos experiments in production are limited to a single tenant (the SiKiRat internal tenant). No customer tenant is ever subjected to chaos testing without explicit opt-in consent.</div></div><div class="table-container"><table><thead><tr><th>Safety Measure</th><th>Implementation</th></tr></thead><tbody><tr><td><strong>Staging-first</strong></td><td>Every experiment runs in staging for 2 weeks before production</td></tr><tr><td><strong>Abort button</strong></td><td>One-click experiment abort available to any on-call engineer</td></tr><tr><td><strong>Blast radius limit</strong></td><td>Experiments affect only 1 pod or 1 service at a time</td></tr><tr><td><strong>Business hours only</strong></td><td>Production experiments only during 10:00-14:00 UTC (Africa business hours)</td></tr><tr><td><strong>Automatic rollback</strong></td><td>If steady state violated, experiment auto-aborts and system self-heals</td></tr></tbody></table></div></section>
+        <section id="schedule"><h2>5. Experiment Schedule</h2><div class="table-container"><table><thead><tr><th>Week</th><th>Experiment</th><th>Environment</th><th>Owner</th></tr></thead><tbody><tr><td><strong>Week 1 (Month 1)</strong></td><td>Pod Kill (API)</td><td>Staging</td><td>DevOps Engineer</td></tr><tr><td><strong>Week 3 (Month 1)</strong></td><td>Pod Kill (API)</td><td>Production (internal tenant)</td><td>DevOps Engineer</td></tr><tr><td><strong>Week 1 (Month 2)</strong></td><td>Database Failover</td><td>Staging</td><td>DBA + DevOps</td></tr><tr><td><strong>Week 3 (Month 2)</strong></td><td>Database Failover</td><td>Production (internal tenant)</td><td>DBA + DevOps</td></tr><tr><td><strong>Week 1 (Month 3)</strong></td><td>External API Failure</td><td>Staging</td><td>Backend Engineer</td></tr><tr><td><strong>Week 3 (Month 3)</strong></td><td>External API Failure</td><td>Production (internal tenant)</td><td>Backend Engineer</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Goal:</strong> After 6 months of chaos engineering, SiKiRat should achieve <strong>99.95% uptime</strong> (exceeding the 99.9% SLA target) because all failure modes have been tested and mitigated.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="performance-budget.html" class="footer-link">â† Performance Budget</a><a href="../08-devops-infrastructure/infrastructure-as-code.html" class="footer-link">Infrastructure as Code â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

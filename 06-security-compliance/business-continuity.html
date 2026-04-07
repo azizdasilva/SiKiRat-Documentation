@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Continuity & Disaster Recovery - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">06 - Security & Compliance</div>
+          <a href="threat-model.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Model</span></a>
+          <a href="encryption-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">Encryption Strategy</span></a>
+          <a href="incident-response.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Incident Response</span></a>
+          <a href="popia-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg><span class="nav-link-text">POPIA Compliance</span></a>
+          <a href="ndpr-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">NDPR Compliance</span></a>
+          <a href="coppa-gdpr-kids.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="nav-link-text">COPPA & GDPR-K</span></a>
+          <a href="data-retention-backup.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Data Retention & Backup</span></a>
+          <a href="business-continuity.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Business Continuity</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Security & Compliance</a><span class="header-breadcrumb-separator">â€º</span><span>Business Continuity & DR</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Business Continuity & Disaster Recovery Plan</h1>
+        <div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Classification:</strong> CONFIDENTIAL</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#objectives" class="toc-link"><span class="toc-number">1</span><span>BCDR Objectives</span></a></li><li class="toc-item"><a href="#scenarios" class="toc-link"><span class="toc-number">2</span><span>Disaster Scenarios</span></a></li><li class="toc-item"><a href="#rpo-rto" class="toc-link"><span class="toc-number">3</span><span>RPO & RTO Targets</span></a></li><li class="toc-item"><a href="#team" class="toc-link"><span class="toc-number">4</span><span>BCDR Team & Responsibilities</span></a></li><li class="toc-item"><a href="#testing" class="toc-link"><span class="toc-number">5</span><span>Testing & Maintenance</span></a></li></ul></div>
+        <section id="objectives"><h2>1. BCDR Objectives</h2><p>This plan ensures SiKiRat can continue operating or rapidly recover from any disruption, from minor service degradation to complete regional failure.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">99.9%</h3><p>Uptime SLA Target</p></div><div class="card text-center"><h3 class="text-accent">&lt;4 hrs</h3><p>Recovery Time Objective</p></div><div class="card text-center"><h3 class="text-accent">&lt;1 hr</h3><p>Recovery Point Objective</p></div></div></section>
+        <section id="scenarios"><h2>2. Disaster Scenarios</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Likelihood</th><th>Impact</th><th>Response</th></tr></thead><tbody><tr><td><strong>AWS af-south-1 region failure</strong></td><td><span class="badge badge-primary">Low</span></td><td><span class="badge badge-danger">Critical</span></td><td>Failover to eu-west-1 (Ireland). Restore from cross-region snapshot. Update DNS. RTO: 4 hours.</td></tr><tr><td><strong>Database corruption</strong></td><td><span class="badge badge-primary">Low</span></td><td><span class="badge badge-danger">Critical</span></td><td>Point-in-time recovery to before corruption. Validate data integrity. RTO: 2 hours.</td></tr><tr><td><strong>Major security breach</strong></td><td><span class="badge badge-warning">Medium</span></td><td><span class="badge badge-danger">Critical</span></td><td>Activate incident response plan. Isolate affected systems. Notify regulators. RTO: varies.</td></tr><tr><td><strong>Key personnel unavailable</strong></td><td><span class="badge badge-warning">Medium</span></td><td><span class="badge badge-warning">Medium</span></td><td>Cross-trained team members. Documentation maintained. On-call rotation.</td></tr><tr><td><strong>Third-party service outage</strong> (SMS, WhatsApp, payment)</td><td><span class="badge badge-warning">Medium</span></td><td><span class="badge badge-warning">Medium</span></td><td>Switch to fallback provider. Queue messages for retry. Notify affected tenants.</td></tr></tbody></table></div></section>
+        <section id="rpo-rto"><h2>3. RPO & RTO Targets by Service</h2><div class="table-container"><table><thead><tr><th>Service</th><th>RPO (Data Loss Tolerance)</th><th>RTO (Recovery Time)</th><th>Method</th></tr></thead><tbody><tr><td><strong>API (FastAPI)</strong></td><td>0 (stateless)</td><td>15 minutes</td><td>Auto-scaling group in secondary region</td></tr><tr><td><strong>PostgreSQL Database</strong></td><td>1 hour</td><td>2 hours</td><td>RDS cross-region snapshot restore</td></tr><tr><td><strong>Redis Cache</strong></td><td>0 (reconstructable)</td><td>30 minutes</td><td>Rebuild from database on failover</td></tr><tr><td><strong>S3 Objects</strong></td><td>0 (versioned)</td><td>15 minutes</td><td>Cross-region replication (CRR)</td></tr><tr><td><strong>Celery Workers</strong></td><td>Messages preserved in Redis</td><td>30 minutes</td><td>Redeploy in secondary region</td></tr><tr><td><strong>AI/ML Service</strong></td><td>Models stored in S3</td><td>1 hour</td><td>Redeploy from container images + S3 models</td></tr></tbody></table></div></section>
+        <section id="team"><h2>4. BCDR Team & Responsibilities</h2><div class="table-container"><table><thead><tr><th>Role</th><th>Primary</th><th>Backup</th><th>Responsibilities</th></tr></thead><tbody><tr><td><strong>BCDR Commander</strong></td><td>CTO</td><td>VP Engineering</td><td>Overall decision-making, resource allocation, external communication</td></tr><tr><td><strong>Technical Lead</strong></td><td>DevOps Lead</td><td>Senior Backend Engineer</td><td>Execute recovery procedures, coordinate technical team</td></tr><tr><td><strong>Communications Lead</strong></td><td>CEO</td><td>Product Owner</td><td>Customer notifications, regulatory communication, press statements</td></tr><tr><td><strong>Legal Advisor</strong></td><td>External Counsel</td><td>Compliance Lead</td><td>Regulatory compliance, liability assessment, evidence preservation</td></tr></tbody></table></div></section>
+        <section id="testing"><h2>5. Testing & Maintenance</h2><div class="table-container"><table><thead><tr><th>Test Type</th><th>Frequency</th><th>Scope</th><th>Success Criteria</th></tr></thead><tbody><tr><td><strong>Tabletop Exercise</strong></td><td>Quarterly</td><td>Walk through one disaster scenario with BCDR team</td><td>All team members know their roles. Plan gaps identified and fixed.</td></tr><tr><td><strong>Technical DR Test</strong></td><td>Quarterly</td><td>Actually restore from backup in isolated environment</td><td>Data restored successfully. Applications functional. RTO/RPO met.</td></tr><tr><td><strong>Full Failover Test</strong></td><td>Annually</td><td>Simulate complete region failure. Failover to secondary region.</td><td>Service restored within RTO. Data loss within RPO. DNS updated.</td></tr><tr><td><strong>Plan Review</strong></td><td>Semi-annually</td><td>Review and update BCDR plan for accuracy</td><td>Contact info current. Procedures reflect current architecture.</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Mandatory:</strong> The BCDR plan is tested at least quarterly. Any gaps identified during testing must be addressed within 2 weeks. The plan is reviewed and updated after every major architecture change.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="data-retention-backup.html" class="footer-link">â† Data Retention</a><a href="../07-testing-quality-assurance/test-strategy.html" class="footer-link">Test Strategy â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

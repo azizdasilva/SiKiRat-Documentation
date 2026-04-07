@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Test Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Test Strategy & Coverage Requirements</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Owner:</strong> QA Lead</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Testing Overview</span></a></li><li class="toc-item"><a href="#pyramid" class="toc-link"><span class="toc-number">2</span><span>Testing Pyramid</span></a></li><li class="toc-item"><a href="#unit" class="toc-link"><span class="toc-number">3</span><span>Unit Testing</span></a></li><li class="toc-item"><a href="#integration" class="toc-link"><span class="toc-number">4</span><span>Integration Testing</span></a></li><li class="toc-item"><a href="#coverage" class="toc-link"><span class="toc-number">5</span><span>Coverage Requirements</span></a></li><li class="toc-item"><a href="#ci" class="toc-link"><span class="toc-number">6</span><span>CI/CD Integration</span></a></li></ul></div>
+        <section id="overview"><h2>1. Testing Overview</h2><p>SiKiRat follows a comprehensive testing strategy across all layers of the application stack. Our goal is to catch defects early, ensure reliability, and maintain confidence during rapid iteration.</p><div class="grid grid-4"><div class="card text-center"><h3 class="text-accent">â‰¥80%</h3><p>Code Coverage Target</p></div><div class="card text-center"><h3 class="text-accent">&lt;5%</h3><p>Bug Escape Rate</p></div><div class="card text-center"><h3 class="text-accent">&lt;10 min</h3><p>CI Pipeline Duration</p></div><div class="card text-center"><h3 class="text-accent">100%</h3><p>Automated PR Gates</p></div></div></section>
+        <section id="pyramid"><h2>2. Testing Pyramid</h2><div class="diagram-container"><div class="diagram-title">SiKiRat Testing Pyramid</div><div style="text-align:center;padding:24px;"><div style="background:var(--color-danger);color:white;padding:16px;border-radius:8px 8px 0 0;max-width:200px;margin:0 auto">E2E (Playwright)<br/><small>~200 tests</small></div><div style="background:var(--color-warning);color:#1A1A2E;padding:16px;max-width:400px;margin:0 auto">Integration Tests<br/><small>~500 tests</small></div><div style="background:var(--color-success);color:#1A1A2E;padding:16px;border-radius:0 0 8px 8px;max-width:600px;margin:0 auto">Unit Tests (Vitest, pytest)<br/><small>~2000+ tests</small></div></div></div></section>
+        <section id="unit"><h2>3. Unit Testing</h2><div class="table-container"><table><thead><tr><th>Layer</th><th>Framework</th><th>Target</th><th>Location</th></tr></thead><tbody><tr><td><strong>Frontend</strong></td><td>Vitest + React Testing Library</td><td>Components, hooks, utils, validators, Redux slices</td><td><code>frontend/**/*.test.tsx</code></td></tr><tr><td><strong>Backend</strong></td><td>pytest + pytest-asyncio</td><td>API endpoints, services, schemas, utils</td><td><code>backend/tests/unit/</code></td></tr><tr><td><strong>AI/ML</strong></td><td>pytest + custom evaluation</td><td>Model predictions, prompt outputs, behavioral scores</td><td><code>backend/tests/ml/</code></td></tr></tbody></table></div><h4>Key Unit Test Patterns:</h4><ul><li><strong>Arrange-Act-Assert:</strong> Every test follows this structure for clarity</li><li><strong>One assertion per test:</strong> Each test validates one specific behavior</li><li><strong>Mock external dependencies:</strong> Database, Redis, SMS providers, AI APIs â€” all mocked</li><li><strong>Factory pattern:</strong> Use factories (not fixtures) for test data creation</li><li><strong>Parameterized tests:</strong> Use <code>@pytest.mark.parametrize</code> for multi-input scenarios</li></ul></section>
+        <section id="integration"><h2>4. Integration Testing</h2><p>Integration tests validate interactions between components and external systems:</p><div class="table-container"><table><thead><tr><th>Integration</th><th>Tool</th><th>What's Tested</th></tr></thead><tbody><tr><td><strong>API â†” Database</strong></td><td>Testcontainers (PostgreSQL)</td><td>CRUD operations, queries, migrations, tenant isolation</td></tr><tr><td><strong>API â†” Redis</strong></td><td>Testcontainers (Redis)</td><td>Caching, rate limiting, sessions, Celery broker</td></tr><tr><td><strong>API â†” External APIs</strong></td><td>WireMock / responses mock</td><td>SMS delivery, WhatsApp messages, VoIP calls, payment webhooks</td></tr><tr><td><strong>API â†” Celery</strong></td><td>Eager task execution</td><td>Background job creation, task completion, error handling</td></tr><tr><td><strong>Frontend â†” API</strong></td><td>MSW (Mock Service Worker)</td><td>API calls, error states, loading states, pagination</td></tr></tbody></table></div></section>
+        <section id="coverage"><h2>5. Coverage Requirements</h2><div class="table-container"><table><thead><tr><th>Layer</th><th>Minimum Coverage</th><th>Enforcement</th><th>Exclusions</th></tr></thead><tbody><tr><td><strong>Backend (Python)</strong></td><td>â‰¥80% line coverage</td><td>pytest-cov in CI, fails PR if below threshold</td><td>alembic migrations, CLI entry points</td></tr><tr><td><strong>Frontend (TypeScript)</strong></td><td>â‰¥80% line coverage</td><td>Vitest coverage in CI, fails PR if below</td><td>Next.js generated files, storybook stories</td></tr><tr><td><strong>Critical modules</strong></td><td>â‰¥95% (auth, billing, multi-tenant)</td><td>Stricter threshold for security-sensitive code</td><td>None</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Important:</strong> Coverage is a minimum, not a goal. Write meaningful tests, not coverage-chasing tests. Code review evaluates test quality, not just quantity.</div></div></section>
+        <section id="ci"><h2>6. CI/CD Integration</h2><p>All tests run automatically on every PR via GitHub Actions:</p><div class="table-container"><table><thead><tr><th>Stage</th><th>Command</th><th>Duration Target</th><th>Blocks Merge?</th></tr></thead><tbody><tr><td><strong>Lint</strong></td><td><code>ruff check && eslint</code></td><td>&lt;1 min</td><td>âœ… Yes</td></tr><tr><td><strong>Type Check</strong></td><td><code>pyright && tsc --noEmit</code></td><td>&lt;2 min</td><td>âœ… Yes</td></tr><tr><td><strong>Unit Tests</strong></td><td><code>pytest && vitest run</code></td><td>&lt;5 min</td><td>âœ… Yes</td></tr><tr><td><strong>Integration Tests</strong></td><td><code>pytest tests/integration/</code></td><td>&lt;5 min</td><td>âœ… Yes</td></tr><tr><td><strong>Coverage Check</strong></td><td><code>pytest --cov --cov-fail-under=80</code></td><td>Included above</td><td>âœ… Yes</td></tr><tr><td><strong>E2E Tests</strong></td><td><code>playwright test</code></td><td>&lt;15 min</td><td>âš ï¸ Advisory (post-merge)</td></tr></tbody></table></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="../06-security-compliance/threat-model.html" class="footer-link">â† Threat Model</a><a href="e2e-testing.html" class="footer-link">E2E Testing â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

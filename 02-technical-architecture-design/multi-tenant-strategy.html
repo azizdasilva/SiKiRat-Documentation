@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Tenant Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Error Handling Strategy</span></a>
+          <a href="database-migration-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Multi-Tenant Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Multi-Tenant Data Isolation Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Isolation Model:</strong> Row-Level (Shared Schema, Shared Database)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#model" class="toc-link"><span class="toc-number">1</span><span>Isolation Model</span></a></li><li class="toc-item"><a href="#schema" class="toc-link"><span class="toc-number">2</span><span>Database Schema Design</span></a></li><li class="toc-item"><a href="#enforcement" class="toc-link"><span class="toc-number">3</span><span>Tenant Enforcement</span></a></li><li class="toc-item"><a href="#tenant-config" class="toc-link"><span class="toc-number">4</span><span>Per-Tenant Configuration</span></a></li><li class="toc-item"><a href="#testing" class="toc-link"><span class="toc-number">5</span><span>Tenant Isolation Testing</span></a></li></ul></div>
+        <section id="model"><h2>1. Isolation Model</h2><p>SiKiRat uses a <strong>shared schema, shared database</strong> model with <strong>row-level tenant isolation</strong>. This is the most cost-effective approach for a SaaS targeting African SMEs.</p><div class="grid grid-3"><div class="card" style="border-top:3px solid var(--color-success)"><h4>âœ… Chosen: Row-Level Isolation</h4><p><strong>Approach:</strong> All tenants share the same database and schema. Every table has a <code>tenant_id</code> column.</p><p><strong>Pros:</strong> Cost-effective, simple migrations, easy horizontal scaling</p><p><strong>Cons:</strong> Requires strict application-level enforcement, potential for data leakage if bugs exist</p></div><div class="card" style="border-top:3px solid var(--color-neutral-light)"><h4>âŒ Rejected: Schema-per-Tenant</h4><p><strong>Approach:</strong> Each tenant gets a separate PostgreSQL schema within the same database.</p><p><strong>Rejected because:</strong> Complex migrations (multiply by N tenants), harder to scale, expensive</p></div><div class="card" style="border-top:3px solid var(--color-neutral-light)"><h4>âŒ Rejected: Database-per-Tenant</h4><p><strong>Approach:</strong> Each tenant gets a dedicated PostgreSQL database.</p><p><strong>Rejected because:</strong> Prohibitively expensive at scale, operational nightmare for 1000+ tenants</p></div></div></section>
+        <section id="schema"><h2>2. Database Schema Design</h2><p>Every table in the database MUST include a <code>tenant_id</code> column as a foreign key to the <code>tenants</code> table:</p><pre><code class="language-sql">-- Tenant table
+CREATE TABLE tenants (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL,
+    subdomain VARCHAR(100) UNIQUE NOT NULL,
+    plan VARCHAR(50) DEFAULT 'free',
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ
+);
+
+-- Example: Users table with tenant_id
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id UUID NOT NULL REFERENCES tenants(id),
+    email VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ,
+    -- Partial index for active records only
+    UNIQUE (tenant_id, email) WHERE deleted_at IS NULL
+);
+
+-- Composite index for tenant-scoped queries
+CREATE INDEX idx_users_tenant_id ON users(tenant_id);
+CREATE INDEX idx_users_tenant_role ON users(tenant_id, role);</code></pre></section>
+        <section id="enforcement"><h2>3. Tenant Enforcement</h2><p>Tenant isolation is enforced at <strong>three layers</strong> to prevent data leakage:</p><div class="table-container"><table><thead><tr><th>Layer</th><th>Mechanism</th><th>Description</th></tr></thead><tbody><tr><td><strong>1. API Middleware</strong></td><td><code>TenantContextMiddleware</code></td><td>Extracts tenant_id from JWT token on every request. Attaches to request context. Rejects requests with missing/invalid tenant.</td></tr><tr><td><strong>2. SQLAlchemy Query Scoping</strong></td><td><code>tenant_scope</code> mixin</td><td>All ORM queries automatically include <code>WHERE tenant_id = :current_tenant_id</code>. Developers cannot bypass without explicit override (logged and audited).</td></tr><tr><td><strong>3. Database Row-Level Security</strong></td><td>PostgreSQL RLS policies</td><td>Database-level policies ensure that even direct SQL access is scoped to the current tenant. Activated for all tables containing tenant data.</td></tr></tbody></table></div><div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Critical:</strong> Never write raw SQL queries without tenant_id scoping. Always use the ORM's tenant-scoped query methods. Any override MUST be approved by CISO and logged to audit trail.</div></div></section>
+        <section id="tenant-config"><h2>4. Per-Tenant Configuration</h2><p>Each tenant can customize their SiKiRat experience:</p><div class="table-container"><table><thead><tr><th>Configuration</th><th>Example</th><th>Storage</th></tr></thead><tbody><tr><td>Branding</td><td>Logo, colors, custom domain</td><td><code>tenants.branding_config JSONB</code></td></tr><tr><td>Simulation Policy</td><td>Frequency, difficulty, channels</td><td><code>tenants.simulation_policy JSONB</code></td></tr><tr><td>Training Policy</td><td>Required modules, deadlines</td><td><code>tenants.training_policy JSONB</code></td></tr><tr><td>Notification Settings</td><td>Email, WhatsApp, SMS preferences</td><td><code>tenants.notification_config JSONB</code></td></tr><tr><td>Compliance Frameworks</td><td>POPIA, NDPR, Kenya DPA</td><td><code>tenants.compliance_frameworks ARRAY</code></td></tr><tr><td>Language Preferences</td><td>Primary + secondary languages</td><td><code>tenants.languages ARRAY</code></td></tr></tbody></table></div></section>
+        <section id="testing"><h2>5. Tenant Isolation Testing</h2><p>Automated tests validate tenant isolation on every PR:</p><ul><li><strong>Unit tests:</strong> Every ORM query is tested to include tenant_id filter</li><li><strong>Integration tests:</strong> API requests from Tenant A cannot access Tenant B's data</li><li><strong>Penetration tests:</strong> Quarterly security tests include tenant isolation bypass attempts</li><li><strong>Automated audit:</strong> Monthly script scans all queries for missing tenant scoping</li></ul><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Zero-tolerance policy:</strong> Any tenant isolation bug is treated as a <strong>P0 security incident</strong>. Immediate investigation, customer notification within 24 hours, and fix deployed within 48 hours.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="architecture-decisions.html" class="footer-link">â† Architecture Decisions</a><a href="event-driven-architecture.html" class="footer-link">Event-Driven Architecture â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

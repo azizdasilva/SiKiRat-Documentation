@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue-Green Deployment - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Blue-Green Deployment</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Blue-Green & Canary Deployment Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Strategy:</strong> Blue-Green for major releases, Canary for patches</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Deployment Strategy Overview</span></a></li><li class="toc-item"><a href="#blue-green" class="toc-link"><span class="toc-number">2</span><span>Blue-Green Deployment</span></a></li><li class="toc-item"><a href="#canary" class="toc-link"><span class="toc-number">3</span><span>Canary Deployment</span></a></li><li class="toc-item"><a href="#rollback" class="toc-link"><span class="toc-number">4</span><span>Rollback Procedures</span></a></li><li class="toc-item"><a href="#database" class="toc-link"><span class="toc-number">5</span><span>Database Migration Strategy</span></a></li></ul></div>
+        <section id="overview"><h2>1. Deployment Strategy Overview</h2><p>SiKiRat uses two deployment strategies based on release type:</p><div class="grid grid-2"><div class="card"><h4>Blue-Green Deployment</h4><p><strong>Used for:</strong> Major releases (v1.x â†’ v2.x), schema changes, feature flag rollouts</p><p><strong>Zero downtime:</strong> Both environments run in parallel. Traffic switched atomically.</p><p><strong>Instant rollback:</strong> Switch traffic back to blue environment if green fails.</p></div><div class="card"><h4>Canary Deployment</h4><p><strong>Used for:</strong> Minor releases (v1.2 â†’ v1.3), bug fixes, non-breaking changes</p><p><strong>Gradual rollout:</strong> 5% â†’ 25% â†’ 50% â†’ 100% traffic over 1-2 hours</p><p><strong>Auto-rollback:</strong> If error rate exceeds 1%, automatically roll back.</p></div></div></section>
+        <section id="blue-green"><h2>2. Blue-Green Deployment Process</h2><div class="diagram-container"><div class="diagram-title">Blue-Green Deployment Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Blue (Live)<br/><small>Current production<br/>serving 100% traffic</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Deploy Green<br/><small>New version deployed<br/>alongside blue (no traffic)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Health Checks<br/><small>Green passes all<br/>health checks & smoke tests</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Switch Traffic<br/><small>ALB listener updated<br/>to route to Green</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Green is Live<br/><small>Blue kept as<br/>instant rollback option</small></div></div></div></div><div class="table-container"><table><thead><tr><th>Step</th><th>Action</th><th>Duration</th><th>Verification</th></tr></thead><tbody><tr><td>1</td><td>Deploy new version to Green environment</td><td>10-15 minutes</td><td>Pod health checks pass</td></tr><tr><td>2</td><td>Run smoke tests against Green</td><td>5 minutes</td><td>All E2E smoke tests pass</td></tr><tr><td>3</td><td>Switch ALB traffic from Blue to Green</td><td>&lt;1 second</td><td>CloudWatch shows traffic shift</td></tr><tr><td>4</td><td>Monitor Green for 30 minutes</td><td>30 minutes</td><td>Error rate &lt;0.1%, latency within budget</td></tr><tr><td>5</td><td>Terminate Blue environment (or keep for 24hrs)</td><td>5 minutes</td><td>Resources cleaned up, cost saved</td></tr></tbody></table></div></section>
+        <section id="canary"><h2>3. Canary Deployment</h2><p>For minor releases, traffic is gradually shifted to the new version:</p><div class="table-container"><table><thead><tr><th>Stage</th><th>Traffic %</th><th>Duration</th><th>Go/No-Go Criteria</th></tr></thead><tbody><tr><td><strong>Initial</strong></td><td>5%</td><td>15 minutes</td><td>No 5xx errors, latency within 10% of baseline</td></tr><tr><td><strong>Expanded</strong></td><td>25%</td><td>15 minutes</td><td>Error rate &lt;0.5%, no user complaints</td></tr><tr><td><strong>Majority</strong></td><td>50%</td><td>30 minutes</td><td>Same as above + business metrics stable</td></tr><tr><td><strong>Full</strong></td><td>100%</td><td>N/A</td><td>Old version pods terminated</td></tr></tbody></table></div><h4>Automatic Canary Rollback Triggers:</h4><ul><li>Error rate exceeds 1% for 2 consecutive minutes</li><li>p95 latency exceeds 500ms for 5 consecutive minutes</li><li>Any P0 alert fires during canary window</li><li>Business metrics (active users, campaign sends) drop by &gt;10%</li></ul></section>
+        <section id="rollback"><h2>4. Rollback Procedures</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Rollback Method</th><th>Estimated Time</th><th>Data Impact</th></tr></thead><tbody><tr><td><strong>Blue-Green: Green fails health checks</strong></td><td>Traffic stays on Blue. Green terminated. Investigate and fix.</td><td>0 minutes (no switch happened)</td><td>No impact</td></tr><tr><td><strong>Blue-Green: Green passes but fails after 1 hour</strong></td><td>Switch ALB traffic back to Blue. Green terminated.</td><td>&lt;1 second</td><td>No impact (Blue state is preserved)</td></tr><tr><td><strong>Canary: Error spike at 5% traffic</strong></td><td>Auto-rollback: traffic returns to 100% on old version. Green terminated.</td><td>&lt;30 seconds</td><td>No impact (only 5% of users briefly affected)</td></tr><tr><td><strong>Database migration failure</strong></td><td>Restore from pre-migration backup. Previous app version deployed.</td><td>15-30 minutes</td><td>Minimal (data from migration window may be lost)</td></tr></tbody></table></div></section>
+        <section id="database"><h2>5. Database Migration Strategy</h2><p>Database migrations are applied BEFORE application deployment to ensure backward compatibility:</p><div class="diagram-container"><div class="diagram-title">Migration + Deployment Order</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Run database<br/>migrations<br/>(backward-compatible)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. Deploy new<br/>application version<br/>(Blue or Canary)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. Verify application<br/>works with migrated<br/>database</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">4. Switch traffic<br/>(if Blue-Green)<br/>or continue rollout</div></div></div></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Rule:</strong> All database migrations must be backward-compatible. New columns must be nullable. Removed columns must be deprecated (not dropped) for one release cycle before removal. This ensures the old application version continues to work during blue-green transitions.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="monitoring-observability.html" class="footer-link">â† Monitoring</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

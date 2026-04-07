@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacity Planning & Scaling Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+          <a href="cloud-cost-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Cloud Cost Optimization</span></a>
+          <a href="ssl-tls-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">SSL/TLS Management</span></a>
+          <a href="log-aggregation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Log Aggregation</span></a>
+          <a href="multi-cloud-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span class="nav-link-text">Multi-Cloud Strategy</span></a>
+          <a href="configuration-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span class="nav-link-text">Configuration Management</span></a>
+          <a href="capacity-planning.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg><span class="nav-link-text">Capacity Planning</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Capacity Planning</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Capacity Planning & Scaling Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Review:</strong> Quarterly</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Capacity Planning Overview</span></a></li><li class="toc-item"><a href="#projections" class="toc-link"><span class="toc-number">2</span><td>Growth Projections</td></tr></thead><tbody><tr><td><strong>Year 1</strong></td><td>10,000 users</td><td>3 API pods, 2 worker pods, db.t3.medium</td><td>$535/month</td></tr><tr><td><strong>Year 2</strong></td><td>35,000 users</td><td>5 API pods, 4 worker pods, db.r6g.large</td><td>$1,200/month</td></tr><tr><td><strong>Year 3</strong></td><td>80,000 users</td><td>8 API pods, 8 worker pods, db.r6g.xlarge + read replica</td><td>$2,800/month</td></tr></tbody></table></div></section>
+        <section id="scaling"><h2>3. Auto-Scaling Configuration</h2><div class="table-container"><table><thead><tr><th>Component</th><td>Min Pods</td><td>Max Pods</td><td>Scale-Up Trigger</td><td>Scale-Down Trigger</td></tr></thead><tbody><tr><td><strong>API (FastAPI)</strong></td><td>3</td><td>10</td><td>CPU >70% for 3 minutes OR queue depth >100</td><td>CPU <30% for 10 minutes</td></tr><tr><td><strong>Celery Workers</strong></td><td>2</td><td>10</td><td>Celery queue depth >200 tasks</td><td>Queue depth <20 for 10 minutes</td></tr><tr><td><strong>AI Inference</strong></td><td>1</td><td>5</td><td>Celery AI queue depth >50 tasks</td><td>Queue depth <10 for 10 minutes</td></tr><tr><td><strong>Next.js (SSR)</strong></td><td>2</td><td>6</td><td>CPU >70% for 3 minutes</td><td>CPU <30% for 10 minutes</td></tr></tbody></table></div></section>
+        <section id="database"><h2>4. Database Scaling Strategy</h2><div class="table-container"><table><thead><tr><th>User Count</th><td>Instance Type</td><td>Storage</td><td>Read Replicas</td></tr></thead><tbody><tr><td><strong>0-15,000</strong></td><td>db.t3.medium</td><td>100 GB gp3</td><td>0</td></tr><tr><td><strong>15,000-50,000</strong></td><td>db.r6g.large</td><td>200 GB gp3</td><td>1 (for analytics queries)</td></tr><tr><td><strong>50,000-100,000</strong></td><td>db.r6g.xlarge</td><td>500 GB gp3</td><td>2 (analytics + reporting)</td></tr><tr><td><strong>100,000+</strong></td><td>db.r6g.2xlarge</td><td>1 TB gp3</td><td>3 (analytics + reporting + backup)</td></tr></tbody></table></div></section>
+        <section id="review"><h2>5. Quarterly Review Process</h2><div class="diagram-container"><div class="diagram-title">Capacity Review Cycle</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Review metrics:<br/>CPU, memory, disk,<br/>network, queue depth</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. Compare actual<br/>growth vs. projections<br/>identify gaps</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. Update capacity plan<br/>adjust scaling thresholds<br/>plan upgrades</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">4. Implement changes<br/>during maintenance<br/>window</div></div></div></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Rule:</strong> Capacity planning is reviewed quarterly and after every major release. Infrastructure upgrades are planned at least 2 months before projected capacity limits are reached. Emergency scaling (auto-scaling) handles short-term spikes, but long-term growth requires planned upgrades.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="configuration-management.html" class="footer-link">â† Configuration</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

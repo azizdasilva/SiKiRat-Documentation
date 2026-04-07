@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Migration Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Error Handling</span></a>
+          <a href="database-migration-strategy.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Database Migration Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Database Migration Strategy & Rollback Plan</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> Alembic 1.13+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#tooling" class="toc-link"><span class="toc-number">1</span><span>Migration Tooling</span></a></li><li class="toc-item"><a href="#structure" class="toc-link"><span class="toc-number">2</span><span>Migration File Structure</span></a></li><li class="toc-item"><a href="#process" class="toc-link"><span class="toc-number">3</span><span>Migration Process</span></a></li><li class="toc-item"><a href="#rollback" class="toc-link"><span class="toc-number">4</span><span>Rollback Plan</span></a></li><li class="toc-item"><a href="#safety" class="toc-link"><span class="toc-number">5</span><span>Safety Rules</span></a></li></ul></div>
+        <section id="tooling"><h2>1. Migration Tooling</h2><p>SiKiRat uses <strong>Alembic</strong> for PostgreSQL database migrations:</p><ul><li><strong>Auto-generation:</strong> <code>alembic revision --autogenerate</code> detects model changes</li><li><strong>Manual review:</strong> All auto-generated migrations MUST be reviewed before committing</li><li><strong>Reversible:</strong> Every migration must have both <code>upgrade()</code> and <code>downgrade()</code></li><li><strong>Versioned:</strong> Migrations are versioned in git alongside application code</li></ul></section>
+        <section id="structure"><h2>2. Migration File Structure</h2><pre><code class="language-text">backend/
+â”œâ”€â”€ alembic.ini                    # Alembic configuration
+â”œâ”€â”€ alembic/
+â”‚   â”œâ”€â”€ env.py                     # Migration environment setup
+â”‚   â”œâ”€â”€ script.py.mako             # Template for new migrations
+â”‚   â”œâ”€â”€ versions/
+â”‚   â”‚   â”œâ”€â”€ 001_create_tenants.py  # Initial schema
+â”‚   â”‚   â”œâ”€â”€ 002_create_users.py
+â”‚   â”‚   â”œâ”€â”€ 003_create_campaigns.py
+â”‚   â”‚   â”œâ”€â”€ 004_add_rbac_roles.py
+â”‚   â”‚   â””â”€â”€ ...
+â”‚   â””â”€â”€ README.md                  # Migration conventions</code></pre><pre><code class="language-python"># Example migration file
+"""add risk_score column to users table
+
+Revision ID: 004_add_rbac_roles
+Revises: 003_create_campaigns
+Create Date: 2026-04-06 10:00:00
+"""
+from alembic import op
+import sqlalchemy as sa
+
+revision = '004_add_rbac_roles'
+down_revision = '003_create_campaigns'
+
+def upgrade():
+    op.add_column('users', sa.Column('risk_score', sa.Integer(), nullable=True, default=50))
+    op.create_index('idx_users_risk_score', 'users', ['risk_score'])
+
+def downgrade():
+    op.drop_index('idx_users_risk_score', 'users')
+    op.drop_column('users', 'risk_score')</code></pre></section>
+        <section id="process"><h2>3. Migration Process</h2><div class="diagram-container"><div class="diagram-title">Migration Deployment Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Developer creates<br/>migration + reviews<br/>auto-generated SQL</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. PR includes migration<br/>file, reviewed by<br/>DBA/Tech Lead</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. CI runs migration<br/>against test DB,<br/>verifies upgrade+downgrade</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">4. Deploy: run migration<br/>BEFORE application code<br/>deployment</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">5. Verify migration<br/>success, monitor<br/>database metrics</div></div></div></div></section>
+        <section id="rollback"><h2>4. Rollback Plan</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Action</th><th>Estimated Duration</th></tr></thead><tbody><tr><td><strong>Migration fails during apply</strong></td><td>Alembic auto-rolls back transaction (PostgreSQL DDL is transactional). Investigate, fix, retry.</td><td>5-15 minutes</td></tr><tr><td><strong>Migration succeeds but causes app errors</strong></td><td>Run <code>alembic downgrade -1</code> to revert. Deploy previous app version.</td><td>10-30 minutes</td></tr><tr><td><strong>Migration corrupts data</strong></td><td>Restore from latest backup (RDS point-in-time restore, RPO < 1 hour). Investigate root cause.</td><td>1-4 hours</td></tr><tr><td><strong>Non-reversible migration (data loss)</strong></td><td>Must have data backup before running. Document irreversible migrations explicitly.</td><td>Varies</td></tr></tbody></table></div><div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Critical Rule:</strong> Never deploy a migration that cannot be safely rolled back. If a migration is inherently irreversible (e.g., dropping a column with data), it must be approved by CTO and have a verified backup before execution.</div></div></section>
+        <section id="safety"><h2>5. Safety Rules</h2><div class="grid grid-2"><div class="card" style="border-top:3px solid var(--color-success)"><h4>âœ… Safe Operations (can run during business hours)</h4><ul><li>Adding nullable columns</li><li>Adding indexes (CONCURRENTLY)</li><li>Adding check constraints</li><li>Creating new tables</li><li>Renaming columns (with application dual-write support)</li></ul></div><div class="card" style="border-top:3px solid var(--color-danger)"><h4>âŒ Dangerous Operations (require maintenance window)</h4><ul><li>Dropping columns or tables</li><li>Changing column types (may lock table)</li><li>Adding NOT NULL columns to large tables</li><li>Adding foreign keys on large tables</li><li>Renaming tables without application dual-read support</li></ul></div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="error-handling-strategy.html" class="footer-link">â† Error Handling</a><a href="../03-frontend-development/component-library.html" class="footer-link">Component Library â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

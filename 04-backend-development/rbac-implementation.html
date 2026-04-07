@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBAC Implementation - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>RBAC Implementation</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>RBAC Implementation Guide</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Roles:</strong> 5 | <strong>Model:</strong> Hierarchical RBAC</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#roles" class="toc-link"><span class="toc-number">1</span><span>Role Definitions</span></a></li><li class="toc-item"><a href="#permissions" class="toc-link"><span class="toc-number">2</span><span>Permissions Matrix</span></a></li><li class="toc-item"><a href="#implementation" class="toc-link"><span class="toc-number">3</span><span>Implementation (FastAPI)</span></a></li><li class="toc-item"><a href="#jwt" class="toc-link"><span class="toc-number">4</span><span>JWT Claims</span></a></li><li class="toc-item"><a href="#tenant" class="toc-link"><span class="toc-number">5</span><span>Tenant-Scoped RBAC</span></a></li></ul></div>
+        <section id="roles"><h2>1. Role Definitions</h2><div class="table-container"><table><thead><tr><th>Role</th><th>Description</th><th>Typical User</th><th>Hierarchy Level</th></tr></thead><tbody><tr><td><code>super_admin</code></td><td>Platform-wide admin. Can manage all tenants, billing, features.</td><td>SiKiRat staff only</td><td>5 (highest)</td></tr><tr><td><code>admin</code></td><td>Tenant-level admin. Full control over organization: users, campaigns, settings.</td><td>IT Manager, CISO</td><td>4</td></tr><tr><td><code>manager</code></td><td>Can create/manage campaigns, view reports, assign training. Cannot manage users or billing.</td><td>Security team lead</td><td>3</td></tr><tr><td><code>user</code></td><td>End user. Receives simulations, completes training, reports phish.</td><td>Employee</td><td>2</td></tr><tr><td><code>auditor</code></td><td>Read-only access to all data, reports, and audit logs. Cannot modify anything.</td><td>Compliance officer, external auditor</td><td>1</td></tr></tbody></table></div></section>
+        <section id="permissions"><h2>2. Permissions Matrix</h2><div class="table-container"><table><thead><tr><th>Permission</th><th>super_admin</th><th>admin</th><th>manager</th><th>user</th><th>auditor</th></tr></thead><tbody><tr><td>View own profile</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âœ…</td></tr><tr><td>View campaign reports</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âœ…</td></tr><tr><td>Create campaigns</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âŒ</td></tr><tr><td>Manage users</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âŒ</td><td>âŒ</td></tr><tr><td>Manage billing</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âŒ</td><td>âŒ</td></tr><tr><td>Manage tenant settings</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âŒ</td><td>âŒ</td></tr><tr><td>View audit logs</td><td>âœ…</td><td>âœ…</td><td>âŒ</td><td>âŒ</td><td>âœ…</td></tr><tr><td>Delete tenant</td><td>âœ…</td><td>âŒ</td><td>âŒ</td><td>âŒ</td><td>âŒ</td></tr><tr><td>Report phish</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âœ…</td></tr><tr><td>Complete training</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âœ…</td><td>âŒ</td></tr></tbody></table></div></section>
+        <section id="implementation"><h2>3. Implementation (FastAPI)</h2><pre><code class="language-python"># app/core/rbac.py
+from enum import Enum
+from functools import wraps
+from fastapi import HTTPException, Depends
+
+class Role(Enum):
+    SUPER_ADMIN = "super_admin"
+    ADMIN = "admin"
+    MANAGER = "manager"
+    USER = "user"
+    AUDITOR = "auditor"
+
+# Permission hierarchy (higher roles inherit lower role permissions)
+ROLE_HIERARCHY = {
+    Role.SUPER_ADMIN: 5,
+    Role.ADMIN: 4,
+    Role.MANAGER: 3,
+    Role.USER: 2,
+    Role.AUDITOR: 1,
+}
+
+def require_role(minimum_role: Role):
+    """FastAPI dependency that enforces minimum role requirement."""
+    def checker(current_user: User = Depends(get_current_user)):
+        if ROLE_HIERARCHY[current_user.role] < ROLE_HIERARCHY[minimum_role]:
+            raise HTTPException(
+                status_code=403,
+                detail=f"Insufficient permissions. Required: {minimum_role.value}"
+            )
+        return current_user
+    return checker
+
+# Usage in routes
+@router.delete("/users/{user_id}")
+async def delete_user(
+    user_id: UUID,
+    current_user: User = Depends(require_role(Role.ADMIN))
+):
+    # Only admin+ can delete users
+    pass</code></pre></section>
+        <section id="jwt"><h2>4. JWT Claims</h2><p>Every JWT access token includes role and tenant information:</p><pre><code class="language-json">{
+  "sub": "user-uuid",
+  "email": "amina@bank.ng",
+  "role": "admin",
+  "tenant_id": "tenant-uuid",
+  "permissions": ["read:users", "write:campaigns", "read:reports"],
+  "exp": 1712400000,
+  "iat": 1712396400
+}</code></pre></section>
+        <section id="tenant"><h2>5. Tenant-Scoped RBAC</h2><p>Roles are scoped to a tenant. A user can have different roles in different tenants:</p><div class="table-container"><table><thead><tr><th>User</th><th>Tenant A (Nigerian Bank)</th><th>Tenant B (Kenyan Hospital)</th></tr></thead><tbody><tr><td>Amina</td><td><code>admin</code></td><td><code>auditor</code></td></tr><tr><td>Kwame</td><td><code>manager</code></td><td><code>user</code></td></tr></tbody></table></div><p><strong>Database:</strong> <code>user_tenant_roles</code> junction table stores (user_id, tenant_id, role) tuples.</p><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Security:</strong> Every API request validates both role AND tenant_id from JWT. Cross-tenant access is impossible â€” a user's role in Tenant A grants zero access to Tenant B's data.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="auth-flows.html" class="footer-link">â† Auth Flows</a><a href="rate-limiting.html" class="footer-link">Rate Limiting â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

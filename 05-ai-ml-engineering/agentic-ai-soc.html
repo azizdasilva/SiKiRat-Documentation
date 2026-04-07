@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic AI SOC Triage - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+          <a href="phishing-detection-engine.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Phishing Detection Engine</span></a>
+          <a href="behavioral-analytics.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Behavioral Analytics</span></a>
+          <a href="threat-forecasting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Threat Forecasting</span></a>
+          <a href="agentic-ai-soc.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Agentic AI SOC Triage</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>Agentic AI SOC Triage</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Agentic AI for Automated SOC Triage</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Phase:</strong> 3 (Months 7-9)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Agentic AI Overview</span></a></li><li class="toc-item"><a href="#agents" class="toc-link"><span class="toc-number">2</span><td>AI Agent Architecture</td></tr></thead><tbody><tr><td><strong>Triage Agent</strong></td><td>Analyzes reported phish, checks IOCs, assigns severity</td><td>Autonomous (no human approval for Low/Medium)</td></tr><tr><td><strong>Investigation Agent</strong></td><td>Correlates with internal data, external intel, user context</td><td>Autonomous for data gathering, recommendations for action</td></tr><tr><td><strong>Response Agent</strong></td><td>Executes containment actions (block, quarantine, notify)</td><td>Human-in-the-loop for HIGH/CRITICAL, autonomous for LOW</td></tr></tbody></table></div></section>
+        <section id="agents"><h2>2. AI Agent Architecture</h2><div class="diagram-container"><div class="diagram-title">Multi-Agent SOC Triage Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">User reports<br/>phishing email<br/>via plugin/app</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-primary)"><div class="arch-node-label">TRIAGE AGENT<br/>Analyze email<br/>Check sender<br/>Scan links<br/>Assign severity</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-secondary)"><div class="arch-node-label">INVESTIGATION AGENT<br/>Cross-reference sims<br/>Check threat intel<br/>Map to MITRE ATT&CK</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-accent)"><div class="arch-node-label">RESPONSE AGENT<br/>Block sender<br/>Quarantine emails<br/>Notify users<br/>Create ticket</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Human Analyst<br/>Review (if HIGH+)<br/>Approve or override</div></div></div></div></section>
+        <section id="triage"><h2>3. Triage Agent Details</h2><div class="table-container"><table><thead><tr><th>Analysis Step</th><td>Method</td><td>Output</td></tr></thead><tbody><tr><td><strong>Email header analysis</strong></td><td>Parse headers, check SPF/DKIM/DMARC, analyze routing path</td><td>Header authenticity score (0-100)</td></tr><tr><td><strong>Sender reputation check</strong></td><td>Query threat intelligence feeds, historical sending patterns</td><td>Sender risk score (0-100)</td></tr><tr><td><strong>Link scanning</strong></td><td>Sandbox URL analysis, domain reputation, redirect chain analysis</td><td>Link risk score (0-100) per URL</td></tr><tr><td><strong>Attachment analysis</strong></td><td>File type check, entropy analysis, sandbox detonation</td><td>Attachment risk score (0-100)</td></tr><tr><td><strong>NLP content analysis</strong></td><td>Phishing detection engine (RoBERTa) analyzes email body</td><td>Content risk score (0-100)</td></tr><tr><td><strong>Severity assignment</strong></td><td>Weighted ensemble of all scores + contextual factors</td><td>Overall severity: Low / Medium / High / Critical</td></tr></tbody></table></div></section>
+        <section id="investigation"><h2>4. Investigation Agent Details</h2><p>The Investigation Agent enriches the triage findings with broader context:</p><div class="table-container"><table><thead><tr><th>Enrichment Source</th><td>Data Retrieved</td><td>Purpose</td></tr></thead><tbody><tr><td><strong>Internal simulation data</strong></td><td>Has this user fallen for similar simulations before?</td><td>Assess user vulnerability, recommend targeted training</td></tr><tr><td><strong>Cross-tenant analysis</strong></td><td>Have other SiKiRat customers received this same phish?</td><td>Determine if this is a targeted or widespread campaign</td></tr><tr><td><strong>External threat intel</strong></td><td>CERT advisories, MITRE ATT&CK mapping, known campaign attribution</td><td>Contextualize threat within broader attack landscape</td></tr><tr><td><strong>User context</strong></td><td>User's role, department, access level, data sensitivity</td><td>Assess potential impact if user had complied</td></tr></tbody></table></div></section>
+        <section id="response"><h2>5. Response Agent Details</h2><p>Based on severity, the Response Agent executes containment actions:</p><div class="table-container"><table><thead><tr><th>Severity</th><td>Automated Actions</td><td>Human Approval Required</td></tr></thead><tbody><tr><td><span class="badge badge-success">Low</span></td><td>Log incident, update threat dashboard, recommend training</td><td>No</td></tr><tr><td><span class="badge badge-primary">Medium</span></td><td>Low actions + notify user's manager, create SOC ticket</td><td>No</td></tr><tr><td><span class="badge badge-warning">High</span></td><td>Medium actions + block sender domain, quarantine similar emails</td><td>Yes (analyst must approve within 30 min)</td></tr><tr><td><span class="badge badge-danger">Critical</span></td><td>High actions + notify all potentially affected users, escalate to CISO</td><td>Yes (analyst + CISO approval required)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Safety Guardrails:</strong> The Response Agent can NEVER delete data, modify user permissions, or shut down systems. All containment actions are reversible. A complete audit log of every AI decision and action is maintained for compliance review.</div></div></section>
+        <section id="impact"><h2>6. Expected Impact</h2><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">60-80%</h3><p>Reduction in SOC Analyst Workload</p></div><div class="card text-center"><h3 class="text-accent">&lt;5 min</h3><p>Average Triage Time (vs. 30 min manual)</p></div><div class="card text-center"><h3 class="text-accent">100%</h3><p>Consistent Response (no human fatigue)</p></div></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Competitive Positioning:</strong> Cofense offers basic triage but not agentic AI. CrowdStrike Falcon has Charlotte AI but not focused on human risk. SiKiRat is first to market with autonomous human risk mitigation â€” AI agents that not only detect but respond to phishing threats end-to-end.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="threat-forecasting.html" class="footer-link">â† Threat Forecasting</a><a href="../06-security-compliance/threat-model.html" class="footer-link">Threat Model â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Security & Firewall - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">06 - Security & Compliance</div>
+          <a href="threat-model.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Model</span></a>
+          <a href="encryption-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">Encryption Strategy</span></a>
+          <a href="incident-response.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Incident Response</span></a>
+          <a href="popia-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg><span class="nav-link-text">POPIA Compliance</span></a>
+          <a href="ndpr-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">NDPR Compliance</span></a>
+          <a href="coppa-gdpr-kids.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="nav-link-text">COPPA & GDPR-K</span></a>
+          <a href="data-retention-backup.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Data Retention & Backup</span></a>
+          <a href="business-continuity.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Business Continuity</span></a>
+          <a href="accessibility-wcag.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility (WCAG)</span></a>
+          <a href="secrets-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Secrets Management</span></a>
+          <a href="network-security.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span class="nav-link-text">Network Security</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Security & Compliance</a><span class="header-breadcrumb-separator">â€º</span><span>Network Security & Firewall</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Network Security & Firewall Configuration</h1>
+        <div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Classification:</strong> CONFIDENTIAL</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#architecture" class="toc-link"><span class="toc-number">1</span><span>Network Architecture</span></a></li><li class="toc-item"><a href="#security-groups" class="toc-link"><span class="toc-number">2</span><span>Security Groups</span></a></li><li class="toc-item"><a href="#waf" class="toc-link"><span class="toc-number">3</span><span>WAF Rules</span></a></li><li class="toc-item"><a href="#ddos" class="toc-link"><span class="toc-number">4</span><span>DDoS Protection</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">5</span><span>Network Monitoring</span></a></li></ul></div>
+        <section id="architecture"><h2>1. Network Architecture</h2><p>SiKiRat uses a layered network architecture with defense-in-depth:</p><div class="diagram-container"><div class="diagram-title">Network Layers</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Public Internet<br/><small>Untrusted</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-warning)"><div class="arch-node-label">CloudFront + WAF<br/><small>Edge protection</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-primary)"><div class="arch-node-label">Public Subnet<br/><small>ALB (Layer 7)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-accent)"><div class="arch-node-label">Private Subnet<br/><small>EKS Pods (API, Workers)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Isolated Subnet<br/><small>RDS, ElastiCache</small></div></div></div></div></section>
+        <section id="security-groups"><h2>2. Security Groups (AWS)</h2><div class="table-container"><table><thead><tr><th>Security Group</th><th>Inbound Rules</th><th>Outbound Rules</th></tr></thead><tbody><tr><td><strong>ALB-SG</strong></td><td>443 from 0.0.0.0/0 (HTTPS)</td><td>8080 to EKS-SG only</td></tr><tr><td><strong>EKS-SG (API)</strong></td><td>8080 from ALB-SG only</td><td>5432 to RDS-SG, 6379 to Redis-SG, 443 to external APIs</td></tr><tr><td><strong>EKS-SG (Workers)</strong></td><td>None (no inbound)</td><td>5432 to RDS-SG, 6379 to Redis-SG, 443 to external APIs</td></tr><tr><td><strong>RDS-SG</strong></td><td>5432 from EKS-SG only</td><td>None (no outbound)</td></tr><tr><td><strong>Redis-SG</strong></td><td>6379 from EKS-SG only</td><td>None (no outbound)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Principle:</strong> Least-privilege networking. Each security group allows only the minimum ports and sources required. No security group allows inbound from 0.0.0.0/0 except the ALB (HTTPS only).</div></div></section>
+        <section id="waf"><h2>3. AWS WAF Rules</h2><div class="table-container"><table><thead><tr><th>Rule</th><th>Type</th><th>Action</th><th>Description</th></tr></thead><tbody><tr><td><strong>SQL Injection (SQLi)</strong></td><td>AWS Managed Rule</td><td>Block</td><td>Blocks common SQL injection patterns</td></tr><tr><td><strong>Cross-Site Scripting (XSS)</strong></td><td>AWS Managed Rule</td><td>Block</td><td>Blocks common XSS patterns</td></tr><tr><td><strong>Known Bad Inputs</strong></td><td>AWS Managed Rule</td><td>Block</td><td>Blocks known malicious input patterns</td></tr><tr><td><strong>IP Reputation List</strong></td><td>AWS Managed Rule</td><td>Block</td><td>Blocks IPs from known threat sources</td></tr><tr><td><strong>Rate Limiting</strong></td><td>Custom Rule</td><td>Block after 1000 req/5min per IP</td><td>Prevents brute force and scraping</td></tr><tr><td><strong>Geo Restriction</strong></td><td>Custom Rule</td><td>Count (log only)</td><td>Logs requests from countries we don't operate in (for analysis)</td></tr><tr><td><strong>Bot Control</strong></td><td>AWS Managed Rule</td><td>Block malicious bots, allow good bots</td><td>Blocks scrapers, allows search engines</td></tr></tbody></table></div></section>
+        <section id="ddos"><h2>4. DDoS Protection</h2><div class="table-container"><table><thead><tr><th>Layer</th><th>Protection</th><th>Provider</th></tr></thead><tbody><tr><td><strong>Layer 3/4 (Network)</strong></td><td>AWS Shield Standard (automatic)</td><td>AWS Shield</td></tr><tr><td><strong>Layer 7 (Application)</strong></td><td>WAF rate limiting, bot control, IP reputation</td><td>AWS WAF</td></tr><tr><td><strong>CDN-level</strong></td><td>CloudFront absorbs and distributes traffic</td><td>CloudFront</td></tr><tr><td><strong>Advanced (optional)</strong></td><td>AWS Shield Advanced (if DDoS attacks detected)</td><td>AWS Shield Advanced ($3,000/month)</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>5. Network Monitoring</h2><div class="table-container"><table><thead><tr><th>Tool</th><td>What It Monitors</td><td>Alert Threshold</td></tr></thead><tbody><tr><td><strong>VPC Flow Logs</strong></td><td>All network traffic in/out of VPC</td><td>Unusual traffic patterns (10x baseline)</td></tr><tr><td><strong>CloudWatch Network Metrics</strong></td><td>ALB request count, latency, error rates</td><td>Error rate &gt;5% for 5 minutes</td></tr><tr><td><strong>WAF Logs</strong></td><td>Blocked requests, rule matches</td><td>&gt;100 blocked requests from single IP in 1 minute</td></tr><tr><td><strong>GuardDuty</strong></td><td>Threat detection (unusual API calls, crypto mining)</td><td>Any GuardDuty finding (medium+ severity)</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Review Cadence:</strong> Security group rules and WAF rules are reviewed quarterly. Any unused rules are removed. All changes to network security configuration require CTO approval and are logged to CloudTrail.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="secrets-management.html" class="footer-link">â† Secrets Management</a><a href="../07-testing-quality-assurance/test-strategy.html" class="footer-link">Test Strategy â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Rate Limiting & Quota Management â€” SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+          <a href="email-plugins.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Plugins</span></a>
+          <a href="breach-data-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Breach Data Sources</span></a>
+          <a href="threat-intelligence-api.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Intelligence API</span></a>
+          <a href="payment-gateway-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="nav-link-text">Payment Gateways</span></a>
+          <a href="soc-siem-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">SOC & SIEM Integration</span></a>
+          <a href="slack-teams-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Slack & Teams</span></a>
+          <a href="webhook-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span class="nav-link-text">Webhook Integration</span></a>
+          <a href="african-cert-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">African CERT Integration</span></a>
+          <a href="domain-monitoring.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Domain Monitoring</span></a>
+          <a href="email-delivery-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Delivery Service</span></a>
+          <a href="api-client-sdk.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg><span class="nav-link-text">API Client SDK</span></a>
+          <a href="whitelabel-partner-api.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">White-Label Partner API</span></a>
+          <a href="push-notification-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="nav-link-text">Push Notification Strategy</span></a>
+          <a href="api-rate-limiting.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">API Rate Limiting & Quotas</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>API Rate Limiting & Quotas</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Rate Limiting & Quota Management</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> Kong Gateway + Redis</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Rate Limiting Overview</span></a></li><li class="toc-item"><a href="#tiers" class="toc-link"><span class="toc-number">2</span><td>Rate Limits by Plan</td></tr></thead><tbody><tr><td><strong>Free</strong></td><td>100 requests/hour</td><td>5,000 requests/month</td><td>1,000</td></tr><tr><td><strong>Starter</strong></td><td>1,000 requests/hour</td><td>50,000 requests/month</td><td>10,000</td></tr><tr><td><strong>Professional</strong></td><td>10,000 requests/hour</td><td>500,000 requests/month</td><td>100,000</td></tr><tr><td><strong>Enterprise</strong></td><td>Custom (typically 100,000+/hour)</td><td>Unlimited</td><td>Custom</td></tr></tbody></table></div></section>
+        <section id="headers"><h2>3. Rate Limit Response Headers</h2><p>Every API response includes rate limit information:</p><pre><code class="language-text">HTTP/1.1 200 OK
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 847
+X-RateLimit-Reset: 1712401200
+X-RateLimit-Quota-Monthly: 50000
+X-RateLimit-Quota-Remaining: 32150
+X-RateLimit-Quota-Reset: 1714996800
+Content-Type: application/json</code></pre><p>When the limit is exceeded:</p><pre><code class="language-json">{
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "API rate limit exceeded. Please wait before making another request.",
+    "retry_after_seconds": 127,
+    "quota_reset_date": "2026-05-01T00:00:00Z"
+  }
+}</code></pre></section>
+        <section id="strategy"><h2>4. Rate Limiting Strategy</h2><div class="table-container"><table><thead><tr><th>Strategy</th><td>Applied To</td><td>Description</td></tr></thead><tbody><tr><td><strong>Sliding window</strong></td><td>Hourly rate limits</td><td>Counts requests in the last 60 minutes. More accurate than fixed windows.</td></tr><tr><td><strong>Fixed window</strong></td><td>Monthly quotas</td><td>Resets on the 1st of each month. Simple and predictable.</td></tr><tr><td><strong>Token bucket</strong></td><td>Burst handling</td><td>Allows short bursts (up to 2x rate limit) for rapid sequences, then throttles.</td></tr></tbody></table></div></section>
+        <section id="exemptions"><h2>5. Exemptions & Whitelisting</h2><div class="table-container"><table><thead><tr><th>Exemption Type</th><td>Criteria</td><td>Approval</td></tr></thead><tbody><tr><td><strong>Internal monitoring</strong></td><td>SiKiRat's own health checks and monitoring tools</td><td>DevOps Lead</td></tr><tr><td><strong>Emergency access</strong></td><td>Incident response, security investigation</td><td>CISO (time-limited, max 24 hours)</td></tr><tr><td><strong>Partner API access</strong></td><td>Gold+ tier partners with integration requirements</td><td>VP Engineering</td></tr><tr><td><strong>Burst allowance</strong></td><td>Temporary increase for bulk data import</td><td>CSM (time-limited, max 48 hours)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Enforcement:</strong> Rate limits are enforced at the Kong Gateway level (before requests reach the API). This ensures consistent enforcement regardless of application logic. Rate limit state is stored in Redis for low-latency checking across all API nodes.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="push-notification-strategy.html" class="footer-link">â† Push Notifications</a><a href="../12-documentation-training/developer-onboarding.html" class="footer-link">Developer Onboarding â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSL/TLS Certificate Management - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+          <a href="cloud-cost-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Cloud Cost Optimization</span></a>
+          <a href="ssl-tls-management.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSL/TLS Management</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>SSL/TLS Management</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>SSL/TLS Certificate Management</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Provider:</strong> AWS ACM + Let's Encrypt</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Certificate Overview</span></a></li><li class="toc-item"><a href="#inventory" class="toc-link"><span class="toc-number">2</span><td>Certificate Inventory</td></tr></thead><tbody><tr><td><strong>Primary Domain</strong></td><td><code>*.sikirat.com</code></td><td>AWS ACM (Public)</td><td>CloudFront, ALB</td></tr><tr><td><strong>API Domain</strong></td><td><code>api.sikirat.com</code></td><td>AWS ACM (Public)</td><td>ALB (API traffic)</td></tr><tr><td><strong>Internal Services</strong></td><td><code>*.sikirat.internal</code></td><td>AWS PCA (Private)</td><td>EKS service-to-service mTLS</td></tr><tr><td><strong>White-Label Domains</strong></td><td><code>*.partner-domain.com</code></td><td>Let's Encrypt (cert-manager)</td><td>Partner-branded CloudFront distributions</td></tr></tbody></table></div></section>
+        <section id="automation"><h2>3. Certificate Automation</h2><div class="table-container"><table><thead><tr><th>Domain Type</th><td>Issuance</td><td>Renewal</td><td>Deployment</td></tr></thead><tbody><tr><td><strong>AWS ACM (public)</strong></td><td>Automatic via ACM</td><td>Automatic (30 days before expiry)</td><td>Automatic (CloudFront, ALB)</td></tr><tr><td><strong>AWS PCA (private)</strong></td><td>Automatic via cert-manager + AWS PCA issuer</td><td>Automatic (30 days before expiry)</td><td>Automatic (Kubernetes secrets â†’ Envoy sidecars)</td></tr><tr><td><strong>Let's Encrypt</strong></td><td>Automatic via cert-manager HTTP-01 challenge</td><td>Automatic (30 days before expiry)</td><td>Automatic (Kubernetes secrets â†’ Ingress)</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>4. Certificate Monitoring</h2><div class="table-container"><table><thead><tr><th>Alert</th><td>Threshold</td><td>Notification</td><td>Action</td></tr></thead><tbody><tr><td><strong>Certificate expiring soon</strong></td><td>30 days before expiry</td><td>Email to DevOps team</td><td>Verify auto-renewal is working</td></tr><tr><td><strong>Certificate expiring critically</strong></td><td>7 days before expiry</td><td>Slack #infrastructure + email</td><td>Manual renewal if auto-renewal failed</td></tr><tr><td><strong>Certificate expired</strong></td><td>0 days (expired)</td><td>PagerDuty + Slack #incidents</td><td>Emergency renewal. Incident declared.</td></tr><tr><td><strong>Certificate renewal failed</strong></td><td>On renewal failure</td><td>Slack #infrastructure</td><td>Investigate failure cause. Manual renewal.</td></tr></tbody></table></div></section>
+        <section id="best-practices"><h2>5. SSL/TLS Best Practices</h2><ul><li><strong>Minimum TLS version:</strong> TLS 1.2 (TLS 1.3 preferred)</li><li><strong>Cipher suites:</strong> Only AEAD ciphers (AES-GCM, ChaCha20-Poly1305)</li><li><strong>HSTS:</strong> Enabled with max-age=31536000 (1 year), includeSubDomains, preload</li><li><strong>OCSP Stapling:</strong> Enabled on all public-facing services</li><li><strong>Certificate transparency:</strong> All public certificates logged to CT logs</li><li><strong>Key size:</strong> RSA 2048-bit minimum (RSA 4096 preferred), ECDSA P-256</li></ul><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Never:</strong> Use self-signed certificates in production, disable certificate validation in code, or store certificate private keys in version control. All certificates must be issued by a trusted CA (AWS ACM or Let's Encrypt).</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="cloud-cost-optimization.html" class="footer-link">â† Cloud Cost</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

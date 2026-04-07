@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Decisions (ADRs) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Error Handling</span></a>
+          <a href="database-migration-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Architecture Decisions (ADRs)</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Architecture Decision Records (ADRs)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Format:</strong> MADR (Markdown Any Decision Records)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#adr-001" class="toc-link"><span class="toc-number">1</span><span>ADR-001: FastAPI over Django/Flask</span></a></li><li class="toc-item"><a href="#adr-002" class="toc-link"><span class="toc-number">2</span><span>ADR-002: Next.js over SPA (React/Vue)</span></a></li><li class="toc-item"><a href="#adr-003" class="toc-link"><span class="toc-number">3</span><span>ADR-003: PostgreSQL over MongoDB</span></a></li><li class="toc-item"><a href="#adr-004" class="toc-link"><span class="toc-number">4</span><span>ADR-004: Row-Level Multi-Tenancy</span></a></li><li class="toc-item"><a href="#adr-005" class="toc-link"><span class="toc-number">5</span><span>ADR-005: AWS af-south-1 Region</span></a></li><li class="toc-item"><a href="#adr-006" class="toc-link"><span class="toc-number">6</span><span>ADR-006: Celery over ASGI Tasks</span></a></li></ul></div>
+        <section id="adr-001"><h2>1. ADR-001: FastAPI over Django/Flask</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>We need a Python web framework for the backend API. Options considered: FastAPI, Django REST Framework, Flask.</p><h4>Decision</h4><p><strong>Selected: FastAPI 0.110+</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> Native async support, automatic OpenAPI docs, Pydantic validation, 2-3x faster than Flask/Django, modern type hints</li><li>âŒ <strong>Cons:</strong> Smaller ecosystem than Django, fewer built-in features (no admin, auth â€” must build)</li><li>âš ï¸ <strong>Trade-off:</strong> We sacrifice Django's built-in admin and auth for performance and modern async architecture</li></ul><h4>Compliance</h4><p>FastAPI supports all required security features (JWT auth, CORS, rate limiting, input validation via Pydantic).</p></div></section>
+        <section id="adr-002"><h2>2. ADR-002: Next.js over SPA (React/Vue)</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>We need a frontend framework for the web portal. Options: Next.js (SSR/SSG), React SPA, Vue/Nuxt.</p><h4>Decision</h4><p><strong>Selected: Next.js 14+ with App Router</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> Server-side rendering (SEO, faster initial load), App Router for clean route organization, API routes for BFF pattern, large ecosystem</li><li>âŒ <strong>Cons:</strong> More complex than SPA, server component learning curve, larger initial bundle</li><li>âš ï¸ <strong>Trade-off:</strong> We accept SSR complexity for better performance on African networks and SEO for marketing pages</li></ul></div></section>
+        <section id="adr-003"><h2>3. ADR-003: PostgreSQL over MongoDB</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>Primary data store selection. Options: PostgreSQL, MongoDB, MySQL.</p><h4>Decision</h4><p><strong>Selected: PostgreSQL 16+</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> ACID compliance, JSONB support (flexible schema when needed), excellent multi-tenant support, mature ecosystem, row-level security</li><li>âŒ <strong>Cons:</strong> Less flexible than MongoDB for unstructured data, requires schema migrations</li><li>âš ï¸ <strong>Trade-off:</strong> Relational structure is essential for multi-tenant isolation and compliance requirements</li></ul></div></section>
+        <section id="adr-004"><h2>4. ADR-004: Row-Level Multi-Tenancy</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>Multi-tenant isolation strategy. Options: Row-level (shared schema), Schema-per-tenant, Database-per-tenant.</p><h4>Decision</h4><p><strong>Selected: Row-level isolation (shared schema, shared database) with tenant_id column on every table</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> Most cost-effective, simplest migrations, easy horizontal scaling, single backup strategy</li><li>âŒ <strong>Cons:</strong> Requires strict application-level enforcement, potential for data leakage if bugs exist</li><li>âš ï¸ <strong>Mitigation:</strong> Three-layer enforcement (middleware, ORM scoping, PostgreSQL RLS policies)</li></ul></div></section>
+        <section id="adr-005"><h2>5. ADR-005: AWS af-south-1 Region</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>Cloud provider and region selection. Must support African data residency requirements (POPIA, NDPR).</p><h4>Decision</h4><p><strong>Selected: AWS Africa (Cape Town, af-south-1)</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> Data residency in Africa (POPIA compliance), CloudFront edge locations across Africa (Cape Town, Lagos, Nairobi, Cairo), full AWS service catalog</li><li>âŒ <strong>Cons:</strong> Limited service availability compared to us-east-1, higher latency to Europe/US, slightly higher pricing</li><li>âš ï¸ <strong>Disaster Recovery:</strong> Cross-region replication to eu-west-1 (Ireland) for backup</li></ul></div></section>
+        <section id="adr-006"><h2>6. ADR-006: Celery over ASGI Tasks</h2><div class="card"><h4>Status</h4><span class="badge badge-success">Accepted</span><h4>Context</h4><p>Background task processing. Options: Celery + Redis, Django Channels (ASGI), AWS SQS + Lambda.</p><h4>Decision</h4><p><strong>Selected: Celery 5.3+ with Redis 7+ broker</strong></p><h4>Consequences</h4><ul><li>âœ… <strong>Pros:</strong> Mature ecosystem, Redis broker (already used for caching), priority queues, retry logic, scheduled tasks (Celery Beat), well-documented</li><li>âŒ <strong>Cons:</strong> Additional infrastructure to manage, Celery debugging can be complex</li><li>âš ï¸ <strong>Monitoring:</strong> Flower dashboard for task monitoring, CloudWatch alerts for queue depth</li></ul></div></section>
+        <div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>ADR Process:</strong> All architecture decisions follow this ADR format. New ADRs are proposed via pull request, reviewed by CTO + Tech Lead, and merged once approved. Superseded ADRs are marked but never deleted (historical record).</div></div>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="container-component-diagrams.html" class="footer-link">â† Container Diagrams</a><a href="multi-tenant-strategy.html" class="footer-link">Multi-Tenant Strategy â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

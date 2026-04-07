@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Release Notes & Versioning - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">12 - Documentation & Training</div>
+          <a href="developer-onboarding.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 11H7v9h2v-9zm4-4h-2v13h2V7zm4-4h-2v17h2V3z"/></svg><span class="nav-link-text">Developer Onboarding</span></a>
+          <a href="api-portal.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Developer Portal</span></a>
+          <a href="end-user-help.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg><span class="nav-link-text">End-User Help</span></a>
+          <a href="release-notes.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Release Notes</span></a>
+          <a href="video-tutorials.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-5-6l7 4V9z"/></svg><span class="nav-link-text">Video Tutorials</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Documentation & Training</a><span class="header-breadcrumb-separator">â€º</span><span>Release Notes & Versioning</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Release Notes Template & Versioning Policy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Scheme:</strong> Semantic Versioning (SemVer)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#versioning" class="toc-link"><span class="toc-number">1</span><span>Versioning Scheme</span></a></li><li class="toc-item"><a href="#template" class="toc-link"><span class="toc-number">2</span><span>Release Notes Template</span></a></li><li class="toc-item"><a href="#changelog" class="toc-link"><span class="toc-number">3</span><span>Changelog Management</span></a></li><li class="toc-item"><a href="#communication" class="toc-link"><span class="toc-number">4</span><span>Release Communication</span></a></li><li class="toc-item"><a href="#rollback" class="toc-link"><span class="toc-number">5</span><span>Rollback & Hotfix Policy</span></a></li></ul></div>
+        <section id="versioning"><h2>1. Versioning Scheme (SemVer)</h2><p>SiKiRat follows <strong>Semantic Versioning 2.0.0</strong>: <code>MAJOR.MINOR.PATCH</code></p><div class="table-container"><table><thead><tr><th>Segment</th><th>When to Increment</th><th>Example</th></tr></thead><tbody><tr><td><strong>MAJOR</strong></td><td>Incompatible API changes, breaking platform changes</td><td>v1.x.x â†’ v2.0.0</td></tr><tr><td><strong>MINOR</strong></td><td>New features added in backward-compatible manner</td><td>v1.2.x â†’ v1.3.0</td></tr><tr><td><strong>PATCH</strong></td><td>Backward-compatible bug fixes only</td><td>v1.2.3 â†’ v1.2.4</td></tr></tbody></table></div><h4>Version Tags</h4><ul><li><code>-alpha</code>: Internal testing, unstable</li><li><code>-beta</code>: External testing, feature-complete</li><li><code>-rc.1</code>: Release candidate, production-ready pending final QA</li><li>No suffix: General availability (GA)</li></ul></section>
+        <section id="template"><h2>2. Release Notes Template</h2><pre><code class="language-markdown"># SiKiRat v1.3.0 â€” Release Notes
+**Release Date:** 2026-06-15
+**Type:** Minor Release (new features)
+**Upgrade Complexity:** Low (no breaking changes)
+
+---
+
+## ðŸŽ‰ New Features
+- **AI Threat Forecasting**: Predictive threat modeling for African attack patterns
+- **Swahili Language Support**: Full UI translation for Swahili (Phase 2 language rollout)
+- **Kids Platform: Guardian Modules**: Ages 11-14 cybersecurity curriculum (12 modules)
+
+## ðŸ› Bug Fixes
+- Fixed dashboard chart rendering on Safari 17+ (FE-1234)
+- Resolved SMS delivery failures for Kenyan Safaricom numbers (BE-5678)
+- Fixed timezone mismatch in campaign scheduling reports (BE-9012)
+
+## âš¡ Performance Improvements
+- API response time reduced by 30% through Redis caching optimization
+- Dashboard load time improved from 2.1s to 1.3s (p95)
+
+## ðŸ”’ Security Updates
+- Upgraded bcrypt cost factor from 12 to 14
+- Patched dependency vulnerability in `pydantic` (CVE-2026-XXXX)
+
+## ðŸ“‹ Breaking Changes
+_None in this release._
+
+## â¬†ï¸ Upgrade Instructions
+1. Run database migrations: `alembic upgrade head`
+2. Deploy new Docker image: `docker pull sikirat/api:v1.3.0`
+3. Restart services: `docker-compose restart`
+
+## ðŸ“ž Support
+Report issues at [GitHub Issues](https://github.com/sikirat/app/issues) or email support@sikirat.com</code></pre></section>
+        <section id="changelog"><h2>3. Changelog Management</h2><div class="table-container"><table><thead><tr><th>File</th><th>Location</th><th>Content</th><th>Format</th></tr></thead><tbody><tr><td><code>CHANGELOG.md</code></td><td>Repository root</td><td>All releases, reverse chronological order</td><td>Keep a Changelog format</td></tr><tr><td><code>VERSION</code></td><td>Repository root</td><td>Current version number only (e.g., "1.3.0")</td><td>Plain text</td></tr><tr><td><code>release-notes/</code></td><td>Documentation repo</td><td>Full release notes with screenshots per version</td><td>Markdown + images</td></tr></tbody></table></div></section>
+        <section id="communication"><h2>4. Release Communication</h2><div class="table-container"><table><thead><tr><th>Audience</th><th>Channel</th><th>Timing</th><th>Content</th></tr></thead><tbody><tr><td><strong>Engineering Team</strong></td><td>Slack #releases + email</td><td>At deployment time</td><td>Technical details, migration steps, known issues</td></tr><tr><td><strong>Customers (Admins)</strong></td><td>In-app notification + email</td><td>Within 24 hours of release</td><td>What's new, what changed, any action required</td></tr><tr><td><strong>End Users</strong></td><td>In-app banner (non-intrusive)</td><td>Within 48 hours of release</td><td>Simple summary of new features and improvements</td></tr><tr><td><strong>White-Label Partners</strong></td><td>Dedicated email + partner portal</td><td>3 days before release</td><td>Advanced notice, testing access, partner-specific changes</td></tr></tbody></table></div></section>
+        <section id="rollback"><h2>5. Rollback & Hotfix Policy</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Response</th><th>Timeline</th></tr></thead><tbody><tr><td><strong>Critical bug in production</strong></td><td>Hotfix release (PATCH bump). Bypass normal release cycle.</td><td>Fix deployed within 4 hours</td></tr><tr><td><strong>Release causes data corruption</strong></td><td>Immediate rollback to previous version. Data recovery initiated.</td><td>Rollback within 30 minutes</td></tr><tr><td><strong>Non-critical bug discovered post-release</strong></td><td>Fix included in next scheduled release. Document in known issues.</td><td>Next release (within 2 weeks)</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Release Cadence:</strong> Major releases quarterly. Minor releases bi-weekly. Patch releases as needed (typically 1-2 per week). All releases deployed on Tuesday or Thursday at 10:00 UTC (business hours in Africa).</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="end-user-help.html" class="footer-link">â† End-User Help</a><a href="video-tutorials.html" class="footer-link">Video Tutorials â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

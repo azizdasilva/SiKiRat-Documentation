@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Money Integration - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">10 - Operations & Business</div>
+          <a href="customer-onboarding.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="nav-link-text">Customer Onboarding</span></a>
+          <a href="billing-subscription.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Billing & Subscription</span></a>
+          <a href="mobile-money-integration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="nav-link-text">Mobile Money</span></a>
+          <a href="sales-enablement.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z"/></svg><span class="nav-link-text">Sales Enablement</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Operations & Business</a><span class="header-breadcrumb-separator">â€º</span><span>Mobile Money Integration</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Mobile Money Payment Integration</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Providers:</strong> M-Pesa, MTN MoMo, Airtel Money</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Mobile Money Overview</span></a></li><li class="toc-item"><a href="#providers" class="toc-link"><span class="toc-number">2</span><span>Supported Providers</span></a></li><li class="toc-item"><a href="#integration" class="toc-link"><span class="toc-number">3</span><span>Integration Architecture</span></a></li><li class="toc-item"><a href="#flow" class="toc-link"><span class="toc-number">4</span><span>Payment Flow</span></a></li><li class="toc-item"><a href="#reconciliation" class="toc-link"><span class="toc-number">5</span><span>Reconciliation & Reporting</span></a></li></ul></div>
+        <section id="overview"><h2>1. Mobile Money Overview</h2><p>Mobile money is the dominant payment method across Africa. Over <strong>500M registered mobile money accounts</strong> exist across the continent. SiKiRat must support mobile money payments to remove friction for African buyers who lack credit cards or bank accounts.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">500M+</h3><p>Mobile Money Accounts in Africa</p></div><div class="card text-center"><h3 class="text-accent">$700B+</h3><p>Annual Transaction Volume</p></div><div class="card text-center"><h3 class="text-accent">46</h3><p>Countries with Active Services</p></div></div></section>
+        <section id="providers"><h2>2. Supported Providers</h2><div class="table-container"><table><thead><tr><th>Provider</th><th>Operator</th><th>Countries</th><th>Integration Method</th><th>Phase</th></tr></thead><tbody><tr><td><strong>M-Pesa</strong></td><td>Safaricom</td><td>Kenya, Tanzania, Mozambique, DRC, Egypt</td><td>Daraja API (OAuth2 + REST)</td><td>Phase 2</td></tr><tr><td><strong>MTN MoMo</strong></td><td>MTN Group</td><td>Uganda, Ghana, Rwanda, Zambia, Ivory Coast</td><td>MoMo API (OAuth2 + REST)</td><td>Phase 2</td></tr><tr><td><strong>Airtel Money</strong></td><td>Airtel Africa</td><td>Nigeria, Kenya, Uganda, Tanzania, Malawi</td><td>OpenAPI (OAuth2 + REST)</td><td>Phase 3</td></tr><tr><td><strong>Flutterwave (Aggregator)</strong></td><td>Multiple</td><td>30+ African countries</td><td>Unified API (wraps multiple providers)</td><td>Phase 2</td></tr></tbody></table></div></section>
+        <section id="integration"><h2>3. Integration Architecture</h2><p>SiKiRat uses Flutterwave as the primary aggregator (covering 30+ countries) with direct M-Pesa integration for Kenya (lower fees):</p><div class="diagram-container"><div class="diagram-title">Mobile Money Payment Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. User selects<br/>Mobile Money<br/>at checkout</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. Enter phone<br/>number +<br/>confirm amount</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. STK Push<br/>sent to phone<br/>(M-Pesa) or<br/>USSD prompt</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">4. User enters<br/>PIN on phone<br/>to approve</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">5. Payment<br/>confirmed,<br/>subscription<br/>activated</div></div></div></div></section>
+        <section id="flow"><h2>4. Payment Flow Details</h2><div class="table-container"><table><thead><tr><th>Step</th><th>Action</th><th>API Endpoint</th><th>Expected Response</th></tr></thead><tbody><tr><td>1</td><td>Initiate payment</td><td><code>POST /api/v1/payments/initiate</code></td><td><code>{ payment_id, provider, phone, amount }</code></td></tr><tr><td>2</td><td>Provider sends STK Push / USSD prompt</td><td>Provider API (M-Pesa Daraja / MoMo)</td><td><code>{ CheckoutRequestID, ResponseCode: "0" }</code></td></tr><tr><td>3</td><td>User enters PIN on phone</td><td>â€” (user action) â€”</td><td>â€”</td></tr><tr><td>4</td><td>Provider sends webhook callback</td><td><code>POST /api/v1/payments/webhook</code></td><td><code>{ payment_id, status: "completed", transaction_id }</code></td></tr><tr><td>5</td><td>Update subscription + send receipt</td><td>Internal</td><td>Subscription activated, email receipt sent</td></tr></tbody></table></div></section>
+        <section id="reconciliation"><h2>5. Reconciliation & Reporting</h2><div class="table-container"><table><thead><tr><th>Process</th><th>Frequency</th><th>Method</th><th>Owner</th></tr></thead><tbody><tr><td><strong>Automated reconciliation</strong></td><td>Daily at 2 AM UTC</td><td>Compare internal payment records vs. provider settlement reports</td><td>Automated (Celery job)</td></tr><tr><td><strong>Discrepancy investigation</strong></td><td>As needed</td><td>Flag mismatches, investigate with provider, resolve within 48 hours</td><td>Finance team</td></tr><tr><td><strong>Monthly settlement report</strong></td><td>Monthly (5th of month)</td><td>Aggregate all mobile money transactions, fees, net revenue by country</td><td>Finance team + CFO</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Fee Structure:</strong> Mobile money fees range from 1.5% (M-Pesa direct) to 3.5% (Flutterwave aggregator). SiKiRat absorbs these fees â€” customers pay the listed subscription price with no surcharge.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="billing-subscription.html" class="footer-link">â† Billing</a><a href="sales-enablement.html" class="footer-link">Sales Enablement â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

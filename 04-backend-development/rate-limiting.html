@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate Limiting Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Rate Limiting Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Rate Limiting Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Technology:</strong> SlowAPI + Redis</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Rate Limiting Overview</span></a></li><li class="toc-item"><a href="#tiers" class="toc-link"><span class="toc-number">2</span><span>Rate Limits by Plan Tier</span></a></li><li class="toc-item"><a href="#endpoints" class="toc-link"><span class="toc-number">3</span><span>Endpoint-Specific Limits</span></a></li><li class="toc-item"><a href="#headers" class="toc-link"><span class="toc-number">4</span><span>Response Headers</span></a></li><li class="toc-item"><a href="#implementation" class="toc-link"><span class="toc-number">5</span><span>Implementation</span></a></li></ul></div>
+        <section id="overview"><h2>1. Rate Limiting Overview</h2><p>SiKiRat uses <strong>SlowAPI</strong> (Python rate limiting library inspired by Flask-Limiter) backed by <strong>Redis</strong> for distributed rate limiting across API replicas. Limits are applied per-user, per-endpoint, with different tiers based on subscription plan.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">Sliding Window</h3><p>Algorithm</p></div><div class="card text-center"><h3 class="text-accent">Redis-backed</h3><p>Distributed across pods</p></div><div class="card text-center"><h3 class="text-accent">Per-User</h3><p>Scoped by tenant + user</p></div></div></section>
+        <section id="tiers"><h2>2. Rate Limits by Plan Tier</h2><div class="table-container"><table><thead><tr><th>Plan</th><th>API Requests/min</th><th>API Requests/hour</th><th>Campaign Sends/day</th><th>Report Exports/day</th></tr></thead><tbody><tr><td><strong>Free</strong></td><td>30</td><td>500</td><td>100</td><td>2</td></tr><tr><td><strong>Starter ($2/u/m)</strong></td><td>60</td><td>2,000</td><td>1,000</td><td>10</td></tr><tr><td><strong>Professional ($5/u/m)</strong></td><td>120</td><td>5,000</td><td>10,000</td><td>50</td></tr><tr><td><strong>Enterprise (custom)</strong></td><td>500+</td><td>20,000+</td><td>Unlimited</td><td>Unlimited</td></tr></tbody></table></div></section>
+        <section id="endpoints"><h2>3. Endpoint-Specific Limits</h2><div class="table-container"><table><thead><tr><th>Endpoint Group</th><th>Limit</th><th>Rationale</th></tr></thead><tbody><tr><td><strong>Authentication</strong> (<code>/auth/login</code>)</td><td>5 requests/min per IP</td><td>Prevent brute force attacks</td></tr><tr><td><strong>Password Reset</strong> (<code>/auth/forgot-password</code>)</td><td>3 requests/hour per email</td><td>Prevent email flooding</td></tr><tr><td><strong>Read endpoints</strong> (GET)</td><td>Plan tier limit</td><td>Standard API access</td></tr><tr><td><strong>Write endpoints</strong> (POST/PATCH/DELETE)</td><td>Plan tier limit</td><td>Standard API access</td></tr><tr><td><strong>Campaign launch</strong> (<code>/campaigns/{id}/launch</code>)</td><td>10 launches/hour per tenant</td><td>Prevent accidental mass sends</td></tr><tr><td><strong>Report generation</strong> (<code>/reports/generate</code>)</td><td>5 generations/hour per tenant</td><td>Expensive operation, resource protection</td></tr><tr><td><strong>File uploads</strong></td><td>20 uploads/hour per user</td><td>Storage protection</td></tr></tbody></table></div></section>
+        <section id="headers"><h2>4. Response Headers</h2><p>Every API response includes rate limit headers:</p><pre><code class="language-text">X-RateLimit-Limit: 60          # Max requests per window
+X-RateLimit-Remaining: 45      # Requests remaining
+X-RateLimit-Reset: 1712400060  # Unix timestamp when window resets
+Retry-After: 30                # Only present when rate limited (seconds to wait)</code></pre><p>When rate limited, the response is:</p><pre><code class="language-json">{
+  "success": false,
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "Too many requests. Please try again later.",
+    "retry_after_seconds": 30
+  }
+}</code></pre></section>
+        <section id="implementation"><h2>5. Implementation</h2><pre><code class="language-python"># app/core/rate_limit.py
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+limiter = Limiter(
+    key_func=get_remote_address,
+    storage_uri="redis://redis:6379/1",
+    default_limits=["100/minute"],
+)
+
+@limiter.request_filter
+def exempt_healthcheck(request: Request):
+    # Don't rate limit health checks
+    return request.url.path in ["/health", "/ready"]
+
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={
+            "success": False,
+            "error": {
+                "code": "RATE_LIMITED",
+                "message": "Too many requests. Please try again later.",
+                "retry_after_seconds": 30
+            }
+        },
+        headers={"Retry-After": "30"}
+    )
+
+# Usage in routes
+@router.get("/users")
+@limiter.limit("60/minute")
+async def list_users(request: Request):
+    return await user_service.list_users()</code></pre></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="rbac-implementation.html" class="footer-link">â† RBAC</a><a href="celery-task-design.html" class="footer-link">Celery Task Design â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

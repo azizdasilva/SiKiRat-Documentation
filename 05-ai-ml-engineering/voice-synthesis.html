@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Synthesis (Coqui TTS) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>Voice Synthesis (Coqui TTS)</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Voice Synthesis with Coqui TTS</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Model:</strong> Coqui TTS 0.22+ (VITS architecture)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Voice Synthesis Overview</span></a></li><li class="toc-item"><a href="#architecture" class="toc-link"><span class="toc-number">2</span><span>Model Architecture</span></a></li><li class="toc-item"><a href="#training" class="toc-link"><span class="toc-number">3</span><span>Training Process</span></a></li><li class="toc-item"><a href="#deployment" class="toc-link"><span class="toc-number">4</span><span>Inference & Deployment</span></a></li><li class="toc-item"><a href="#ethics" class="toc-link"><span class="toc-number">5</span><span>Ethical Voice Sourcing</span></a></li></ul></div>
+        <section id="overview"><h2>1. Voice Synthesis Overview</h2><p>Coqui TTS generates natural-sounding speech with African accents for vishing simulations, SiKiRat Kids AI companion ("Cyber Buddy"), and accessibility features. This is a unique differentiator â€” no competitor offers African-accent voice synthesis.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">5</h3><p>African Voice Profiles</p></div><div class="card text-center"><h3 class="text-accent">250+</h3><p>Hours of Voice Data</p></div><div class="card text-center"><h3 class="text-accent">Real-time</h3><p>Inference Latency</p></div></div></section>
+        <section id="architecture"><h2>2. Model Architecture (VITS)</h2><p>SiKiRat uses <strong>VITS (Variational Inference with adversarial learning for end-to-end Text-to-Speech)</strong>:</p><div class="table-container"><table><thead><tr><th>Component</th><th>Purpose</th><th>Configuration</th></tr></thead><tbody><tr><td><strong>Text Encoder</strong></td><td>Converts input text to phoneme embeddings</td><td>Transformer encoder, 192 hidden dim, 6 layers</td></tr><tr><td><strong>Variational Posterior</strong></td><td>Models prosody (pitch, rhythm, emotion)</td><td>Stochastic duration predictor</td></tr><tr><td><strong>Flow-based Decoder</strong></td><td>Generates waveform from encoded text</td><td>WaveNet-like residual blocks</td></tr><tr><td><strong>Discriminator</strong></td><td>Adversarial training for natural-sounding output</td><td>Multi-scale discriminator (4 scales)</td></tr></tbody></table></div></section>
+        <section id="training"><h2>3. Training Process</h2><div class="diagram-container"><div class="diagram-title">Voice Model Training Pipeline</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Voice actor records<br/>250+ hours of speech<br/>(5 accents Ã— 50 hrs)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. Audio preprocessed:<br/>resample to 22kHz,<br/>remove noise, align<br/>transcripts</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. VITS model trained<br/>on GPU cluster<br/>(~2 weeks per accent)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">4. Model evaluated:<br/>MOS (Mean Opinion Score)<br/>â‰¥4.0/5.0 target</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">5. Model deployed<br/>to EKS inference<br/>service</div></div></div></div><div class="table-container"><table><thead><tr><th>Metric</th><th>Target</th><th>Measurement Method</th></tr></thead><tbody><tr><td><strong>MOS (Naturalness)</strong></td><td>â‰¥4.0 / 5.0</td><td>Human listeners rate 100 generated samples per voice</td></tr><tr><td><strong>Accent Authenticity</strong></td><td>â‰¥85% correctly identified as target accent</td><td>Native speakers identify accent from blind samples</td></tr><tr><td><strong>Intelligibility</strong></td><td>â‰¥95% word accuracy</td><td>Speech-to-text transcription accuracy</td></tr><tr><td><strong>Inference Latency</strong></td><td>&lt;500ms for 10-second audio</td><td>Benchmark on production GPU (g5.xlarge)</td></tr></tbody></table></div></section>
+        <section id="deployment"><h2>4. Inference & Deployment</h2><pre><code class="language-python"># app/services/tts/coqui_tts.py
+from TTS.api import TTS
+import torch
+
+class AfricanVoiceSynthesizer:
+    def __init__(self):
+        self.models = {}
+        # Load one model per African accent
+        for accent in ['nigerian', 'south_african', 'kenyan', 'egyptian', 'moroccan']:
+            self.models[accent] = TTS(
+                model_path=f"models/vits_{accent}",
+                config_path=f"models/vits_{accent}/config.json"
+            ).to('cuda' if torch.cuda.is_available() else 'cpu')
+    
+    async def synthesize(self, text: str, accent: str, speed: float = 1.0) -> bytes:
+        """Generate speech audio from text."""
+        if accent not in self.models:
+            accent = 'nigerian'  # Fallback
+        
+        wav = self.models[accent].synthesis(
+            text=text,
+            speed=speed,
+            speaker_wav=None  # Using trained voice profile
+        )
+        return self.wav_to_bytes(wav)</code></pre></section>
+        <section id="ethics"><h2>5. Ethical Voice Sourcing</h2><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Critical:</strong> All voice data is ethically sourced with explicit, written consent from voice actors. Voice actors are compensated at market rate and retain the right to withdraw consent with 30 days' notice.</div></div><div class="table-container"><table><thead><tr><th>Requirement</th><th>Implementation</th></tr></thead><tbody><tr><td><strong>Explicit Consent</strong></td><td>Voice actors sign consent form specifying: AI voice cloning usage, cybersecurity training context, distribution scope</td></tr><tr><td><strong>Fair Compensation</strong></td><td>Market-rate payment for recording sessions + royalty for ongoing usage</td></tr><tr><td><strong>Right to Withdraw</strong></td><td>Voice actor can withdraw consent with 30 days' notice. Model retrained without their voice within 60 days.</td></tr><tr><td><strong>No Real Person Impersonation</strong></td><td>Synthetic voices are original creations â€” never mimic real individuals (politicians, celebrities, etc.)</td></tr><tr><td><strong>Disclosure</strong></td><td>Every vishing simulation ends with: "This was an AI-generated training simulation. No real person called you."</td></tr></tbody></table></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="ai-ethics-bias.html" class="footer-link">â† AI Ethics</a><a href="../06-security-compliance/threat-model.html" class="footer-link">Threat Model â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

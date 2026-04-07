@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Model Monitoring & Drift Detection â€” SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+          <a href="phishing-detection-engine.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Phishing Detection Engine</span></a>
+          <a href="behavioral-analytics.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Behavioral Analytics</span></a>
+          <a href="threat-forecasting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Threat Forecasting</span></a>
+          <a href="agentic-ai-soc.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Agentic AI SOC Triage</span></a>
+          <a href="supply-chain-risk.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Supply Chain Risk</span></a>
+          <a href="deepfake-detection-training.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Deepfake Detection Training</span></a>
+          <a href="incident-response-playbooks.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Incident Response Playbooks</span></a>
+          <a href="rl-campaign-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">RL Campaign Optimization</span></a>
+          <a href="ai-voice-cloning-vishing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">AI Voice Cloning</span></a>
+          <a href="executive-simulation-mode.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Executive Simulation Mode</span></a>
+          <a href="community-threat-sharing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="nav-link-text">Community Threat Sharing</span></a>
+          <a href="ai-content-personalization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Content Personalization</span></a>
+          <a href="ai-teachable-moments.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Teachable Moments</span></a>
+          <a href="ai-phishing-template-generation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Phishing Template Generation</span></a>
+          <a href="community-threat-sharing-network.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="nav-link-text">Community Threat Sharing Network</span></a>
+          <a href="ai-model-monitoring.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Model Monitoring & Drift</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>AI Model Monitoring & Drift</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>AI Model Monitoring & Drift Detection</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tools:</strong> Evidently AI + Prometheus + Grafana</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Model Monitoring Overview</span></a></li><li class="toc-item"><a href="#metrics" class="toc-link"><span class="toc-number">2</span><td>Monitored Metrics</td></tr></thead><tbody><tr><td><strong>Phishing Detection Model</strong></td><td>Accuracy, precision, recall, F1-score, false positive rate</td><td>Every 15 minutes</td></tr><tr><td><strong>Risk Scoring Model</strong></td><td>Prediction distribution, score drift, feature importance stability</td><td>Every hour</td></tr><tr><td><strong>Threat Forecasting Model</strong></td><td>Forecast accuracy (MAPE), prediction interval coverage</td><td>Daily</td></tr><tr><td><strong>Content Personalization Model</strong></td><td>Engagement rate, click-through rate, personalization relevance</td><td>Daily</td></tr></tbody></table></div></section>
+        <section id="drift"><h2>3. Drift Detection</h2><div class="table-container"><table><thead><tr><th>Drift Type</th><td>Description</td><td>Detection Method</td><td>Alert Threshold</td></tr></thead><tbody><tr><td><strong>Data drift</strong></td><td>Input data distribution changes (e.g., new phishing patterns)</td><td>Kolmogorov-Smirnov test on feature distributions</td><td>p-value &lt; 0.05</td></tr><tr><td><strong>Concept drift</strong></td><td>Relationship between features and target changes (e.g., users become more security-aware)</td><td>Monitoring prediction accuracy over time windows</td><td>Accuracy drop &gt;5% from baseline</td></tr><tr><td><strong>Feature drift</strong></td><td>Individual feature values shift (e.g., email length, sender patterns)</td><td>Population Stability Index (PSI)</td><td>PSI &gt; 0.25</td></tr></tbody></table></div></section>
+        <section id="response"><h2>4. Automated Response to Drift</h2><div class="table-container"><table><thead><tr><th>Drift Severity</th><td>Automated Response</td><td>Human Involvement</td></tr></thead><tbody><tr><td><strong>Minor drift</strong></td><td>Log event, increment drift counter, continue monitoring</td><td>Weekly review in ML team standup</td></tr><tr><td><strong>Moderate drift</strong></td><td>Trigger model retraining pipeline with latest data</td><td>ML engineer reviews retraining results before deployment</td></tr><tr><td><strong>Severe drift</strong></td><td>Switch to fallback model (previous stable version), alert ML team</td><td>ML engineer investigates, retrains, and deploys fix within 24 hours</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Fallback Models:</strong> Every production AI model has a previous stable version kept as a fallback. If the current model's performance drops below acceptable thresholds, the system automatically rolls back to the previous version within 5 minutes.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="community-threat-sharing-network.html" class="footer-link">â† Threat Sharing Network</a><a href="../06-security-compliance/threat-model.html" class="footer-link">Threat Model â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

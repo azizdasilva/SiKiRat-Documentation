@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Budget - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Performance Budget</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Performance Budget & Monitoring</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Target:</strong> Lighthouse score â‰¥90 on all pages</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Performance Budget Overview</span></a></li><li class="toc-item"><a href="#web" class="toc-link"><span class="toc-number">2</span><span>Web Performance Budgets</span></a></li><li class="toc-item"><a href="#api" class="toc-link"><span class="toc-number">3</span><span>API Performance Budgets</span></a></li><li class="toc-item"><a href="#mobile" class="toc-link"><span class="toc-number">4</span><span>Mobile App Performance</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">5</span><span>Continuous Monitoring</span></a></li></ul></div>
+        <section id="overview"><h2>1. Performance Budget Overview</h2><p>SiKiRat sets strict performance budgets to ensure fast, accessible experiences for all users, including those on slow African networks. Budgets are enforced in CI â€” any PR that exceeds budgets is blocked.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">â‰¥90</h3><p>Lighthouse Performance Score</p></div><div class="card text-center"><h3 class="text-accent">&lt;500KB</h3><p>Max Page Weight (3G)</p></div><div class="card text-center"><h3 class="text-accent">&lt;200ms</h3><p>API p95 Response Time</p></div></div></section>
+        <section id="web"><h2>2. Web Performance Budgets</h2><div class="table-container"><table><thead><tr><th>Budget Item</th><th>Fast (4G)</th><th>Moderate (3G)</th><th>Slow (2G)</th><th>Measurement</th></tr></thead><tbody><tr><td><strong>Total Page Weight</strong></td><td>&lt;1MB</td><td>&lt;500KB</td><td>&lt;200KB</td><td>Lighthouse</td></tr><tr><td><strong>JavaScript Bundle</strong></td><td>&lt;300KB</td><td>&lt;200KB</td><td>&lt;100KB</td><td>Webpack Bundle Analyzer</td></tr><tr><tr><td><strong>CSS Bundle</strong></td><td>&lt;50KB</td><td>&lt;30KB</td><td>&lt;15KB</td><td>Webpack Bundle Analyzer</td></tr><tr><td><strong>Images (total)</strong></td><td>&lt;300KB</td><td>&lt;100KB</td><td>&lt;30KB</td><td>Chrome DevTools Network</td></tr><tr><td><strong>Fonts</strong></td><td>&lt;180KB</td><td>&lt;60KB</td><td>0KB (system fonts)</td><td>Chrome DevTools Network</td></tr><tr><td><strong>Time to Interactive</strong></td><td>&lt;2s</td><td>&lt;5s</td><td>&lt;10s</td><td>Lighthouse</td></tr><tr><td><strong>First Contentful Paint</strong></td><td>&lt;1s</td><td>&lt;2s</td><td>&lt;4s</td><td>Core Web Vitals</td></tr><tr><td><strong>Cumulative Layout Shift</strong></td><td>&lt;0.1</td><td>&lt;0.1</td><td>&lt;0.1</td><td>Core Web Vitals</td></tr><tr><td><strong>Largest Contentful Paint</strong></td><td>&lt;2.5s</td><td>&lt;4s</td><td>&lt;8s</td><td>Core Web Vitals</td></tr></tbody></table></div></section>
+        <section id="api"><h2>3. API Performance Budgets</h2><div class="table-container"><table><thead><tr><th>Endpoint Type</th><th>p50</th><th>p95</th><th>p99</th><th>Timeout</th></tr></thead><tbody><tr><td><strong>Simple GET</strong> (user profile, settings)</td><td>&lt;50ms</td><td>&lt;100ms</td><td>&lt;200ms</td><td>5s</td></tr><tr><td><strong>List with pagination</strong> (users, campaigns)</td><td>&lt;100ms</td><td>&lt;200ms</td><td>&lt;500ms</td><td>10s</td></tr><tr><td><strong>Dashboard/Analytics</strong></td><td>&lt;200ms</td><td>&lt;500ms</td><td>&lt;1s</td><td>15s</td></tr><tr><td><strong>Report Generation</strong></td><td>&lt;1s</td><td>&lt;5s</td><td>&lt;15s</td><td>30s</td></tr><tr><td><strong>AI Inference</strong> (phishing detection)</td><td>&lt;100ms</td><td>&lt;500ms</td><td>&lt;2s</td><td>10s</td></tr><tr><td><strong>File Upload</strong></td><td>&lt;2s</td><td>&lt;10s</td><td>&lt;30s</td><td>60s</td></tr></tbody></table></div></section>
+        <section id="mobile"><h2>4. Mobile App Performance</h2><div class="table-container"><table><thead><tr><th>Metric</th><th>iOS</th><th>Android</th><th>Measurement</th></tr></thead><tbody><tr><td><strong>App Launch Time</strong></td><td>&lt;2s</td><td>&lt;3s</td><td>XCTest / Android Baseline Profile</td></tr><tr><td><strong>Memory Usage</strong></td><td>&lt;150MB</td><td>&lt;200MB</td><td>Xcode Instruments / Android Profiler</td></tr><tr><td><strong>Frame Rate</strong></td><td>â‰¥60fps</td><td>â‰¥60fps (â‰¥30fps on low-end)</td><td>Instruments / Systrace</td></tr><tr><td><strong>Offline Mode</strong></td><td>Core features work without network</td><td>Core features work without network</td><td>Manual testing in Airplane mode</td></tr><tr><td><strong>App Size</strong></td><td>&lt;50MB download</td><td>&lt;50MB download (App Bundle)</td><td>App Store / Play Store</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>5. Continuous Monitoring</h2><p>Performance is monitored continuously in production:</p><div class="table-container"><table><thead><tr><th>Tool</th><th>What It Monitors</th><th>Frequency</th><th>Alert</th></tr></thead><tbody><tr><td><strong>Lighthouse CI</strong></td><td>Web performance scores on every PR</td><td>Every PR merge</td><td>Block PR if score drops below 90</td></tr><tr><tr><td><strong>Core Web Vitals (Real User Monitoring)</strong></td><td>FCP, LCP, CLS, INP from real users</td><td>Continuous</td><td>Alert if p75 of any metric degrades by 20%</td></tr><tr><td><strong>CloudWatch Application Insights</strong></td><td>API latency, error rates, throughput</td><td>Real-time (1 min)</td><td>Page on-call if p95 &gt; 500ms for 5 min</td></tr><tr><td><strong>Sentry Performance</strong></td><td>Frontend error tracking + performance</td><td>Real-time</td><td>Alert on error spikes or slow transactions</td></tr><tr><td><strong>Custom Budget Dashboard</strong></td><td>All budget items vs. thresholds</td><td>Hourly</td><td>Slack #engineering if any budget exceeded</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Performance is a feature.</strong> No PR is merged if it degrades Lighthouse score by &gt;5 points or adds &gt;50KB to the JavaScript bundle without explicit CTO approval.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="load-testing.html" class="footer-link">â† Load Testing</a><a href="../08-devops-infrastructure/infrastructure-as-code.html" class="footer-link">Infrastructure as Code â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

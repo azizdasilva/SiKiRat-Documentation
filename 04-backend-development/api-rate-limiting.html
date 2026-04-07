@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Rate Limiting & Throttling - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+          <a href="database-schema-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Schema Design</span></a>
+          <a href="error-handling-validation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Error Handling & Validation</span></a>
+          <a href="api-rate-limiting.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">API Rate Limiting</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>API Rate Limiting</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Rate Limiting & Throttling Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> SlowAPI + Redis</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Rate Limiting Overview</span></a></li><li class="toc-item"><a href="#tiers" class="toc-link"><span class="toc-number">2</span><td>Rate Limits by Plan</td></tr></thead><tbody><tr><td><strong>Free</strong></td><td>30/min, 500/hour</td><td>100/day</td><td>2/day</td></tr><tr><td><strong>Starter</strong></td><td>60/min, 2,000/hour</td><td>1,000/day</td><td>10/day</td></tr><tr><td><strong>Professional</strong></td><td>120/min, 5,000/hour</td><td>10,000/day</td><td>50/day</td></tr><tr><td><strong>Enterprise</strong></td><td>500/min, 20,000/hour</td><td>Unlimited</td><td>Unlimited</td></tr></tbody></table></div></section>
+        <section id="implementation"><h2>3. Implementation (SlowAPI + Redis)</h2><pre><code class="language-python"># app/core/rate_limiter.py
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+limiter = Limiter(
+    key_func=get_remote_address,
+    storage_uri="redis://redis:6379/2",  # Dedicated Redis DB for rate limiting
+    default_limits=["100/minute"],
+    strategy="moving-window"  # More accurate than fixed-window
+)
+
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={
+            "success": False,
+            "error": {
+                "code": "RATE_LIMITED",
+                "message": "Too many requests. Please try again later.",
+                "retry_after_seconds": 30
+            }
+        },
+        headers={"Retry-After": "30"}
+    )
+
+# Per-endpoint rate limiting
+@router.post("/api/v1/campaigns")
+@limiter.limit("10/minute")  # Stricter limit for campaign creation
+async def create_campaign(request: Request):
+    pass</code></pre></section>
+        <section id="headers"><h2>4. Rate Limit Response Headers</h2><div class="table-container"><table><thead><tr><th>Header</th><td>Description</td><td>Example</td></tr></thead><tbody><tr><td><code>X-RateLimit-Limit</code></td><td>Maximum requests allowed in current window</td><td><code>60</code></td></tr><tr><td><code>X-RateLimit-Remaining</code></td><td>Requests remaining in current window</td><td><code>45</code></td></tr><tr><td><code>X-RateLimit-Reset</code></td><td>Unix timestamp when the rate limit window resets</td><td><code>1712400060</code></td></tr><tr><td><code>Retry-After</code></td><td>Seconds to wait before retrying (only on 429 responses)</td><td><code>30</code></td></tr></tbody></table></div></section>
+        <section id="bypass"><h2>5. Rate Limit Bypass (Whitelist)</h2><p>Certain IPs and API keys can be whitelisted to bypass rate limits:</p><div class="table-container"><table><thead><tr><th>Whitelist Type</th><td>Who</td><td>Approval</td></tr></thead><tbody><tr><td><strong>Internal IPs</strong></td><td>SiKiRat monitoring, CI/CD, health checks</td><td>DevOps Lead</td></tr><tr><td><strong>Partner API keys</strong></td><td>White-label partners, integration partners</td><td>VP Engineering</td></tr><tr><td><strong>Emergency bypass</strong></td><td>Incident response, security investigation</td><td>CISO (time-limited, 24 hours max)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Monitoring:</strong> All rate limit events are logged to CloudWatch. If a single IP hits the rate limit >100 times in an hour, an alert is sent to the security team for potential abuse investigation.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="error-handling-validation.html" class="footer-link">â† Error Handling</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

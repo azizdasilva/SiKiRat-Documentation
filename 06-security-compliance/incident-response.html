@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Response Plan - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">06 - Security & Compliance</div>
+          <a href="threat-model.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Model</span></a>
+          <a href="encryption-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">Encryption Strategy</span></a>
+          <a href="incident-response.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Incident Response</span></a>
+          <a href="popia-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg><span class="nav-link-text">POPIA Compliance</span></a>
+          <a href="ndpr-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">NDPR Compliance</span></a>
+          <a href="coppa-gdpr-kids.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="nav-link-text">COPPA & GDPR-K</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Security & Compliance</a><span class="header-breadcrumb-separator">â€º</span><span>Incident Response Plan</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Incident Response Plan</h1>
+        <div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Classification:</strong> CONFIDENTIAL | <strong>Owner:</strong> CISO</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#severity" class="toc-link"><span class="toc-number">1</span><span>Incident Severity Levels</span></a></li><li class="toc-item"><a href="#team" class="toc-link"><span class="toc-number">2</span><span>Incident Response Team</span></a></li><li class="toc-item"><a href="#phases" class="toc-link"><span class="toc-number">3</span><span>Response Phases (NIST)</span></a></li><li class="toc-item"><a href="#scenarios" class="toc-link"><span class="toc-number">4</span><span>Common Incident Scenarios</span></a></li><li class="toc-item"><a href="#notification" class="toc-link"><span class="toc-number">5</span><span>Regulatory Notification</span></a></li></ul></div>
+        <section id="severity"><h2>1. Incident Severity Levels</h2><div class="table-container"><table><thead><tr><th>Severity</th><th>Name</th><th>Definition</th><th>Response Time</th><th>Escalation</th></tr></thead><tbody><tr><td><span class="badge badge-danger">P0</span></td><td><strong>Critical</strong></td><td>Active data breach, service outage, tenant isolation breach</td><td>15 minutes</td><td>CEO + Board notified within 1 hour</td></tr><tr><td><span class="badge badge-warning">P1</span></td><td><strong>High</strong></td><td>Confirmed vulnerability exploit, partial data exposure</td><td>1 hour</td><td>CEO + CTO notified within 2 hours</td></tr><tr><td><span class="badge badge-primary">P2</span></td><td><strong>Medium</strong></td><td>Suspicious activity, potential vulnerability, no confirmed breach</td><td>4 hours</td><td>CISO handles, daily update to leadership</td></tr><tr><td><span class="badge badge-success">P3</span></td><td><strong>Low</strong></td><td>Minor security finding, policy violation, no immediate risk</td><td>24 hours</td><td>Security team handles, weekly report</td></tr></tbody></table></div></section>
+        <section id="team"><h2>2. Incident Response Team</h2><div class="table-container"><table><thead><tr><th>Role</th><th>Primary</th><th>Backup</th><th>Responsibilities</th></tr></thead><tbody><tr><td><strong>Incident Commander</strong></td><td>CISO</td><td>Security Engineer</td><td>Lead response, make decisions, coordinate team, communicate to leadership</td></tr><tr><td><strong>Technical Lead</strong></td><td>CTO</td><td>Senior Backend Engineer</td><td>Technical investigation, containment, remediation, evidence collection</td></tr><tr><td><strong>Communications Lead</strong></td><td>CEO</td><td>Product Owner</td><td>Customer notifications, press releases, regulatory communication</td></tr><tr><td><strong>Legal Advisor</strong></td><td>External Counsel</td><td>Internal Compliance Lead</td><td>Regulatory obligations, liability assessment, evidence preservation</td></tr></tbody></table></div></section>
+        <section id="phases"><h2>3. Response Phases (NIST Framework)</h2><div class="diagram-container"><div class="diagram-title">NIST Incident Response Lifecycle</div><div class="arch-flow"><div class="arch-node" style="border-color:var(--color-info)"><div class="arch-node-label">1. Preparation<br/><small>Tools, training, playbooks</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-warning)"><div class="arch-node-label">2. Detection &<br/>Analysis<br/><small>Identify, triage, severity</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-danger)"><div class="arch-node-label">3. Containment,<br/>Eradication, Recovery<br/><small>Stop the bleed</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">4. Post-Incident<br/>Activity<br/><small>Lessons learned, improve</small></div></div></div></div></section>
+        <section id="scenarios"><h2>4. Common Incident Scenarios</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Severity</th><th>Immediate Actions</th><th>Recovery Steps</th></tr></thead><tbody><tr><td><strong>Data Breach (customer PII exposed)</strong></td><td><span class="badge badge-danger">P0</span></td><td>1. Isolate affected systems 2. Revoke compromised credentials 3. Preserve evidence</td><td>1. Patch vulnerability 2. Reset all affected user passwords 3. Notify regulators within 72hrs (POPIA)</td></tr><tr><td><strong>Tenant Isolation Breach</strong></td><td><span class="badge badge-danger">P0</span></td><td>1. Immediately block cross-tenant queries 2. Assess data exposure scope 3. Notify affected tenants</td><td>1. Fix application bug 2. Deploy hotfix 3. Audit all tenant data access logs 4. Third-party security review</td></tr><tr><td><strong>AI Model Compromise (prompt injection)</strong></td><td><span class="badge badge-warning">P1</span></td><td>1. Disable affected AI endpoint 2. Block malicious inputs 3. Assess data extraction risk</td><td>1. Patch prompt sanitization 2. Retrain model if poisoned 3. Add input validation rules</td></tr><tr><td><strong>AWS Infrastructure Outage</strong></td><td><span class="badge badge-warning">P1</span></td><td>1. Activate disaster recovery plan 2. Failover to eu-west-1 backup 3. Communicate status to customers</td><td>1. Monitor af-south-1 recovery 2. Failback when stable 3. Update runbooks with lessons learned</td></tr></tbody></table></div></section>
+        <section id="notification"><h2>5. Regulatory Notification Timeline</h2><div class="table-container"><table><thead><tr><th>Regulation</th><th>Notification Deadline</th><th>Authority</th><th>Customer Notification</th></tr></thead><tbody><tr><td><strong>POPIA (South Africa)</strong></td><td>As soon as reasonably possible</td><td>Information Regulator</td><td>Required if risk to data subjects</td></tr><tr><td><strong>NDPR (Nigeria)</strong></td><td>72 hours</td><td>NITDA</td><td>Required if high risk to individuals</td></tr><tr><td><strong>Kenya DPA</strong></td><td>72 hours</td><td>Office of Data Protection Commissioner</td><td>Required</td></tr><tr><td><strong>GDPR (EU users)</strong></td><td>72 hours</td><td>Supervisory Authority</td><td>Required if high risk</td></tr><tr><td><strong>COPPA (Kids US)</strong></td><td>Immediately</td><td>FTC</td><td>Required to parents</td></tr></tbody></table></div><div class="alert alert-danger"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Golden Rule:</strong> When in doubt, notify. It is better to over-notify than under-notify. Legal counsel must be engaged for every P0/P1 incident.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="encryption-strategy.html" class="footer-link">â† Encryption</a><a href="popia-compliance.html" class="footer-link">POPIA Compliance â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

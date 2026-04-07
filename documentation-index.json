@@ -1,0 +1,311 @@
+{
+  "project": "SiKiRat — AI-Powered Cybersecurity Awareness Platform for Africa",
+  "documentation_hub": "/documentation/",
+  "export_date": "2026-04-06",
+  "total_files": 142,
+  "design_system": {
+    "name": "Cyber Glow",
+    "colors": {
+      "deep_purple": "#7D22B3",
+      "cool_blue": "#5A94E9",
+      "electric_blue": "#4DFFF6",
+      "midnight_blue": "#1A1A2E",
+      "silver_gray": "#DADADA"
+    },
+    "common_elements": [
+      "Sidebar navigation",
+      "Breadcrumbs",
+      "Table of contents",
+      "Cards and tables",
+      "Alert boxes (info, success, warning, danger)",
+      "Code blocks with syntax highlighting",
+      "Architecture diagrams",
+      "Footer with navigation links"
+    ]
+  },
+  "categories": {
+    "01-project-initiation-planning": {
+      "count": 7,
+      "status": "COMPLETE",
+      "files": [
+        "project-charter.html",
+        "business-case.html",
+        "stakeholder-analysis.html",
+        "project-roadmap.html",
+        "risk-register.html",
+        "communication-plan.html",
+        "budget-plan.html"
+      ]
+    },
+    "02-technical-architecture-design": {
+      "count": 8,
+      "status": "COMPLETE",
+      "files": [
+        "system-architecture.html",
+        "technology-stack.html",
+        "data-flow-diagrams.html",
+        "deployment-architecture.html",
+        "multi-tenancy-architecture.html",
+        "integration-architecture.html",
+        "scalability-design.html",
+        "architecture-decision-records.html"
+      ]
+    },
+    "03-frontend-development": {
+      "count": 10,
+      "status": "IN PROGRESS",
+      "files": [
+        "component-library.html",
+        "state-management.html",
+        "i18n-implementation.html",
+        "accessibility-compliance.html",
+        "data-light-mode.html",
+        "offline-first-strategy.html",
+        "mobile-app-architecture.html",
+        "threat-map-visualization.html",
+        "frontend-performance-optimization.html",
+        "frontend-state-architecture.html",
+        "frontend-route-navigation.html",
+        "threat-intelligence-dashboard.html",
+        "frontend-testing-strategy.html"
+      ]
+    },
+    "04-backend-development": {
+      "count": 12,
+      "status": "COMPLETE",
+      "files": [
+        "api-endpoint-spec.html",
+        "auth-flows.html",
+        "rbac-implementation.html",
+        "rate-limiting.html",
+        "celery-task-design.html",
+        "audit-logging.html",
+        "api-versioning.html",
+        "database-schema-design.html",
+        "error-handling-validation.html",
+        "api-rate-limiting.html",
+        "database-performance-tuning.html",
+        "data-pipeline-architecture.html",
+        "api-gateway-configuration.html",
+        "websocket-realtime.html",
+        "search-discovery.html",
+        "feature-flags.html",
+        "gamification-engine.html",
+        "training-content-pipeline.html",
+        "api-caching-strategy.html",
+        "multi-tenant-isolation.html",
+        "api-gateway-architecture.html"
+      ]
+    },
+    "05-ai-ml-engineering": {
+      "count": 24,
+      "status": "COMPLETE",
+      "files": [
+        "model-selection.html",
+        "training-data-plan.html",
+        "prompt-engineering.html",
+        "ai-ethics-bias.html",
+        "voice-synthesis.html",
+        "phishing-detection-engine.html",
+        "behavioral-analytics.html",
+        "threat-forecasting.html",
+        "agentic-ai-soc.html",
+        "supply-chain-risk.html",
+        "deepfake-detection-training.html",
+        "incident-response-playbooks.html",
+        "rl-campaign-optimization.html",
+        "ai-voice-cloning-vishing.html",
+        "executive-simulation-mode.html",
+        "community-threat-sharing.html",
+        "ai-content-personalization.html",
+        "ai-teachable-moments.html",
+        "ai-phishing-template-generation.html",
+        "community-threat-sharing-network.html",
+        "ai-model-monitoring.html",
+        "ai-risk-scoring-engine.html"
+      ]
+    },
+    "06-security-compliance": {
+      "count": 24,
+      "status": "COMPLETE",
+      "files": [
+        "threat-model.html",
+        "encryption-strategy.html",
+        "incident-response.html",
+        "popia-compliance.html",
+        "ndpr-compliance.html",
+        "coppa-gdpr-kids.html",
+        "data-retention-backup.html",
+        "business-continuity.html",
+        "accessibility-wcag.html",
+        "secrets-management.html",
+        "network-security.html",
+        "penetration-testing.html",
+        "disaster-recovery.html",
+        "security-incident-playbook.html",
+        "vendor-risk-management.html",
+        "employee-security-training.html",
+        "compliance-audit-preparation.html",
+        "infrastructure-security-hardening.html",
+        "third-party-security-assessment.html",
+        "data-anonymization.html",
+        "incident-escalation-matrix.html"
+      ]
+    },
+    "07-testing-quality-assurance": {
+      "count": 14,
+      "status": "COMPLETE",
+      "files": [
+        "test-strategy.html",
+        "e2e-testing.html",
+        "load-testing.html",
+        "performance-budget.html",
+        "chaos-engineering.html",
+        "test-data-management.html",
+        "accessibility-testing.html",
+        "cross-browser-testing.html",
+        "usability-testing.html",
+        "unit-testing-conventions.html",
+        "integration-testing.html",
+        "performance-testing.html",
+        "mobile-app-testing.html"
+      ]
+    },
+    "08-devops-infrastructure": {
+      "count": 18,
+      "status": "COMPLETE",
+      "files": [
+        "infrastructure-as-code.html",
+        "docker-compose.html",
+        "kubernetes.html",
+        "cicd-pipeline.html",
+        "monitoring-observability.html",
+        "blue-green-deployment.html",
+        "cloud-cost-optimization.html",
+        "ssl-tls-management.html",
+        "log-aggregation.html",
+        "multi-cloud-strategy.html",
+        "configuration-management.html",
+        "capacity-planning.html",
+        "container-image-security.html",
+        "incident-response-automation.html",
+        "backup-recovery.html",
+        "cicd-security.html",
+        "kubernetes-networking.html",
+        "cdn-configuration.html",
+        "infrastructure-cost-management.html"
+      ]
+    },
+    "09-sikirat-kids-specific": {
+      "count": 7,
+      "status": "IN PROGRESS",
+      "files": [
+        "child-safety-protocol.html",
+        "parent-dashboard.html",
+        "teacher-dashboard.html",
+        "content-moderation.html",
+        "curriculum-mapping.html",
+        "parental-controls.html"
+      ]
+    },
+    "10-operations-business": {
+      "count": 13,
+      "status": "COMPLETE",
+      "files": [
+        "customer-onboarding.html",
+        "billing-subscription.html",
+        "mobile-money-integration.html",
+        "sales-enablement.html",
+        "white-label-configuration.html",
+        "churn-analysis.html",
+        "partner-reseller-portal.html",
+        "customer-success-playbook.html",
+        "community-strategy.html",
+        "customer-onboarding-automation.html",
+        "subscription-billing.html",
+        "customer-feedback-loop.html"
+      ]
+    },
+    "11-api-integration": {
+      "count": 19,
+      "status": "COMPLETE",
+      "files": [
+        "integration-catalog.html",
+        "sms-gateway.html",
+        "whatsapp-business.html",
+        "voip-integration.html",
+        "sso-scim.html",
+        "email-plugins.html",
+        "breach-data-integration.html",
+        "threat-intelligence-api.html",
+        "payment-gateway-integration.html",
+        "soc-siem-integration.html",
+        "slack-teams-integration.html",
+        "webhook-integration.html",
+        "african-cert-integration.html",
+        "domain-monitoring.html",
+        "email-delivery-integration.html",
+        "api-client-sdk.html",
+        "whitelabel-partner-api.html",
+        "push-notification-strategy.html",
+        "api-rate-limiting.html"
+      ]
+    },
+    "12-documentation-training": {
+      "count": 11,
+      "status": "COMPLETE",
+      "files": [
+        "developer-onboarding.html",
+        "api-portal.html",
+        "end-user-help.html",
+        "release-notes.html",
+        "video-tutorials.html",
+        "troubleshooting-faq.html",
+        "help-center-architecture.html",
+        "release-versioning-policy.html",
+        "changelog-management.html",
+        "api-documentation-standards.html",
+        "developer-environment.html"
+      ]
+    },
+    "13-research-competitive-intelligence": {
+      "count": 7,
+      "status": "COMPLETE",
+      "files": [
+        "user-research.html",
+        "competitor-matrix.html",
+        "pricing-analysis.html",
+        "persona-validation.html",
+        "market-entry-risk.html",
+        "user-research-findings.html",
+        "competitor-feature-comparison.html"
+      ]
+    }
+  },
+  "shared_assets": {
+    "css": "documentation/assets/css/style.css",
+    "js": "documentation/assets/js/main.js",
+    "images": "documentation/assets/images/",
+    "icons": "documentation/assets/icons/",
+    "diagrams": "documentation/assets/diagrams/"
+  },
+  "navigation": {
+    "type": "sidebar",
+    "features": [
+      "Category grouping with numbered prefixes (01-13)",
+      "Active state highlighting",
+      "SVG icons per navigation item",
+      "Collapsible sections",
+      "Breadcrumb trail on every page",
+      "Previous/Next page footer links"
+    ]
+  },
+  "content_elements": {
+    "tables": "Responsive, striped, with badge indicators",
+    "code_blocks": "Syntax highlighted, copyable, with language labels",
+    "alerts": "Four types: info (blue), success (green), warning (orange), danger (red)",
+    "diagrams": "Architecture flow diagrams with connected nodes",
+    "cards": "Used for grids, feature highlights, key metrics",
+    "badges": "Color-coded status indicators (success, warning, danger, primary)"
+  }
+}

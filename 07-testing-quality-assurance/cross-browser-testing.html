@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Browser & Cross-Device Testing - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+          <a href="chaos-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Chaos Engineering</span></a>
+          <a href="test-data-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Test Data Management</span></a>
+          <a href="accessibility-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility Testing</span></a>
+          <a href="cross-browser-testing.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span class="nav-link-text">Cross-Browser Testing</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Cross-Browser Testing</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Cross-Browser & Cross-Device Testing Matrix</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Platform:</strong> BrowserStack for cloud testing</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Testing Overview</span></a></li><li class="toc-item"><a href="#browsers" class="toc-link"><span class="toc-number">2</span><td>Browser Matrix</td></tr></thead><tbody><tr><td><strong>Desktop</strong></td><td>Chrome (latest), Firefox (latest), Safari (latest), Edge (latest)</td><td>Full feature support, automated E2E tests</td></tr><tr><td><strong>Mobile</strong></td><td>Chrome (Android), Safari (iOS), Samsung Internet</td><td>Full feature support, responsive design validation</td></tr><tr><td><strong>Tablet</strong></td><td>iPad Safari, Android Chrome</td><td>Responsive design, touch interaction testing</td></tr></tbody></table></div></section>
+        <section id="browsers"><h2>2. Browser Support Matrix</h2><div class="table-container"><table><thead><tr><th>Browser</th><td>Version</td><td>Platform</td><td>Testing Level</td></tr></thead><tbody><tr><td><strong>Chrome</strong></td><td>Latest 2 versions</td><td>Desktop + Android</td><td><span class="badge badge-success">Full Support</span></td></tr><tr><td><strong>Firefox</strong></td><td>Latest 2 versions</td><td>Desktop</td><td><span class="badge badge-success">Full Support</span></td></tr><tr><td><strong>Safari</strong></td><td>Latest 2 versions</td><td>macOS + iOS</td><td><span class="badge badge-success">Full Support</span></td></tr><tr><td><strong>Edge</strong></td><td>Latest 2 versions</td><td>Desktop</td><td><span class="badge badge-success">Full Support</span></td></tr><tr><td><strong>Samsung Internet</strong></td><td>Latest</td><td>Android</td><td><span class="badge badge-warning">Best Effort</span></td></tr><tr><td><strong>Opera</strong></td><td>Latest</td><td>Desktop + Android</td><td><span class="badge badge-warning">Best Effort</span></td></tr></tbody></table></div></section>
+        <section id="devices"><h2>3. Device Testing Matrix</h2><div class="table-container"><table><thead><tr><th>Device</th><td>Screen Size</td><td>Testing Focus</td></tr></thead><tbody><tr><td><strong>Desktop (1920Ã—1080)</strong></td><td>â‰¥1440px</td><td>Full dashboard, data tables, complex forms</td></tr><tr><td><strong>Laptop (1366Ã—768)</strong></td><td>1024px-1439px</td><td>Sidebar collapse, table horizontal scroll</td></tr><tr><td><strong>Tablet (768Ã—1024)</strong></td><td>768px-1023px</td><td>Touch targets, responsive layout, offline mode</td></tr><tr><td><strong>Mobile (375Ã—667)</strong></td><td>320px-767px</td><td>Mobile navigation, touch gestures, Data-Light Mode</td></tr><tr><td><strong>Low-end Android (360Ã—640)</strong></td><td>â‰¤360px</td><td>Performance, memory usage, 2G network simulation</td></tr></tbody></table></div></section>
+        <section id="automation"><h2>4. Automated Testing Strategy</h2><div class="table-container"><table><thead><tr><th>Test Type</th><td>Tool</td><td>Frequency</td><td>Coverage</td></tr></thead><tbody><tr><td><strong>Visual Regression</strong></td><td>Playwright + Percy</td><td>Every PR</td><td>Core pages (dashboard, campaign, training)</td></tr><tr><td><strong>Responsive Layout</strong></td><td>Playwright viewport tests</td><td>Every PR</td><td>5 breakpoints (320px, 768px, 1024px, 1440px, 1920px)</td></tr><tr><td><strong>Cross-Browser E2E</strong></td><td>Playwright (Chromium, Firefox, WebKit)</td><td>Every PR merge to main</td><td>Critical user journeys (login, campaign, training)</td></tr><tr><td><strong>Real Device Testing</strong></td><td>BrowserStack</td><td>Before each release</td><td>Top 10 device/browser combinations in Africa</td></tr></tbody></table></div></section>
+        <section id="africa"><h2>5. Africa-Specific Testing</h2><p>Given our African market focus, we prioritize testing on devices and browsers common in Africa:</p><div class="table-container"><table><thead><tr><th>Priority</th><td>Device/Browser</td><td>Rationale</td></tr></thead><tbody><tr><td><span class="badge badge-danger">P0</span></td><td>Chrome on low-end Android (Tecno, Infinix)</td><td>Most common smartphones in Africa</td></tr><tr><td><span class="badge badge-danger">P0</span></td><td>Safari on iPhone SE / iPhone 12</td><td>Urban professional users in Nigeria, South Africa, Kenya</td></tr><tr><td><span class="badge badge-warning">P1</span></td><td>Samsung Internet on Samsung Galaxy A-series</td><td>Popular mid-range Android devices</td></tr><tr><td><span class="badge badge-warning">P1</span></td><td>Chrome on Windows desktop</td><td>Office environments across Africa</td></tr><tr><td><span class="badge badge-primary">P2</span></td><td>Firefox on Ubuntu</td><td>Developer and tech-savvy users</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Release Gate:</strong> A release cannot ship if any P0 browser/device combination has failing tests. P1 failures require VP Engineering approval. P2 failures are documented and tracked for next sprint.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="accessibility-testing.html" class="footer-link">â† Accessibility Testing</a><a href="../08-devops-infrastructure/infrastructure-as-code.html" class="footer-link">Infrastructure as Code â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

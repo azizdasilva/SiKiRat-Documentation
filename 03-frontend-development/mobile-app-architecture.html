@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile App Architecture (iOS/Android) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">03 - Frontend Development</div>
+          <a href="component-library.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4z"/></svg><span class="nav-link-text">Component Library</span></a>
+          <a href="state-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">State Management</span></a>
+          <a href="i18n-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35z"/></svg><span class="nav-link-text">Internationalization</span></a>
+          <a href="accessibility-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility</span></a>
+          <a href="data-light-mode.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z"/></svg><span class="nav-link-text">Data-Light Mode</span></a>
+          <a href="offline-first-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M23.64 7c-.45-.34-4.93-4-11.64-4-1.5 0-2.89.19-4.15.48L18.18 13.8 23.64 7z"/></svg><span class="nav-link-text">Offline-First</span></a>
+          <a href="mobile-app-architecture.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg><span class="nav-link-text">Mobile App Architecture</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Frontend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Mobile App Architecture</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Mobile App Architecture (iOS & Android)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Framework:</strong> React Native + Expo</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Mobile App Overview</span></a></li><li class="toc-item"><a href="#stack" class="toc-link"><span class="toc-number">2</span><td>Technology Stack</td></tr></thead><tbody><tr><td><strong>Framework</strong></td><td>React Native + Expo</td><td>Cross-platform, fast iteration, OTA updates</td></tr><tr><td><strong>State Management</strong></td><td>Redux Toolkit + RTK Query</td><td>Same as web, shared logic</td></tr><tr><td><strong>Navigation</strong></td><td>React Navigation (stack + tabs)</td><td>Native navigation patterns</td></tr><tr><td><strong>Offline Storage</strong></td><td>WatermelonDB (SQLite-based)</td><td>Offline-first, sync when online</td></tr><tr><td><strong>Push Notifications</strong></td><td>Expo Notifications + Firebase Cloud Messaging</td><td>Training reminders, security alerts</td></tr></tbody></table></div></section>
+        <section id="features"><h2>3. Mobile-Specific Features</h2><div class="table-container"><table><thead><tr><th>Feature</th><td>Platform Support</td><td>Priority</td></tr></thead><tbody><tr><td><strong>Offline Training Modules</strong></td><td>Download modules for offline viewing. Progress syncs when online.</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Phish Reporting (Camera)</strong></td><td>Take photo of suspicious SMS/screen, report directly from app</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Biometric Authentication</strong></td><td>Face ID (iOS), Fingerprint (Android) for quick, secure login</td><td><span class="badge badge-warning">P1</span></td></tr><tr><td><strong>Push Notification Training</strong></td><td>Receive micro-training via push notifications (1 question at a time)</td><td><span class="badge badge-warning">P1</span></td></tr><tr><td><strong>Widget (Home Screen)</strong></td><td>Quick access to report phish, view security score, daily tip</td><td><span class="badge badge-primary">P2</span></td></tr></tbody></table></div></section>
+        <section id="offline"><h2>4. Offline-First Implementation</h2><div class="diagram-container"><div class="diagram-title">Mobile Offline Sync Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">User opens app<br/>offline</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Load cached data<br/>from WatermelonDB<br/>(local SQLite)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">User interacts<br/>with app, completes<br/>training</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Changes queued<br/>in local database<br/>(pending sync)</div></div><div class="arch-arrow">â†’ Online detected â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Background sync<br/>with SiKiRat API<br/>conflict resolution</div></div></div></div></section>
+        <section id="performance"><h2>5. Performance Targets</h2><div class="table-container"><table><thead><tr><th>Metric</th><td>iOS Target</td><td>Android Target</td><td>Measurement</td></tr></thead><tbody><tr><td><strong>App Launch Time</strong></td><td>&lt;2 seconds</td><td>&lt;3 seconds</td><td>XCTest / Android Baseline Profile</td></tr><tr><td><strong>Screen Transition</strong></td><td>60fps (no dropped frames)</td><td>60fps (30fps on low-end)</td><td>React Native Performance Monitor</td></tr><tr><td><strong>Memory Usage</strong></td><td>&lt;150MB</td><td>&lt;200MB</td><td>Xcode Instruments / Android Profiler</td></tr><tr><td><strong>App Size</strong></td><td>&lt;50MB (App Store)</td><td>&lt;50MB (App Bundle)</td><td>App Store Connect / Play Console</td></tr><tr><td><strong>Offline Storage</strong></td><td>&lt;200MB for downloaded modules</td><td>&lt;200MB</td><td>App settings â†’ storage</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Why React Native?</strong> React Native allows code sharing with the Next.js web app (components, state management, API clients), reducing development effort by ~40%. Expo provides OTA updates, so we can push bug fixes without app store review.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="offline-first-strategy.html" class="footer-link">â† Offline-First</a><a href="../04-backend-development/api-endpoint-spec.html" class="footer-link">API Endpoint Spec â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

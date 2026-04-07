@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Testing Conventions - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">07 - Testing & QA</div>
+          <a href="test-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Test Strategy</span></a>
+          <a href="e2e-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">E2E Testing</span></a>
+          <a href="load-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53z"/></svg><span class="nav-link-text">Load Testing</span></a>
+          <a href="performance-budget.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Performance Budget</span></a>
+          <a href="chaos-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Chaos Engineering</span></a>
+          <a href="test-data-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Test Data Management</span></a>
+          <a href="accessibility-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg><span class="nav-link-text">Accessibility Testing</span></a>
+          <a href="cross-browser-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span class="nav-link-text">Cross-Browser Testing</span></a>
+          <a href="usability-testing.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="nav-link-text">Usability Testing</span></a>
+          <a href="unit-testing-conventions.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="nav-link-text">Unit Testing Conventions</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Testing & QA</a><span class="header-breadcrumb-separator">â€º</span><span>Unit Testing Conventions</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Unit Testing Conventions & Patterns</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Frameworks:</strong> pytest (Python), Vitest (TypeScript)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Testing Overview</span></a></li><li class="toc-item"><a href="#python" class="toc-link"><span class="toc-number">2</span><td>Python Testing (pytest)</td></tr></thead><tbody><tr><td><strong>Framework</strong></td><td>pytest + pytest-asyncio + pytest-cov</td></tr><tr><td><strong>Test Location</strong></td><td><code>backend/tests/unit/</code></td></tr><tr><td><strong>Naming Convention</strong></td><td><code>test_{module_name}.py</code> â†’ <code>test_{function_name}_{scenario}()</code></td></tr><tr><td><strong>Fixtures</strong></td><td>Use factory pattern for test data, not hardcoded fixtures</td></tr></tbody></table></div></section>
+        <section id="python"><h2>2. Python Unit Test Example</h2><pre><code class="language-python"># backend/tests/unit/test_campaign_service.py
+import pytest
+from unittest.mock import AsyncMock, patch
+from app.services.campaign import CampaignService
+
+class TestCampaignService:
+    @pytest.fixture
+    def mock_session(self):
+        return AsyncMock()
+    
+    @pytest.fixture
+    def service(self, mock_session):
+        return CampaignService(mock_session)
+    
+    async def test_create_campaign_success(self, service, mock_session):
+        """Test successful campaign creation."""
+        campaign_data = {
+            "name": "Q2 Phishing Campaign",
+            "type": "phishing",
+            "target_users": ["user1", "user2"]
+        }
+        
+        result = await service.create_campaign(campaign_data)
+        
+        assert result.id is not None
+        assert result.name == campaign_data["name"]
+        mock_session.add.assert_called_once()
+        mock_session.commit.assert_called_once()
+    
+    async def test_create_campaign_invalid_type(self, service):
+        """Test campaign creation with invalid type raises error."""
+        campaign_data = {"name": "Test", "type": "invalid_type"}
+        
+        with pytest.raises(ValueError, match="Invalid campaign type"):
+            await service.create_campaign(campaign_data)</code></pre></section>
+        <section id="typescript"><h2>3. TypeScript Unit Test Example</h2><pre><code class="language-typescript">// frontend/lib/store/__tests__/authSlice.test.ts
+import { describe, it, expect } from 'vitest';
+import authReducer, { setCredentials, logout } from '../slices/authSlice';
+
+describe('authSlice', () => {
+  const initialState = {
+    user: null,
+    accessToken: null,
+    isAuthenticated: false,
+  };
+
+  it('should handle setCredentials', () => {
+    const payload = {
+      user: { id: '1', email: 'test@example.com' },
+      accessToken: 'token123',
+    };
+
+    const state = authReducer(initialState, setCredentials(payload));
+
+    expect(state.user).toEqual(payload.user);
+    expect(state.accessToken).toBe(payload.accessToken);
+    expect(state.isAuthenticated).toBe(true);
+  });
+
+  it('should handle logout', () => {
+    const authenticatedState = {
+      user: { id: '1', email: 'test@example.com' },
+      accessToken: 'token123',
+      isAuthenticated: true,
+    };
+
+    const state = authReducer(authenticatedState, logout());
+
+    expect(state).toEqual(initialState);
+  });
+});</code></pre></section>
+        <section id="patterns"><h2>4. Testing Patterns</h2><div class="table-container"><table><thead><tr><th>Pattern</th><td>When to Use</td><td>Example</td></tr></thead><tbody><tr><td><strong>Arrange-Act-Assert</strong></td><td>All unit tests</td><td>Setup â†’ Execute â†’ Verify</td></tr><tr><td><strong>Mock External Dependencies</strong></td><td>Tests involving databases, APIs, external services</td><td>Mock SQLAlchemy session, mock HTTP client</td></tr><tr><td><strong>Parameterized Tests</strong></td><td>Same test with multiple inputs</td><td><code>@pytest.mark.parametrize</code> for validation tests</td></tr><tr><td><strong>Factory Pattern</strong></td><td>Creating test data</td><td><code>UserFactory.create()</code> instead of hardcoded data</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Rule:</strong> Unit tests must be FAST (&lt;100ms per test), ISOLATED (no shared state), and DETERMINISTIC (same result every run). If a test needs a database or external service, it's an integration test, not a unit test.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="usability-testing.html" class="footer-link">â† Usability Testing</a><a href="../08-devops-infrastructure/infrastructure-as-code.html" class="footer-link">Infrastructure as Code â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

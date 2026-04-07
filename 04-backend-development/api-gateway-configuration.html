@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Gateway Configuration - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+          <a href="database-schema-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Schema Design</span></a>
+          <a href="error-handling-validation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Error Handling & Validation</span></a>
+          <a href="api-rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">API Rate Limiting</span></a>
+          <a href="database-performance-tuning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Performance Tuning</span></a>
+          <a href="data-pipeline-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span class="nav-link-text">Data Pipeline Architecture</span></a>
+          <a href="api-gateway-configuration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Gateway Configuration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>API Gateway Configuration</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Gateway Configuration (AWS ALB)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Gateway:</strong> AWS Application Load Balancer</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>API Gateway Overview</span></a></li><li class="toc-item"><a href="#routing" class="toc-link"><span class="toc-number">2</span><td>Routing Configuration</td></tr></thead><tbody><tr><td><strong>Path-based routing</strong></td><td><code>/api/v1/*</code> â†’ API target group, <code>/*</code> â†’ Frontend target group</td><td>Single ALB serves both API and web traffic</td></tr><tr><td><strong>Host-based routing</strong></td><td><code>api.sikirat.com</code> â†’ API, <code>app.sikirat.com</code> â†’ Frontend</td><td>Separate domains for API and web app</td></tr><tr><td><strong>WebSocket support</strong></td><td><code>/ws/*</code> â†’ WebSocket target group</td><td>Real-time notifications, live dashboard updates</td></tr></tbody></table></div></section>
+        <section id="routing"><h2>3. Target Groups & Health Checks</h2><div class="table-container"><table><thead><tr><th>Target Group</th><td>Port</td><td>Health Check Path</td><td>Healthy Threshold</td></tr></thead><tbody><tr><td><strong>API (FastAPI)</strong></td><td>8000</td><td><code>GET /health</code></td><td>2 consecutive successes</td></tr><tr><td><strong>Frontend (Next.js)</strong></td><td>3000</td><td><code>GET /</code></td><td>2 consecutive successes</td></tr><tr><td><strong>WebSocket</strong></td><td>8001</td><td><code>GET /ws/health</code></td><td>2 consecutive successes</td></tr></tbody></table></div></section>
+        <section id="security"><h2>4. Security Configuration</h2><div class="table-container"><table><thead><tr><th>Setting</th><td>Value</td><td>Rationale</td></tr></thead><tbody><tr><td><strong>SSL/TLS</strong></td><td>TLS 1.2 minimum (ELBSecurityPolicy-TLS13-1-2-2021-06)</td><td>Modern security, backward compatibility</td></tr><tr><td><strong>WAF</strong></td><td>AWS WAF with managed rule sets (SQLi, XSS, known bad inputs)</td><td>Layer 7 protection before traffic reaches API</td></tr><tr><td><strong>Access logging</strong></td><td>Enabled, stored in S3 with 90-day retention</td><td>Audit trail, traffic analysis, debugging</td></tr><tr><td><strong>Idle timeout</strong></td><td>60 seconds</td><td>Balances resource efficiency with long-running requests</td></tr><tr><td><strong>Connection draining</strong></td><td>30 seconds</td><td>Allows in-flight requests to complete during deployment</td></tr></tbody></table></div></section>
+        <section id="scaling"><h2>5. Auto-Scaling Configuration</h2><div class="table-container"><table><thead><tr><th>Metric</th><td>Target Value</td><td>Scale-Out Cooldown</td><td>Scale-In Cooldown</td></tr></thead><tbody><tr><td><strong>Target Tracking (ALB)</strong></td><td>70% average CPU utilization per target</td><td>300 seconds</td><td>300 seconds</td></tr><tr><td><strong>Request Count per Target</strong></td><td>1000 requests/minute</td><td>300 seconds</td><td>300 seconds</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Multi-AZ:</strong> The ALB distributes traffic across 3 Availability Zones in af-south-1. Each AZ runs at least 2 API pods and 1 Frontend pod. If an AZ fails, traffic is automatically rerouted to healthy AZs.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="data-pipeline-architecture.html" class="footer-link">â† Data Pipeline</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

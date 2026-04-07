@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Handling & Validation - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+          <a href="database-schema-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Schema Design</span></a>
+          <a href="error-handling-validation.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Error Handling & Validation</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Error Handling & Validation</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Error Handling & Input Validation</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Validation:</strong> Pydantic v2 for request/response validation</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#validation" class="toc-link"><span class="toc-number">1</span><span>Input Validation (Pydantic)</span></a></li><li class="toc-item"><a href="#errors" class="toc-link"><span class="toc-number">2</span><td>Error Response Format</td></tr></thead><tbody><tr><td><strong>Request Body</strong></td><td>Pydantic model validation with descriptive error messages</td><td>422 Unprocessable Entity</td></tr><tr><td><strong>Query Parameters</strong></td><td>Type coercion, range validation, enum validation</td><td>422 Unprocessable Entity</td></tr><tr><td><strong>Path Parameters</strong></td><td>UUID format validation, existence check</td><td>422 or 404</td></tr><tr><td><strong>Headers</strong></td><td>Content-Type, Authorization format validation</td><td>400 or 401</td></tr></tbody></table></div></section>
+        <section id="errors"><h2>2. Error Response Format</h2><p>All API errors follow a consistent format:</p><pre><code class="language-json">{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The request contains invalid data",
+    "details": [
+      {
+        "field": "email",
+        "message": "Invalid email format",
+        "type": "value_error"
+      },
+      {
+        "field": "password",
+        "message": "Password must be at least 8 characters",
+        "type": "value_error"
+      }
+    ],
+    "request_id": "req_abc123",
+    "timestamp": "2026-04-06T10:30:00Z"
+  }
+}</code></pre></section>
+        <section id="exception-handlers"><h2>3. Global Exception Handlers</h2><div class="table-container"><table><thead><tr><th>Exception Type</th><td>HTTP Status</td><td>Error Code</td><td>Logged?</td></tr></thead><tbody><tr><td><code>ValidationError</code> (Pydantic)</td><td>422</td><td>VALIDATION_ERROR</td><td>Warning</td></tr><tr><td><code>AuthenticationError</code></td><td>401</td><td>AUTHENTICATION_FAILED</td><td>Warning</td></tr><tr><td><code>AuthorizationError</code></td><td>403</td><td>INSUFFICIENT_PERMISSIONS</td><td>Warning</td></tr><tr><td><code>NotFoundError</code></td><td>404</td><td>RESOURCE_NOT_FOUND</td><td>Info</td></tr><tr><td><code>RateLimitExceeded</code></td><td>429</td><td>RATE_LIMITED</td><td>Warning</td></tr><tr><td><code>DatabaseError</code></td><td>500</td><td>INTERNAL_SERVER_ERROR</td><td>Error + alert</td></tr><tr><td><code>ExternalServiceError</code></td><td>502</td><td>EXTERNAL_SERVICE_UNAVAILABLE</td><td>Error + alert</td></tr></tbody></table></div></section>
+        <section id="best-practices"><h2>4. Best Practices</h2><ul><li><strong>Never expose internal details:</strong> Stack traces, database queries, and internal paths are never included in API responses.</li><li><strong>Use appropriate HTTP status codes:</strong> 4xx for client errors, 5xx for server errors. Don't return 200 with error body.</li><li><strong>Provide actionable error messages:</strong> "Email format is invalid" instead of "Invalid input".</li><li><strong>Include request ID:</strong> Every error response includes <code>request_id</code> for debugging.</li><li><strong>Log at appropriate level:</strong> 4xx errors at Warning level, 5xx errors at Error level with alert.</li></ul><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Security:</strong> Error messages must never reveal sensitive information such as database schema, file paths, or internal service names. All errors are sanitized before being sent to the client.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="database-schema-design.html" class="footer-link">â† Database Schema</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

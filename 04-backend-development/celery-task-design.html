@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celery Task Design - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>Celery Task Design</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Celery Task Design & Queue Topology</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Broker:</strong> Redis 7+ | <strong>Result Backend:</strong> Redis</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#queues" class="toc-link"><span class="toc-number">1</span><span>Queue Topology</span></a></li><li class="toc-item"><a href="#tasks" class="toc-link"><span class="toc-number">2</span><span>Task Definitions</span></a></li><li class="toc-item"><a href="#retry" class="toc-link"><span class="toc-number">3</span><span>Retry & Error Handling</span></a></li><li class="toc-item"><a href="#monitoring" class="toc-link"><span class="toc-number">4</span><span>Monitoring & Alerting</span></a></li><li class="toc-item"><a href="#scaling" class="toc-link"><span class="toc-number">5</span><span>Scaling Strategy</span></a></li></ul></div>
+        <section id="queues"><h2>1. Queue Topology</h2><div class="table-container"><table><thead><tr><th>Queue</th><th>Priority</th><th>Tasks</th><th>Workers</th><th>Scaling</th></tr></thead><tbody><tr><td><code>simulation</code></td><td>High</td><td>Send phishing emails, smishing SMS, vishing calls</td><td>2-10 pods</td><td>Auto-scale by queue depth (>100 tasks = scale up)</td></tr><tr><td><code>training</code></td><td>Medium</td><td>Generate learning paths, send reminders, certificates</td><td>2 pods</td><td>Fixed</td></tr><tr><td><code>analytics</code></td><td>Low</td><td>Aggregate metrics, calculate ROI, generate reports</td><td>1 pod</td><td>Fixed</td></tr><tr><td><code>ai</code></td><td>Medium</td><td>Content generation, behavioral scoring, threat forecasting</td><td>1-5 pods</td><td>Auto-scale by queue depth (>50 tasks = scale up)</td></tr><tr><td><code>notifications</code></td><td>High</td><td>Email alerts, WhatsApp, SMS alerts, webhook callbacks</td><td>2 pods</td><td>Fixed</td></tr></tbody></table></div></section>
+        <section id="tasks"><h2>2. Task Definitions</h2><pre><code class="language-python"># app/workers/simulation_tasks.py
+from app.workers.celery_app import celery_app
+from app.db.session import async_session
+from app.services.simulation import SimulationService
+import structlog
+
+logger = structlog.get_logger()
+
+@celery_app.task(
+    bind=True,
+    max_retries=3,
+    default_retry_delay=60,
+    acks_late=True,
+    queue='simulation'
+)
+async def send_phishing_email(self, user_id: str, campaign_id: str, template_id: str):
+    """Send a single phishing email to a user."""
+    try:
+        async with async_session() as session:
+            service = SimulationService(session)
+            result = await service.send_phishing_email(user_id, campaign_id, template_id)
+            logger.info("phishing_email_sent", user_id=user_id, campaign_id=campaign_id)
+            return result
+    except Exception as exc:
+        logger.exception("phishing_email_failed", user_id=user_id, exc=str(exc))
+        raise self.retry(exc=exc, countdown=60 * (2 ** self.request.retries))
+
+@celery_app.task(
+    bind=True,
+    max_retries=5,
+    default_retry_delay=30,
+    acks_late=True,
+    queue='notifications'
+)
+async def send_safety_alert(self, parent_id: str, child_id: str, alert_type: str, message: str):
+    """Send urgent safety alert to parent (retry more aggressively)."""
+    try:
+        async with async_session() as session:
+            # Send via push + SMS + email
+            await NotificationService(session).send_multi_channel(
+                parent_id, alert_type, message
+            )
+    except Exception as exc:
+        raise self.retry(exc=exc, countdown=30 * (2 ** self.request.retries))</code></pre></section>
+        <section id="retry"><h2>3. Retry & Error Handling</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Max Retries</th><th>Backoff Strategy</th><th>Final Action</th></tr></thead><tbody><tr><td><strong>External API failure</strong> (SMS, email provider)</td><td>5</td><td>Exponential: 30s â†’ 60s â†’ 120s â†’ 240s â†’ 480s</td><td>Log to Dead Letter Queue, alert engineer</td></tr><tr><td><strong>Database timeout</strong></td><td>3</td><td>Exponential: 10s â†’ 20s â†’ 40s</td><td>Log error, mark task as failed, retry manually</td></tr><tr><td><strong>AI inference failure</strong></td><td>3</td><td>Exponential: 60s â†’ 120s â†’ 240s</td><td>Fallback to template-based content</td></tr><tr><td><strong>Rate limit hit</strong> (provider API)</td><td>3</td><td>Wait for Retry-After header + 10s buffer</td><td>Switch to fallback provider if available</td></tr></tbody></table></div></section>
+        <section id="monitoring"><h2>4. Monitoring & Alerting</h2><div class="table-container"><table><thead><tr><th>Metric</th><th>Alert Threshold</th><th>Response</th></tr></thead><tbody><tr><td><strong>Queue depth</strong> (pending tasks)</td><td>>500 for >5 minutes</td><td>Auto-scale workers, investigate bottleneck</td></tr><tr><td><strong>Task failure rate</strong></td><td>>5% in 1 hour</td><td>Alert on-call engineer, check external API status</td></tr><tr><td><strong>Task duration (p95)</strong></td><td>>30 seconds</td><td>Investigate slow tasks, optimize or split</td></tr><tr><td><strong>Worker memory usage</strong></td><td>>80% of pod limit</td><td>Restart worker pods, investigate memory leak</td></tr></tbody></table></div></section>
+        <section id="scaling"><h2>5. Scaling Strategy</h2><p>Celery workers run as Kubernetes pods with Horizontal Pod Autoscaler (HPA):</p><div class="table-container"><table><thead><tr><th>Queue</th><th>Min Pods</th><th>Max Pods</th><th>Scale-Up Trigger</th><th>Scale-Down Trigger</th></tr></thead><tbody><tr><td><code>simulation</code></td><td>2</td><td>10</td><td>Queue depth >100 for 2 min</td><td>Queue depth <10 for 10 min</td></tr><tr><td><code>ai</code></td><td>1</td><td>5</td><td>Queue depth >50 for 2 min</td><td>Queue depth <5 for 10 min</td></tr><tr><td><code>training</code></td><td>2</td><td>2</td><td>N/A (fixed)</td><td>N/A (fixed)</td></tr><tr><td><code>analytics</code></td><td>1</td><td>1</td><td>N/A (fixed)</td><td>N/A (fixed)</td></tr><tr><td><code>notifications</code></td><td>2</td><td>2</td><td>N/A (fixed)</td><td>N/A (fixed)</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Best Practice:</strong> All Celery tasks are idempotent. Each task includes a unique <code>idempotency_key</code> so that if a task is accidentally executed twice (e.g., due to retry after successful completion), the second execution is a no-op.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="rate-limiting.html" class="footer-link">â† Rate Limiting</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

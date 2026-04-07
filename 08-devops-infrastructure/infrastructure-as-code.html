@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure as Code - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Infrastructure as Code</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Infrastructure as Code (Terraform)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> Terraform 1.7+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>IaC Overview</span></a></li><li class="toc-item"><a href="#structure" class="toc-link"><span class="toc-number">2</span><span>Terraform Structure</span></a></li><li class="toc-item"><a href="#modules" class="toc-link"><span class="toc-number">3</span><span>Reusable Modules</span></a></li><li class="toc-item"><a href="#state" class="toc-link"><span class="toc-number">4</span><span>State Management</span></a></li><li class="toc-item"><a href="#workflow" class="toc-link"><span class="toc-number">5</span><span>Deployment Workflow</span></a></li></ul></div>
+        <section id="overview"><h2>1. IaC Overview</h2><p>All SiKiRat AWS infrastructure is defined as code using Terraform. This ensures reproducibility, version control, peer review, and disaster recovery.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">100%</h3><p>Infrastructure as Code</p></div><div class="card text-center"><h3 class="text-accent">3</h3><p>Environments (dev, staging, prod)</p></div><div class="card text-center"><h3 class="text-accent">&lt;15 min</h3><p>Full Environment Provisioning</p></div></div></section>
+        <section id="structure"><h2>2. Terraform Structure</h2><pre><code class="language-text">infrastructure/
+â”œâ”€â”€ terraform.tfvars               # Default variables
+â”œâ”€â”€ environments/
+â”‚   â”œâ”€â”€ dev/
+â”‚   â”‚   â”œâ”€â”€ main.tf               # Environment-specific config
+â”‚   â”‚   â”œâ”€â”€ variables.tf
+â”‚   â”‚   â”œâ”€â”€ terraform.tfvars      # Dev-specific values
+â”‚   â”‚   â””â”€â”€ backend.tf            # S3 + DynamoDB state backend
+â”‚   â”œâ”€â”€ staging/
+â”‚   â””â”€â”€ production/
+â”œâ”€â”€ modules/
+â”‚   â”œâ”€â”€ vpc/                      # VPC + subnets + NAT + IGW
+â”‚   â”œâ”€â”€ eks/                      # EKS cluster + node groups
+â”‚   â”œâ”€â”€ rds/                      # RDS PostgreSQL (Multi-AZ)
+â”‚   â”œâ”€â”€ elasticache/              # ElastiCache Redis
+â”‚   â”œâ”€â”€ s3/                       # S3 buckets + lifecycle policies
+â”‚   â”œâ”€â”€ cloudfront/               # CloudFront CDN distribution
+â”‚   â”œâ”€â”€ waf/                      # AWS WAF rules
+â”‚   â””â”€â”€ monitoring/               # CloudWatch + SNS + alarms
+â””â”€â”€ scripts/
+    â”œâ”€â”€ init.sh                   # Initialize new environment
+    â”œâ”€â”€ plan.sh                   # Safe plan with approval
+    â””â”€â”€ apply.sh                  # Apply with confirmation</code></pre></section>
+        <section id="modules"><h2>3. Reusable Modules</h2><div class="table-container"><table><thead><tr><th>Module</th><th>Resources Created</th><th>Inputs</th></tr></thead><tbody><tr><td><code>vpc</code></td><td>VPC, public/private subnets (3 AZs), NAT Gateway, Internet Gateway, route tables, security groups</td><td><code>cidr_block</code>, <code>availability_zones</code>, <code>environment</code></td></tr><tr><td><code>eks</code></td><td>EKS cluster, managed node groups (API + worker), IAM roles, OIDC provider, cluster autoscaler</td><td><code>cluster_name</code>, <code>k8s_version</code>, <code>node_types</code>, <code>min/max_size</code></td></tr><tr><td><code>rds</code></td><td>RDS PostgreSQL instance (Multi-AZ), parameter group, subnet group, security group, KMS encryption</td><td><code>engine_version</code>, <code>instance_class</code>, <code>storage_gb</code>, <code>multi_az</code></td></tr><tr><td><code>elasticache</code></td><td>Redis cluster (cluster mode disabled), subnet group, security group, encryption in transit/at rest</td><td><code>node_type</code>, <code>num_nodes</code>, <code>multi_az</code></td></tr><tr><td><code>cloudfront</code></td><td>CloudFront distribution, origin (ALB), cache behaviors, WAF association, custom error pages</td><td><code>domain</code>, <code>certificate_arn</code>, <code>allowed_methods</code></td></tr><tr><td><code>monitoring</code></td><td>CloudWatch dashboards, SNS topics, alarm rules (CPU, memory, queue depth, error rate)</td><td><code>environment</code>, <code>alert_email</code>, <code>slack_webhook</code></td></tr></tbody></table></div></section>
+        <section id="state"><h2>4. State Management</h2><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Critical:</strong> Terraform state files contain sensitive information (resource IDs, sometimes secrets). They must be protected.</div></div><div class="table-container"><table><thead><tr><th>Aspect</th><th>Configuration</th></tr></thead><tbody><tr><td><strong>Backend</strong></td><td>S3 bucket (encrypted with SSE-KMS) + DynamoDB table for state locking</td></tr><tr><td><strong>State Isolation</strong></td><td>Separate state file per environment (dev, staging, production)</td></tr><tr><td><strong>Access Control</strong></td><td>IAM policy: only CI/CD service account and DevOps leads can modify state</td></tr><tr><td><strong>Versioning</strong></td><td>S3 versioning enabled â€” all state changes are versioned and recoverable</td></tr><tr><td><strong>Sensitive Data</strong></td><td>All secrets stored in AWS Secrets Manager, referenced via <code>data</code> blocks (never hardcoded)</td></tr></tbody></table></div></section>
+        <section id="workflow"><h2>5. Deployment Workflow</h2><div class="diagram-container"><div class="diagram-title">Terraform CI/CD Pipeline</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">1. Developer modifies<br/>.tf files, opens PR</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">2. CI runs<br/>terraform fmt<br/>terraform validate</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">3. CI runs<br/>terraform plan<br/>(dry-run, no changes)</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">4. Plan output posted<br/>to PR for review</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">5. On merge to main:<br/>terraform apply<br/>(production only)</div></div></div></div><pre><code class="language-bash"># Local workflow
+terraform init                           # Initialize providers + backend
+terraform plan -out=tfplan              # Preview changes, save plan
+terraform apply tfplan                  # Apply saved plan (safe)
+
+# CI/CD workflow (GitHub Actions)
+terraform fmt -check                   # Enforce formatting
+terraform validate                     # Validate syntax
+terraform plan -out=tfplan             # Generate plan
+terraform apply -auto-approve tfplan   # Apply on merge to main</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Safety:</strong> Production applies require manual approval (GitHub environment protection rule). Dev and staging apply automatically on merge.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="docker-compose.html" class="footer-link">â† Docker Compose</a><a href="kubernetes.html" class="footer-link">Kubernetes â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

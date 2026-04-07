@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Versioning & Deprecation - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">04 - Backend Development</div>
+          <a href="api-endpoint-spec.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">API Endpoint Spec</span></a>
+          <a href="auth-flows.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Authentication Flows</span></a>
+          <a href="rbac-implementation.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">RBAC Implementation</span></a>
+          <a href="rate-limiting.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61z"/></svg><span class="nav-link-text">Rate Limiting</span></a>
+          <a href="celery-task-design.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Celery Task Design</span></a>
+          <a href="audit-logging.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Audit Logging</span></a>
+          <a href="api-versioning.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Versioning</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Backend Development</a><span class="header-breadcrumb-separator">â€º</span><span>API Versioning & Deprecation</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Versioning & Deprecation Policy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Strategy:</strong> URL-based versioning with 12-month deprecation</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#strategy" class="toc-link"><span class="toc-number">1</span><td>Versioning Strategy</td></tr></thead><tbody><tr><td><strong>URL-based</strong></td><td><code>/api/v1/</code>, <code>/api/v2/</code></td><td>Simple, explicit, easy to route</td><td>âœ… Selected</td></tr><tr><td><strong>Header-based</strong></td><td><code>Accept: application/vnd.sikirat.v1+json</code></td><td>Clean URLs, harder to test manually</td><td>âŒ Rejected</td></tr><tr><td><strong>Query parameter</strong></td><td><code>/api/users?version=1</code></td><td>Easy to implement, pollutes URLs</td><td>âŒ Rejected</td></tr></tbody></table></div></section>
+        <section id="lifecycle"><h2>2. API Version Lifecycle</h2><div class="diagram-container"><div class="diagram-title">API Version Lifecycle</div><div class="arch-flow"><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">ACTIVE<br/><small>Current version<br/>Fully supported</small></div></div><div class="arch-arrow">â†’ New version released â†’</div><div class="arch-node" style="border-color:var(--color-warning)"><div class="arch-node-label">DEPRECATED<br/><small>12-month warning period<br/>Deprecation headers added</small></div></div><div class="arch-arrow">â†’ 12 months â†’</div><div class="arch-node" style="border-color:var(--color-danger)"><div class="arch-node-label">SUNSET<br/><small>Version removed<br/>Clients must migrate</small></div></div></div></div></section>
+        <section id="headers"><h2>3. Deprecation Headers</h2><p>When an API version is deprecated, all responses include deprecation headers:</p><pre><code class="language-text">HTTP/1.1 200 OK
+Content-Type: application/json
+Sunset: Sat, 06 Apr 2027 00:00:00 GMT
+Deprecation: true
+Link: &lt;https://api.sikirat.com/api/v2/users&gt;; rel="successor-version"
+X-API-Deprecation-Date: 2026-04-06
+X-API-Sunset-Date: 2027-04-06
+
+{
+  "success": true,
+  "data": { ... },
+  "meta": {
+    "deprecation_notice": "This API version (v1) is deprecated. Please migrate to v2 by 2027-04-06."
+  }
+}</code></pre></section>
+        <section id="breaking"><h2>4. What Constitutes a Breaking Change</h2><div class="grid grid-2"><div class="card" style="border-top:3px solid var(--color-danger)"><h4>âŒ Breaking Changes (New Version Required)</h4><ul><li>Removing an endpoint or field</li><li>Changing field type (string â†’ number)</li><li>Changing response structure</li><li>Making a required field optional (or vice versa)</li><li>Changing authentication mechanism</li><li>Changing error response format</li></ul></div><div class="card" style="border-top:3px solid var(--color-success)"><h4>âœ… Non-Breaking Changes (Same Version)</h4><ul><li>Adding new endpoints</li><li>Adding new optional fields to responses</li><li>Adding new query parameters</li><li>Adding new enum values</li><li>Improving error messages</li><li>Performance improvements</li></ul></div></div></section>
+        <section id="migration"><h2>5. Migration Guide for Clients</h2><p>When a new API version is released, SiKiRat provides:</p><ol><li><strong>Migration guide:</strong> Detailed documentation of all changes between versions</li><li><strong>Code examples:</strong> Before/after examples in Python, JavaScript, and cURL</li><li><strong>SDK updates:</strong> Updated SDK packages with version-specific documentation</li><li><strong>Support:</strong> Dedicated migration support channel for 6 months after new version release</li></ol><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Current API Version:</strong> v1 (since launch). No deprecation planned until v2 is released, which is not expected before Year 3.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="audit-logging.html" class="footer-link">â† Audit Logging</a><a href="../05-ai-ml-engineering/model-selection.html" class="footer-link">Model Selection â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

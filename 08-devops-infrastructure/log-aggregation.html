@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Aggregation & Retention Policy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">08 - DevOps & Infrastructure</div>
+          <a href="infrastructure-as-code.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 14h6v6H2zm8-4h6v10h-6zm8-8h6v18h-6z"/></svg><span class="nav-link-text">Infrastructure as Code</span></a>
+          <a href="docker-compose.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg><span class="nav-link-text">Docker Compose</span></a>
+          <a href="kubernetes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93z"/></svg><span class="nav-link-text">Kubernetes & Helm</span></a>
+          <a href="cicd-pipeline.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z"/></svg><span class="nav-link-text">CI/CD Pipeline</span></a>
+          <a href="monitoring-observability.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4z"/></svg><span class="nav-link-text">Monitoring & Observability</span></a>
+          <a href="blue-green-deployment.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">Blue-Green Deployment</span></a>
+          <a href="cloud-cost-optimization.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Cloud Cost Optimization</span></a>
+          <a href="ssl-tls-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">SSL/TLS Management</span></a>
+          <a href="log-aggregation.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Log Aggregation</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">DevOps & Infrastructure</a><span class="header-breadcrumb-separator">â€º</span><span>Log Aggregation</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Log Aggregation & Retention Policy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Stack:</strong> CloudWatch Logs + S3 Archive</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Log Aggregation Overview</span></a></li><li class="toc-item"><a href="#sources" class="toc-link"><span class="toc-number">2</span><td>Log Sources</td></tr></thead><tbody><tr><td><strong>Application Logs</strong></td><td>FastAPI, Celery workers, Next.js frontend</td><td>CloudWatch Logs</td></tr><tr><td><strong>Infrastructure Logs</strong></td><td>EKS control plane, node logs, CloudTrail</td><td>CloudWatch Logs</td></tr><tr><td><strong>Access Logs</strong></td><td>ALB, CloudFront, WAF</td><td>CloudWatch Logs + S3</td></tr><tr><td><strong>Audit Logs</strong></td><td>Application audit trail (user actions, data changes)</td><td>CloudWatch Logs + S3 (immutable)</td></tr></tbody></table></div></section>
+        <section id="retention"><h2>3. Retention Policy</h2><div class="table-container"><table><thead><tr><th>Log Type</th><td>Hot Retention (CloudWatch)</td><td>Cold Retention (S3)</td><td>Total Retention</td></tr></thead><tbody><tr><td><strong>Application Logs</strong></td><td>30 days</td><td>None (deleted)</td><td>30 days</td></tr><tr><td><strong>Infrastructure Logs</strong></td><td>90 days</td><td>1 year (S3 Standard-IA)</td><td>1 year</td></tr><tr><td><strong>Access Logs</strong></td><td>90 days</td><td>1 year (S3 Standard-IA)</td><td>1 year</td></tr><tr><td><strong>Audit Logs</strong></td><td>1 year</td><td>7 years (S3 Glacier, Object Lock)</td><td>7 years</td></tr></tbody></table></div></section>
+        <section id="structure"><h2>4. Log Structure</h2><p>All application logs follow a consistent JSON structure using structlog:</p><pre><code class="language-json">{
+  "event": "user.login",
+  "timestamp": "2026-04-06T10:30:00Z",
+  "level": "info",
+  "tenant_id": "uuid",
+  "user_id": "uuid",
+  "request_id": "req_abc123",
+  "ip_address": "197.210.52.14",
+  "user_agent": "Mozilla/5.0...",
+  "duration_ms": 45
+}</code></pre></section>
+        <section id="queries"><h2>5. Log Queries (CloudWatch Insights)</h2><div class="table-container"><table><thead><tr><th>Query Purpose</th><td>CloudWatch Insights Query</td></tr></thead><tbody><tr><td><strong>Find all errors in last hour</strong></td><td><code>fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp desc | limit 100</code></td></tr><tr><td><strong>Slow API requests (&gt;500ms)</strong></td><td><code>fields @timestamp, event, duration_ms | filter duration_ms &gt; 500 | sort duration_ms desc</code></td></tr><tr><td><strong>Failed login attempts</strong></td><td><code>fields @timestamp, user_id, ip_address | filter event = "auth.login_failed" | stats count() by ip_address</code></td></tr><tr><td><strong>Per-tenant error rate</strong></td><td><code>filter @message like /ERROR/ | stats count() as errors by tenant_id | sort errors desc</code></td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Cost Optimization:</strong> Application logs (30-day retention) are the largest log source. After 30 days, they are deleted rather than archived to S3, saving ~60% in log storage costs. Audit logs are the only logs retained long-term (7 years) due to compliance requirements.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="ssl-tls-management.html" class="footer-link">â† SSL/TLS</a><a href="../09-sikirat-kids-specific/child-safety-protocol.html" class="footer-link">Child Safety â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

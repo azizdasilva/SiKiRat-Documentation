@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Onboarding - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">10 - Operations & Business</div>
+          <a href="customer-onboarding.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="nav-link-text">Customer Onboarding</span></a>
+          <a href="billing-subscription.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21z"/></svg><span class="nav-link-text">Billing & Subscription</span></a>
+          <a href="mobile-money-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span class="nav-link-text">Mobile Money</span></a>
+          <a href="sales-enablement.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z"/></svg><span class="nav-link-text">Sales Enablement</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Operations & Business</a><span class="header-breadcrumb-separator">â€º</span><span>Customer Onboarding</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Customer Onboarding Playbook</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Owner:</strong> VP Customer Success</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Onboarding Overview</span></a></li><li class="toc-item"><a href="#self" class="toc-link"><span class="toc-number">2</span><span>Self-Service Onboarding (SME)</span></a></li><li class="toc-item"><a href="#guided" class="toc-link"><span class="toc-number">3</span><span>Guided Onboarding (Enterprise)</span></a></li><li class="toc-item"><a href="#timeline" class="toc-link"><span class="toc-number">4</span><span>Onboarding Timeline</span></a></li><li class="toc-item"><a href="#success" class="toc-link"><span class="toc-number">5</span><span>Success Metrics</span></a></li></ul></div>
+        <section id="overview"><h2>1. Onboarding Overview</h2><p>SiKiRat offers two onboarding tracks based on customer size:</p><div class="grid grid-2"><div class="card"><h4>Self-Service (SME: &lt;200 users)</h4><p><strong>Duration:</strong> 1-2 days</p><p><strong>Touch Level:</strong> Low (automated + optional chat support)</p><p><strong>Process:</strong> Sign up â†’ Import users â†’ Configure first campaign â†’ Launch</p></div><div class="card"><h4>Guided (Enterprise: 200+ users)</h4><p><strong>Duration:</strong> 1-2 weeks</p><p><strong>Touch Level:</strong> High (dedicated Customer Success Manager)</p><p><strong>Process:</strong> Kickoff call â†’ Integration setup â†’ Custom configuration â†’ Pilot â†’ Full launch</p></div></div></section>
+        <section id="self"><h2>2. Self-Service Onboarding (SME)</h2><div class="diagram-container"><div class="diagram-title">Self-Service Onboarding Flow</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Step 1: Sign Up<br/><small>Free tier or paid plan</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Step 2: Tenant Setup<br/><small>Org name, branding, compliance framework</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Step 3: Import Users<br/><small>CSV upload or manual entry</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Step 4: First Campaign<br/><small>Wizard-guided campaign creation</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Step 5: Launch!<br/><small>Campaign live, monitoring begins</small></div></div></div></div><h4>In-App Guidance:</h4><ul><li><strong>Setup Wizard:</strong> 5-step wizard walks new admin through configuration</li><li><strong>Tooltips:</strong> Contextual tooltips explain every feature</li><li><strong>Sample Data:</strong> Pre-loaded demo data so admins can explore before launching real campaigns</li><li><strong>Video Tutorials:</strong> 2-3 minute videos for each major feature</li></ul></section>
+        <section id="guided"><h2>3. Guided Onboarding (Enterprise)</h2><div class="table-container"><table><thead><tr><th>Phase</th><th>Duration</th><th>Activities</th><th>Deliverables</th></tr></thead><tbody><tr><td><strong>Kickoff</strong></td><td>Day 1</td><td>30-min call: understand goals, timeline, stakeholders</td><td>Onboarding plan document</td></tr><tr><td><strong>Integration</strong></td><td>Day 2-3</td><td>AD/LDAP sync, SSO setup, user import, compliance framework selection</td><td>Integration test report</td></tr><tr><td><strong>Configuration</strong></td><td>Day 4-5</td><td>Custom policies, branding, notification settings, simulation frequency</td><td>Configuration checklist</td></tr><tr><td><strong>Pilot</strong></td><td>Week 2</td><td>Launch pilot campaign with 10% of users, monitor results, adjust</td><td>Pilot results report</td></tr><tr><td><strong>Full Launch</strong></td><td>Week 3</td><td>Roll out to all users, train internal champions, set up reporting cadence</td><td>Launch confirmation, success metrics baseline</td></tr></tbody></table></div></section>
+        <section id="timeline"><h2>4. Onboarding Timeline & Milestones</h2><div class="table-container"><table><thead><tr><th>Milestone</th><th>Target</th><th>SME</th><th>Enterprise</th></tr></thead><tbody><tr><td>Account created</td><td>Day 0</td><td>âœ… Automated</td><td>âœ… Automated</td></tr><tr><td>Users imported</td><td>Day 1-2</td><td>Self-service CSV</td><td>AD/LDAP sync by CSM</td></tr><tr><td>First campaign launched</td><td>Day 3-5</td><td>Self-service wizard</td><td>CSM-guided</td></tr><tr><td>First results visible</td><td>Day 7-10</td><td>Automated email summary</td><td>CSM review call</td></tr><tr><td>Time to Value (TTV)</td><td>Day 14-30</td><td>30 days target</td><td>14 days target</td></tr></tbody></table></div></section>
+        <section id="success"><h2>5. Success Metrics</h2><div class="grid grid-4"><div class="card text-center"><h3 class="text-accent">&lt;14 days</h3><p>Time to First Campaign</p></div><div class="card text-center"><h3 class="text-accent">&gt;90%</h3><p>Onboarding Completion Rate</p></div><div class="card text-center"><h3 class="text-accent">&lt;30 days</h3><p>Time to Value (TTV)</p></div><div class="card text-center"><h3 class="text-accent">&gt;95%</h3><p>90-Day Retention Rate</p></div></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Goal:</strong> Every customer should see measurable results (phishing click rate reduction or reporting rate increase) within their first 30 days. If not, Customer Success proactively intervenes with optimization recommendations.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="../07-testing-quality-assurance/performance-budget.html" class="footer-link">â† Performance Budget</a><a href="billing-subscription.html" class="footer-link">Billing â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

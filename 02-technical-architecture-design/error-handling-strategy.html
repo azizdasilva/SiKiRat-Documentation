@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Handling Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Error Handling</span></a>
+          <a href="database-migration-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Error Handling Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Error Handling & Retry Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Principle:</strong> Fail gracefully, retry intelligently, log everything</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#api" class="toc-link"><span class="toc-number">1</span><span>API Error Response Format</span></a></li><li class="toc-item"><a href="#http" class="toc-link"><span class="toc-number">2</span><span>HTTP Error Codes</span></a></li><li class="toc-item"><a href="#retry" class="toc-link"><span class="toc-number">3</span><span>Retry Strategy</span></a></li><li class="toc-item"><a href="#circuit" class="toc-link"><span class="toc-number">4</span><span>Circuit Breaker Pattern</span></a></li><li class="toc-item"><a href="#frontend" class="toc-link"><span class="toc-number">5</span><span>Frontend Error Handling</span></a></li></ul></div>
+        <section id="api"><h2>1. API Error Response Format</h2><p>All API errors follow a consistent format:</p><pre><code class="language-json">{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The request contains invalid data",
+    "details": [
+      {
+        "field": "email",
+        "message": "Invalid email format"
+      }
+    ],
+    "request_id": "req_abc123",
+    "timestamp": "2026-04-06T10:30:00Z"
+  }
+}</code></pre></section>
+        <section id="http"><h2>2. HTTP Error Codes</h2><div class="table-container"><table><thead><tr><th>Code</th><th>Meaning</th><th>When to Use</th><th>Client Action</th></tr></thead><tbody><tr><td><code>400</code></td><td>Bad Request</td><td>Invalid input, validation failure, missing required fields</td><td>Fix request, don't retry</td></tr><tr><td><code>401</code></td><td>Unauthorized</td><td>Missing/invalid/expired access token</td><td>Refresh token, retry once</td></tr><tr><td><code>403</code></td><td>Forbidden</td><td>Insufficient permissions, tenant mismatch</td><td>Don't retry, contact admin</td></tr><tr><td><code>404</code></td><td>Not Found</td><td>Resource doesn't exist or is soft-deleted</td><td>Don't retry</td></tr><tr><td><code>409</code></td><td>Conflict</td><td>Duplicate resource, concurrent modification</td><td>Retry with updated data</td></tr><tr><td><code>429</code></td><td>Too Many Requests</td><td>Rate limit exceeded</td><td>Retry after <code>Retry-After</code> header</td></tr><tr><td><code>500</code></td><td>Internal Server Error</td><td>Unexpected server error, unhandled exception</td><td>Retry with exponential backoff</td></tr><tr><td><code>502</code></td><td>Bad Gateway</td><td>Upstream service unavailable</td><td>Retry with exponential backoff</td></tr><tr><td><code>503</code></td><td>Service Unavailable</td><td>Maintenance, capacity exceeded</td><td>Retry after <code>Retry-After</code> header</td></tr></tbody></table></div></section>
+        <section id="retry"><h2>3. Retry Strategy</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Strategy</th><th>Max Retries</th><th>Backoff</th></tr></thead><tbody><tr><td><strong>Transient network error</strong></td><td>Exponential backoff + jitter</td><td>3</td><td>1s â†’ 2s â†’ 4s (+ random 0-500ms)</td></tr><tr><td><strong>401 (token expired)</strong></td><td>Refresh token, retry once</td><td>1</td><td>Immediate (after refresh)</td></tr><tr><td><strong>429 (rate limited)</strong></td><td>Wait for Retry-After header</td><td>1</td><td>Value from header + 1s buffer</td></tr><tr><td><strong>5xx (server error)</strong></td><td>Exponential backoff + jitter</td><td>3</td><td>2s â†’ 4s â†’ 8s (+ random 0-1s)</td></tr><tr><td><strong>External API (SMS, WhatsApp)</strong></td><td>Exponential backoff + fallback provider</td><td>3 + failover</td><td>1s â†’ 4s â†’ 16s â†’ switch provider</td></tr></tbody></table></div><pre><code class="language-python"># Python retry implementation (tenacity library)
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=1, max=8),
+    retry=retry_if_exception_type((ConnectionError, TimeoutError)),
+    reraise=True
+)
+async def send_sms(phone: str, message: str):
+    # SMS sending logic
+    pass</code></pre></section>
+        <section id="circuit"><h2>4. Circuit Breaker Pattern</h2><p>For external service dependencies (SMS gateways, payment providers, AI APIs), use circuit breakers:</p><div class="diagram-container"><div class="diagram-title">Circuit Breaker States</div><div class="arch-flow"><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">CLOSED<br/><small>Normal operation<br/>All requests pass</small></div></div><div class="arch-arrow">â†’ 5 failures in 30s â†’</div><div class="arch-node" style="border-color:var(--color-danger)"><div class="arch-node-label">OPEN<br/><small>All requests fail<br/>immediately (fast-fail)</small></div></div><div class="arch-arrow">â†’ 30s timeout â†’</div><div class="arch-node" style="border-color:var(--color-warning)"><div class="arch-node-label">HALF-OPEN<br/><small>Allow 1 test request<br/>through</small></div></div><div class="arch-arrow">â†’ Success â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">CLOSED<br/><small>Resume normal<br/>operation</small></div></div></div></div></section>
+        <section id="frontend"><h2>5. Frontend Error Handling</h2><div class="table-container"><table><thead><tr><th>Error Type</th><th>User Experience</th><th>Technical Action</th></tr></thead><tbody><tr><td><strong>Network error</strong></td><td>Toast: "Connection lost. Retrying..." + offline banner</td><td>Retry with exponential backoff, queue mutations for later</td></tr><tr><td><strong>401 Unauthorized</strong></td><td>Redirect to login page with return URL</td><td>Attempt token refresh, if fails â†’ clear session â†’ redirect</td></tr><tr><td><strong>403 Forbidden</strong></td><td>Modal: "You don't have permission to access this feature"</td><td>Log error, don't retry</td></tr><tr><td><strong>404 Not Found</strong></td><td>Custom 404 page with navigation links</td><td>Don't retry</td></tr><tr><td><strong>500 Server Error</strong></td><td>Toast: "Something went wrong. Please try again later"</td><td>Report to Sentry, retry once</td></tr><tr><td><strong>Validation Error</strong></td><td>Inline field errors, form-level error summary</td><td>Display RTK Query error details on corresponding fields</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Best Practice:</strong> Never expose internal error details to users. Error messages should be user-friendly. Internal details (stack traces, query errors) are logged to Sentry/CloudWatch only.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="caching-strategy.html" class="footer-link">â† Caching Strategy</a><a href="database-migration-strategy.html" class="footer-link">Database Migration â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

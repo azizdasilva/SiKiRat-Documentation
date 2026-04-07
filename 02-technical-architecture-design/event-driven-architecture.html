@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event-Driven Architecture - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.49 2.54l2.61 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Error Handling</span></a>
+          <a href="database-migration-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Event-Driven Architecture</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Event-Driven Architecture Specification</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Broker:</strong> Redis (Celery) â†’ Kafka (Phase 4+)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Event-Driven Overview</span></a></li><li class="toc-item"><a href="#events" class="toc-link"><span class="toc-number">2</span><span>Event Catalog</span></a></li><li class="toc-item"><a href="#schema" class="toc-link"><span class="toc-number">3</span><span>Event Schema</span></a></li><li class="toc-item"><a href="#flows" class="toc-link"><span class="toc-number">4</span><span>Event Flows</span></a></li><li class="toc-item"><a href="#reliability" class="toc-link"><span class="toc-number">5</span><span>Reliability & Ordering</span></a></li></ul></div>
+        <section id="overview"><h2>1. Event-Driven Overview</h2><p>SiKiRat uses an event-driven architecture to decouple services, enable asynchronous processing, and support real-time features. Events are published by producers and consumed by one or more subscribers.</p><div class="diagram-container"><div class="diagram-title">Event Flow Architecture</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Producer<br/><small>(API, Worker, External)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-accent)"><div class="arch-node-label">Event Broker<br/><small>(Redis Streams â†’ Kafka Phase 4)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Subscribers<br/><small>(Workers, Notifications, Analytics)</small></div></div></div></div></section>
+        <section id="events"><h2>2. Event Catalog</h2><div class="table-container"><table><thead><tr><th>Event Name</th><th>Producer</th><th>Consumers</th><th>Trigger</th></tr></thead><tbody><tr><td><code>user.created</code></td><td>API (user registration)</td><td>Welcome email worker, Analytics, Audit log</td><td>New user account created</td></tr><tr><td><code>user.login</code></td><td>API (auth endpoint)</td><td>Analytics, Security monitoring (anomalous login detection)</td><td>Successful user login</td></tr><tr><td><code>campaign.launched</code></td><td>API (campaign launch)</td><td>Simulation worker, Notification worker, Analytics</td><td>Admin launches phishing/smishing campaign</td></tr><tr><td><code>simulation.completed</code></td><td>Simulation worker</td><td>Training engine (adaptive path), Analytics, ROI calculator</td><td>User completes simulation (clicked, reported, ignored)</td></tr><tr><td><code>phish.reported</code></td><td>User (email plugin/app)</td><td>SOC triage worker, Analytics, Threat intelligence</td><td>User clicks "Report Phish" button</td></tr><tr><td><code>training.completed</code></td><td>Training engine</td><td>Certificate generator, Analytics, Manager notification</td><td>User finishes assigned training module</td></tr><tr><td><code>risk.score.updated</code></td><td>AI analytics service</td><td>Manager dashboard, Escalation worker, Slack alert</td><td>AI recalculates user/department risk score</td></tr><tr><td><code>breach.detected</code></td><td>Breach monitoring service</td><td>Forced password reset workflow, Admin alert, Audit log</td><td>Employee credential found in breach database</td></tr><tr><td><code>tenant.created</code></td><td>API (tenant provisioning)</td><td>Database schema init, Welcome email, Billing setup</td><td>New organization signs up for SiKiRat</td></tr><tr><td><code>payment.received</code></td><td>Payment gateway webhook</td><td>Billing service, Receipt email, Analytics</td><td>Subscription payment processed successfully</td></tr></tbody></table></div></section>
+        <section id="schema"><h2>3. Event Schema</h2><p>All events follow a consistent CloudEvents-inspired schema:</p><pre><code class="language-json">{
+  "event_id": "uuid",
+  "event_type": "simulation.completed",
+  "event_time": "2026-04-06T10:30:00Z",
+  "source": "simulation-worker-01",
+  "tenant_id": "uuid",
+  "data": {
+    "user_id": "uuid",
+    "campaign_id": "uuid",
+    "simulation_type": "phishing",
+    "action": "clicked_link",
+    "time_to_action_seconds": 45,
+    "risk_score_delta": +5
+  },
+  "metadata": {
+    "correlation_id": "uuid",
+    "idempotency_key": "uuid"
+  }
+}</code></pre></section>
+        <section id="flows"><h2>4. Key Event Flows</h2><h4>Flow 1: Phishing Simulation â†’ Adaptive Training</h4><div class="diagram-container"><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">User clicks<br/>phishing link</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Publish<br/><code>simulation.completed</code></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Training engine<br/>consumes event</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">AI generates<br/>personalized training</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Training assigned<br/>to user automatically</div></div></div></div></section>
+        <section id="reliability"><h2>5. Reliability & Ordering</h2><div class="table-container"><table><thead><tr><th>Guarantee</th><th>Mechanism</th><th>Notes</th></tr></thead><tbody><tr><td><strong>At-least-once delivery</strong></td><td>Redis Streams with consumer groups + acknowledgment</td><td>Consumers must ACK. Unacked events re-delivered after timeout.</td></tr><tr><td><strong>Idempotency</strong></td><td>Every event includes <code>idempotency_key</code>. Consumers deduplicate by key.</td><td>Prevents duplicate processing on retry</td></tr><tr><td><strong>Ordering</strong></td><td>Per-tenant ordering guaranteed within Redis Stream. Cross-tenant ordering not guaranteed.</td><td>Sufficient for multi-tenant SaaS</td></tr><tr><td><strong>Dead Letter Queue</strong></td><td>Events failing 3+ times moved to <code>dlq:{event_type}</code> stream for manual review</td><td>Alert sent to engineering team</td></tr><tr><td><strong>Retention</strong></td><td>Events retained for 30 days in Redis, then archived to S3 for audit</td><td>Compliance requirement</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Phase 4 Migration:</strong> As event volume grows beyond 10K events/sec, migrate from Redis Streams to Apache Kafka for better durability, replayability, and multi-consumer support.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="multi-tenant-strategy.html" class="footer-link">â† Multi-Tenant</a><a href="caching-strategy.html" class="footer-link">Caching Strategy â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

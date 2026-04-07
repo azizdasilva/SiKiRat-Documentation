@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoIP Integration (Vishing) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>VoIP Integration (Vishing)</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>VoIP Integration for Vishing Simulations</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Provider:</strong> Twilio Voice</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>VoIP Integration Overview</span></a></li><li class="toc-item"><a href="#architecture" class="toc-link"><span class="toc-number">2</span><span>Vishing Architecture</span></a></li><li class="toc-item"><a href="#voices" class="toc-link"><span class="toc-number">3</span><span>African Voice Profiles</span></a></li><li class="toc-item"><a href="#flow" class="toc-link"><span class="toc-number">4</span><span>Call Flow</span></a></li><li class="toc-item"><a href="#ethics" class="toc-link"><span class="toc-number">5</span><span>Ethical & Legal Considerations</span></a></li></ul></div>
+        <section id="overview"><h2>1. VoIP Integration Overview</h2><p>Vishing (voice phishing) simulations use AI-generated voices with African accents to test employee awareness over phone calls. This is a unique capability â€” zero competitors offer vishing with African voice profiles.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">5</h3><p>African Voice Profiles</p></div><div class="card text-center"><h3 class="text-accent">15+</h3><p>Countries Supported</p></div><div class="card text-center"><h3 class="text-accent">$0.02</h3><p>Avg Cost per Minute</p></div></div></section>
+        <section id="architecture"><h2>2. Vishing Architecture</h2><p>SiKiRat uses a hybrid approach: <strong>Twilio Voice</strong> for call delivery + <strong>Coqui TTS</strong> for AI voice synthesis with African accents.</p><div class="diagram-container"><div class="diagram-title">Vishing Call Architecture</div><div class="arch-flow"><div class="arch-node"><div class="arch-node-label">Campaign triggers<br/>vishing simulation</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Coqui TTS generates<br/>audio with African<br/>voice profile</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Twilio Voice API<br/>initiates outbound<br/>call to user</div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">User answers,<br/>hears AI voice<br/>social engineering</div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">User action tracked:<br/>Complied / Refused /<br/>Reported</div></div></div></div></section>
+        <section id="voices"><h2>3. African Voice Profiles</h2><div class="table-container"><table><thead><tr><th>Voice Profile</th><th>Accent</th><th>Use Case</th><th>Voice Actor</th></tr></thead><tbody><tr><td><strong>Nigerian English</strong></td><td>Lagos, Yoruba-influenced</td><td>Nigerian organizations, West Africa sims</td><td>Contracted (consent signed)</td></tr><tr><td><strong>South African English</strong></td><td>Cape Town, Zulu-influenced</td><td>South African organizations, Southern Africa</td><td>Contracted (consent signed)</td></tr><tr><td><strong>Kenyan English</strong></td><td>Nairobi, Swahili-influenced</td><td>East Africa organizations</td><td>Contracted (consent signed)</td></tr><tr><td><strong>Egyptian Arabic</strong></td><td>Cairo Arabic</td><td>Egypt, North Africa, Arabic-language sims</td><td>Contracted (consent signed)</td></tr><tr><td><strong>Moroccan Arabic</strong></td><td>Casablanca, Darija</td><td>Morocco, Francophone Africa with Arabic</td><td>Contracted (consent signed)</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Ethical Sourcing:</strong> All voice data is ethically sourced with explicit written consent from voice actors. Voice actors are compensated fairly and informed that their voices will be used for AI synthesis in cybersecurity training. Simulated vishing calls NEVER use real person's voice without consent.</div></div></section>
+        <section id="flow"><h2>4. Call Flow</h2><div class="table-container"><table><thead><tr><th>Step</th><th>Action</th><th>Technology</th></tr></thead><tbody><tr><td>1</td><td>Celery worker triggers vishing simulation for target user</td><td>Celery task</td></tr><tr><td>2</td><td>System selects voice profile matching user's region</td><td>AI service</td></tr><tr><td>3</td><td>Coqui TTS generates audio from vishing script</td><td>Coqui TTS (self-hosted)</td></tr><tr><td>4</td><td>Twilio Voice API initiates outbound call to user's phone</td><td>Twilio Voice API</td></tr><tr><td>5</td><td>User answers call, hears AI voice with social engineering script</td><td>Twilio media stream</td></tr><tr><td>6</td><td>User action tracked: complied (gave info), refused (hung up), or reported</td><td>SiKiRat tracking</td></tr><tr><td>7</td><td>After call: reveal message â€” "This was a SiKiRat training simulation"</td><td>SMS or email follow-up</td></tr></tbody></table></div></section>
+        <section id="ethics"><h2>5. Ethical & Legal Considerations</h2><div class="table-container"><table><thead><tr><th>Consideration</th><th>Policy</th></tr></thead><tbody><tr><td><strong>Voice Actor Consent</strong></td><td>Explicit written consent for AI voice cloning. Compensation at market rate. Right to withdraw consent (30-day notice).</td></tr><tr><tr><td><strong>User Consent</strong></td></tr><td>Employees are informed that vishing simulations may occur as part of cybersecurity training. Opt-out available (but documented).</td></tr><tr><td><strong>Call Recording</strong></td><td>SIMULATED calls are NOT recorded. Only metadata is tracked: call answered, duration, user action. No audio stored.</td></tr><tr><td><strong>Regulatory Compliance</strong></td><td>Complies with POPIA (South Africa), NDPR (Nigeria), and local telecom regulations in each country of operation.</td></tr><tr><td><strong>Disclosure</strong></td><td>Every simulation ends with a clear disclosure: "This was a SiKiRat cybersecurity training simulation. No real data was at risk."</td></tr><tr><td><strong>Time Restrictions</strong></td><td>Calls only placed during business hours (8 AM - 6 PM local time). No calls on weekends or public holidays.</td></tr></tbody></table></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="whatsapp-business.html" class="footer-link">â† WhatsApp</a><a href="sso-scim.html" class="footer-link">SSO/SCIM â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

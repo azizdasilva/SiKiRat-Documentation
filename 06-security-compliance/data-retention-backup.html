@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Retention & Backup - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">06 - Security & Compliance</div>
+          <a href="threat-model.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">Threat Model</span></a>
+          <a href="encryption-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12z"/></svg><span class="nav-link-text">Encryption Strategy</span></a>
+          <a href="incident-response.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span class="nav-link-text">Incident Response</span></a>
+          <a href="popia-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/></svg><span class="nav-link-text">POPIA Compliance</span></a>
+          <a href="ndpr-compliance.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12z"/></svg><span class="nav-link-text">NDPR Compliance</span></a>
+          <a href="coppa-gdpr-kids.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="nav-link-text">COPPA & GDPR-K</span></a>
+          <a href="data-retention-backup.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg><span class="nav-link-text">Data Retention & Backup</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Security & Compliance</a><span class="header-breadcrumb-separator">â€º</span><span>Data Retention & Backup</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Data Retention & Backup Strategy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>RPO:</strong> 1 hour | <strong>RTO:</strong> 4 hours</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#retention" class="toc-link"><span class="toc-number">1</span><span>Data Retention Policy</span></a></li><li class="toc-item"><a href="#backup" class="toc-link"><span class="toc-number">2</span><span>Backup Strategy</span></a></li><li class="toc-item"><a href="#restore" class="toc-link"><span class="toc-number">3</span><span>Restore Procedures</span></a></li><li class="toc-item"><a href="#disaster" class="toc-link"><span class="toc-number">4</span><span>Disaster Recovery</span></a></li><li class="toc-item"><a href="#testing" class="toc-link"><span class="toc-number">5</span><span>Backup Testing</span></a></li></ul></div>
+        <section id="retention"><h2>1. Data Retention Policy</h2><div class="table-container"><table><thead><tr><th>Data Type</th><th>Active Retention</th><th>Archival</th><th>Deletion</th><th>Regulatory Basis</th></tr></thead><tbody><tr><td><strong>User accounts</strong></td><td>While account is active</td><td>90 days after deletion (soft delete)</td><td>Hard delete after 90 days</td><td>POPIA, NDPR</td></tr><tr><td><strong>Campaign results</strong></td><td>Duration of subscription</td><td>3 years after subscription ends</td><td>After archival period</td><td>Compliance audit requirements</td></tr><tr><td><strong>Training records</strong></td><td>Duration of subscription</td><td>3 years after subscription ends</td><td>After archival period</td><td>Compliance audit requirements</td></tr><tr><td><strong>Audit logs</strong></td><td>1 year (hot)</td><td>7 years (cold, S3 Glacier)</td><td>After 7 years</td><td>POPIA, ISO 27001</td></tr><tr><td><strong>AI conversation logs (Kids)</strong></td><td>30 days</td><td>None (deleted permanently)</td><td>After 30 days</td><td>COPPA, GDPR-K</td></tr><tr><td><strong>Payment records</strong></td><td>Duration of subscription</td><td>7 years after last transaction</td><td>After archival period</td><td>Tax requirements</td></tr><tr><td><strong>Session tokens</strong></td><td>15 minutes (access), 7 days (refresh)</td><td>None</td><td>Automatic expiry</td><td>Security best practice</td></tr></tbody></table></div></section>
+        <section id="backup"><h2>2. Backup Strategy</h2><div class="table-container"><table><thead><tr><th>Backup Type</th><th>Frequency</th><th>Retention</th><th>Storage</th><th>Encryption</th></tr></thead><tbody><tr><td><strong>RDS Automated Backups</strong></td><td>Daily at 2 AM UTC</td><td>30 days</td><td>AWS S3 (managed by RDS)</td><td>AES-256 (KMS)</td></tr><tr><td><strong>RDS Cross-Region Snapshots</strong></td><td>Daily (after automated backup)</td><td>30 days</td><td>S3 eu-west-1 (Ireland)</td><td>AES-256 (KMS)</td></tr><tr><td><strong>S3 Versioned Objects</strong></td><td>Continuous (every upload)</td><td>90 days of versions</td><td>S3 af-south-1 + eu-west-1 replication</td><td>SSE-S3 / SSE-KMS</td></tr><tr><td><strong>Terraform State</strong></td><td>Every apply (versioned)</td><td>All versions retained</td><td>S3 with versioning enabled</td><td>SSE-KMS</td></tr></tbody></table></div></section>
+        <section id="restore"><h2>3. Restore Procedures</h2><div class="table-container"><table><thead><tr><th>Scenario</th><th>Restore Method</th><th>RTO</th><th>Data Loss (RPO)</th></tr></thead><tbody><tr><td><strong>Accidental data deletion</strong></td><td>RDS Point-in-Time Recovery to before deletion</td><td>1-2 hours</td><td>&lt;1 hour</td></tr><tr><td><strong>Region failure (af-south-1)</strong></td><td>Restore from cross-region snapshot in eu-west-1</td><td>4 hours</td><td>&lt;24 hours</td></tr><tr><td><strong>S3 object deletion</strong></td><td>Restore previous version from S3 versioning</td><td>15 minutes</td><td>0 (versioned)</td></tr><tr><td><strong>Terraform state corruption</strong></td><td>Restore previous version from S3 versioning</td><td>30 minutes</td><td>0 (versioned)</td></tr></tbody></table></div></section>
+        <section id="disaster"><h2>4. Disaster Recovery Plan</h2><div class="diagram-container"><div class="diagram-title">Disaster Recovery Flow</div><div class="arch-flow"><div class="arch-node" style="border-color:var(--color-danger)"><div class="arch-node-label">Disaster detected<br/><small>(region failure,<br/>data corruption)</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Activate DR plan<br/><small>Alert team,<br/>assess scope</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Restore from backup<br/><small>Cross-region snapshot,<br/>S3 versioned data</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node"><div class="arch-node-label">Verify integrity<br/><small>Run smoke tests,<br/>validate data</small></div></div><div class="arch-arrow">â†’</div><div class="arch-node" style="border-color:var(--color-success)"><div class="arch-node-label">Redirect traffic<br/><small>Update DNS,<br/>resume operations</small></div></div></div></div></section>
+        <section id="testing"><h2>5. Backup Testing Schedule</h2><div class="table-container"><table><thead><tr><th>Test</th><th>Frequency</th><th>Method</th><th>Success Criteria</th></tr></thead><tbody><tr><td><strong>Backup integrity check</strong></td><td>Daily (automated)</td><td>RDS verifies backup checksums. Alert on failure.</td><td>100% backup checksums valid</td></tr><tr><td><strong>Restore drill (dev environment)</strong></td><td>Monthly</td><td>Restore production backup to dev. Run smoke tests.</td><td>All smoke tests pass, data integrity verified</td></tr><tr><td><strong>Full DR test</strong></td><td>Quarterly</td><td>Simulate region failure. Failover to eu-west-1. Measure RTO/RPO.</td><td>RTO &lt;4 hours, RPO &lt;24 hours</td></tr><tr><td><strong>S3 version restore test</strong></td><td>Monthly</td><td>Delete test object, restore from previous version</td><td>Object restored with correct content within 15 minutes</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Rule:</strong> A backup that hasn't been tested is not a backup. Every backup is verified within 24 hours of creation. Quarterly DR tests are mandatory and results are reported to the CISO.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="coppa-gdpr-kids.html" class="footer-link">â† COPPA & GDPR-K</a><a href="../07-testing-quality-assurance/test-strategy.html" class="footer-link">Test Strategy â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

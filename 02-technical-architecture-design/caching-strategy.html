@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caching Strategy - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">02 - Architecture & Design</div>
+          <a href="system-context-diagram.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">System Context</span></a>
+          <a href="container-component-diagrams.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></svg><span class="nav-link-text">Container & Component</span></a>
+          <a href="architecture-decisions.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14z"/></svg><span class="nav-link-text">Architecture Decisions</span></a>
+          <a href="multi-tenant-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2z"/></svg><span class="nav-link-text">Multi-Tenant Strategy</span></a>
+          <a href="event-driven-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92z"/></svg><span class="nav-link-text">Event-Driven Architecture</span></a>
+          <a href="caching-strategy.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="nav-link-text">Caching Strategy</span></a>
+          <a href="error-handling-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21z"/></svg><span class="nav-link-text">Error Handling</span></a>
+          <a href="database-migration-strategy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Database Migration</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Architecture & Design</a><span class="header-breadcrumb-separator">â€º</span><span>Caching Strategy</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Caching Strategy & Invalidation Policy</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Technology:</strong> Redis 7+ (ElastiCache)</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Caching Overview</span></a></li><li class="toc-item"><a href="#layers" class="toc-link"><span class="toc-number">2</span><span>Cache Layers</span></a></li><li class="toc-item"><a href="#patterns" class="toc-link"><span class="toc-number">3</span><span>Cache Patterns</span></a></li><li class="toc-item"><a href="#invalidation" class="toc-link"><span class="toc-number">4</span><span>Invalidation Policy</span></a></li><li class="toc-item"><a href="#tenant" class="toc-link"><span class="toc-number">5</span><span>Multi-Tenant Cache Isolation</span></a></li></ul></div>
+        <section id="overview"><h2>1. Caching Overview</h2><p>SiKiRat uses Redis 7+ as a multi-purpose cache for API responses, sessions, rate limiting, and Celery broker. Target: <strong>reduce database load by 60%+</strong> and achieve <strong>p95 API response time <200ms</strong>.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">60%+</h3><p>Database Load Reduction</p></div><div class="card text-center"><h3 class="text-accent">&lt;200ms</h3><p>p95 API Response Time</p></div><div class="card text-center"><h3 class="text-accent">99.9%</h3><p>Cache Hit Rate Target</p></div></div></section>
+        <section id="layers"><h2>2. Cache Layers</h2><div class="table-container"><table><thead><tr><th>Layer</th><th>Technology</th><th>TTL</th><th>What's Cached</th></tr></thead><tbody><tr><td><strong>Browser Cache</strong></td><td>HTTP Cache-Control headers</td><td>1 year (static), 5 min (API)</td><td>JS/CSS bundles, images, API responses with ETag</td></tr><tr><td><strong>CDN Cache (CloudFront)</strong></td><td>CloudFront edge locations</td><td>1 hour (static), 5 min (dynamic)</td><td>Static assets, localized content, training modules</td></tr><tr><td><strong>Application Cache</strong></td><td>Redis (ElastiCache)</td><td>Variable (see below)</td><td>API responses, session data, rate limit counters, feature flags</td></tr><tr><td><strong>Database Query Cache</strong></td><td>PostgreSQL shared_buffers + Redis</td><td>5-30 minutes</td><td>Frequently accessed queries (dashboard data, user profiles)</td></tr></tbody></table></div></section>
+        <section id="patterns"><h2>3. Cache Patterns</h2><div class="table-container"><table><thead><tr><th>Pattern</th><th>Use Case</th><th>Implementation</th><th>TTL</th></tr></thead><tbody><tr><td><strong>Cache-Aside (Lazy Loading)</strong></td><td>API responses, user profiles, dashboard data</td><td>Check cache â†’ miss â†’ query DB â†’ write cache â†’ return</td><td>5-30 min based on data volatility</td></tr><tr><td><strong>Write-Through</strong></td><td>Session data, rate limit counters</td><td>Write to cache AND DB simultaneously</td><td>Session: 15 min, Rate limit: 1 min sliding</td></tr><tr><td><strong>Cache-Stampede Prevention</strong></td><td>High-traffic endpoints (dashboard, analytics)</td><td>Use distributed lock (Redlock) â€” only one worker rebuilds cache</td><td>N/A (prevention mechanism)</td></tr><tr><td><strong>Tagged Invalidation</strong></td><td>Campaign data, template lists</td><td>Redis Sets with cache tags: invalidate all keys with tag <code>campaign:{id}</code></td><td>Until explicit invalidation</td></tr></tbody></table></div></section>
+        <section id="invalidation"><h2>4. Invalidation Policy</h2><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Golden Rule:</strong> "There are only two hard things in Computer Science: cache invalidation and naming things." â€” Phil Karlton. SiKiRat uses explicit invalidation on writes, not time-based expiry alone.</div></div><div class="table-container"><table><thead><tr><th>Trigger Event</th><th>Cache Keys Invalidated</th><th>Method</th></tr></thead><tbody><tr><td>User profile updated</td><td><code>user:{id}:profile</code>, <code>tenant:{id}:users:list</code></td><td>DELETE on write</td></tr><tr><td>Campaign modified</td><td><code>campaign:{id}:*</code>, <code>tenant:{id}:campaigns:list</code></td><td>Tag-based invalidation</td></tr><tr><td>Training module completed</td><td><code>user:{id}:progress</code>, <code>user:{id}:risk_score</code></td><td>DELETE + recalculate</td></tr><tr><td>Tenant settings changed</td><td><code>tenant:{id}:settings</code>, <code>tenant:{id}:branding</code></td><td>DELETE on write</td></tr><tr><td>New simulation template added</td><td><code>templates:list:*</code></td><td>Tag-based invalidation</td></tr></tbody></table></div></section>
+        <section id="tenant"><h2>5. Multi-Tenant Cache Isolation</h2><p>All Redis keys include <code>tenant_id</code> prefix to prevent cross-tenant data leakage:</p><pre><code class="language-text">Key format: sikirat:{tenant_id}:{resource_type}:{resource_id}:{field}
+
+Examples:
+  sikirat:tenant-abc:user:123:profile
+  sikirat:tenant-abc:campaign:456:results
+  sikirat:tenant-abc:settings:branding
+  sikirat:global:feature_flags  (shared across tenants)</code></pre><p><strong>Shared keys</strong> (feature flags, system config) use <code>sikirat:global:</code> prefix and are not tenant-scoped.</p><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Monitoring:</strong> Cache hit/miss ratio tracked per tenant. If any tenant's hit rate drops below 80%, alert is sent to engineering for investigation.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="event-driven-architecture.html" class="footer-link">â† Event-Driven</a><a href="error-handling-strategy.html" class="footer-link">Error Handling â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

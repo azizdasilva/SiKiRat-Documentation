@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integration Catalog - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>Integration Catalog</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Third-Party Integration Catalog</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Total Integrations:</strong> 15+</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#communication" class="toc-link"><span class="toc-number">1</span><span>Communication Channels</span></a></li><li class="toc-item"><a href="#identity" class="toc-link"><span class="toc-number">2</span><span>Identity & Access</span></a></li><li class="toc-item"><a href="#payments" class="toc-link"><span class="toc-number">3</span><span>Payments & Billing</span></a></li><li class="toc-item"><a href="#threat" class="toc-link"><span class="toc-number">4</span><span>Threat Intelligence</span></a></li><li class="toc-item"><a href="#soc" class="toc-link"><span class="toc-number">5</span><span>SOC & Ticketing</span></a></li><li class="toc-item"><a href="#abstraction" class="toc-link"><span class="toc-number">6</span><span>Provider Abstraction Pattern</span></a></li></ul></div>
+        <section id="communication"><h2>1. Communication Channels</h2><div class="table-container"><table><thead><tr><th>Integration</th><th>Provider(s)</th><th>Purpose</th><th>Phase</th></tr></thead><tbody><tr><td><strong>SMS</strong></td><td>Africa's Talking (primary), Twilio (fallback)</td><td>Smishing simulations, SMS training, OTP</td><td>Phase 1</td></tr><tr><td><strong>WhatsApp</strong></td><td>360dialog (primary), Twilio WhatsApp (fallback)</td><td>Interactive training, campaign delivery</td><td>Phase 1</td></tr><tr><td><strong>VoIP (Voice)</strong></td><td>Twilio Voice</td><td>Vishing simulations with African voice profiles</td><td>Phase 2</td></tr><tr><td><strong>Email</strong></td><td>AWS SES</td><td>Phishing simulations, notifications, reports</td><td>Phase 1</td></tr><tr><td><strong>USSD</strong></td><td>Africa's Talking USSD, local telco gateways</td><td>Offline training delivery, menu-based quizzes</td><td>Phase 2</td></tr></tbody></table></div></section>
+        <section id="identity"><h2>2. Identity & Access Management</h2><div class="table-container"><table><thead><tr><th>Integration</th><th>Protocol</th><th>Supported Providers</th><th>Phase</th></tr></thead><tbody><tr><td><strong>SSO (Single Sign-On)</strong></td><td>SAML 2.0, OAuth 2.0</td><td>Okta, Azure AD, Google Workspace, OneLogin</td><td>Phase 2</td></tr><tr><td><strong>SCIM 2.0</strong></td><td>SCIM REST API</td><td>Automatic user provisioning/deprovisioning from IdP</td><td>Phase 3</td></tr><tr><td><strong>LDAP/Active Directory</strong></td><td>LDAP v3</td><td>On-premise AD sync for enterprise customers</td><td>Phase 2</td></tr></tbody></table></div></section>
+        <section id="payments"><h2>3. Payments & Billing</h2><div class="table-container"><table><thead><tr><th>Integration</th><th>Provider(s)</th><th>Methods</th><th>Region</th></tr></thead><tbody><tr><td><strong>Global Payments</strong></td><td>Stripe</td><td>Visa, Mastercard, Amex, ACH, SEPA</td><td>Global</td></tr><tr><td><strong>African Payments</strong></td><td>Flutterwave</td><td>Cards, bank transfer, mobile money (30+ countries)</td><td>Africa</td></tr><tr><td><strong>Nigeria Focus</strong></td><td>Paystack</td><td>Cards, bank transfer, USSD</td><td>Nigeria, Ghana, SA, Kenya</td></tr><tr><td><strong>Kenya Mobile Money</strong></td><td>M-Pesa API (Safaricom)</td><td>M-Pesa mobile wallet</td><td>Kenya, Tanzania, Mozambique</td></tr></tbody></table></div></section>
+        <section id="threat"><h2>4. Threat Intelligence</h2><div class="table-container"><table><thead><tr><th>Integration</th><th>Source</th><th>Data Received</th><th>Usage</th></tr></thead><tbody><tr><td><strong>African CERT Feeds</strong></td><td>Nigeria CERT, SA-CERT, KE-CIRT, Egypt CERT</td><td>Active threat indicators, attack patterns, advisories</td><td>Threat forecasting, simulation templates</td></tr><tr><td><strong>Breach Data</strong></td><td>Have I Been Pwned, DeHashed</td><td>Leaked credentials, email exposure</td><td>Breach monitoring, forced password resets</td></tr><tr><td><strong>Domain Threats</strong></td><td>WhoisXML API, DomainTools</td><td>Newly registered domains, typosquatting detection</td><td>Domain monitoring, brand protection</td></tr></tbody></table></div></section>
+        <section id="soc"><h2>5. SOC & Ticketing Integrations</h2><div class="table-container"><table><thead><tr><th>Integration</th><th>Direction</th><th>Data Exchanged</th><th>Phase</th></tr></thead><tbody><tr><td><strong>Jira</strong></td><td>SiKiRat â†’ Jira</td><td>Incident tickets with full context (reported phish, severity, user info)</td><td>Phase 2</td></tr><tr><td><strong>ServiceNow</strong></td><td>SiKiRat â†’ ServiceNow</td><td>Incident records, severity scoring, remediation status</td><td>Phase 3</td></tr><tr><td><strong>Slack</strong></td><td>Bi-directional</td><td>Alerts to channels, report phish from Slack, status updates</td><td>Phase 2</td></tr><tr><td><strong>Microsoft Teams</strong></td><td>Bi-directional</td><td>Alerts, phish reporting bot, dashboard embeds</td><td>Phase 3</td></tr></tbody></table></div></section>
+        <section id="abstraction"><h2>6. Provider Abstraction Pattern</h2><p>All external providers use the <strong>Strategy Pattern</strong> with a common interface, enabling easy provider switching:</p><pre><code class="language-python">from abc import ABC, abstractmethod
+
+class SMSProvider(ABC):
+    @abstractmethod
+    async def send_sms(self, phone: str, message: str) -> SendResult:
+        pass
+
+class AfricasTalkingSMS(SMSProvider):
+    async def send_sms(self, phone: str, message: str) -> SendResult:
+        # Africa's Talking implementation
+        pass
+
+class TwilioSMS(SMSProvider):
+    async def send_sms(self, phone: str, message: str) -> SendResult:
+        # Twilio implementation
+        pass
+
+class SMSService:
+    def __init__(self, provider: SMSProvider):
+        self.provider = provider
+
+    async def send(self, phone: str, message: str) -> SendResult:
+        return await self.provider.send_sms(phone, message)</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Benefit:</strong> Switching SMS providers requires changing only the configuration, not the code. Fallback logic is handled by the SMSService which tries primary, then fallback on failure.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="../10-operations-business/mobile-money-integration.html" class="footer-link">â† Mobile Money</a><a href="sms-gateway.html" class="footer-link">SMS Gateway â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

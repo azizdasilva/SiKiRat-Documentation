@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Ethics & Bias Testing - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">05 - AI/ML Engineering</div>
+          <a href="model-selection.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18z"/></svg><span class="nav-link-text">Model Selection</span></a>
+          <a href="training-data-plan.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16z"/></svg><span class="nav-link-text">Training Data Plan</span></a>
+          <a href="prompt-engineering.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">Prompt Engineering</span></a>
+          <a href="ai-ethics-bias.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="nav-link-text">AI Ethics & Bias</span></a>
+          <a href="voice-synthesis.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/></svg><span class="nav-link-text">Voice Synthesis</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">AI/ML Engineering</a><span class="header-breadcrumb-separator">â€º</span><span>AI Ethics & Bias Testing</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>AI Ethics & Bias Testing Framework</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Owner:</strong> ML Ethics Committee</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Ethics Framework</span></a></li><li class="toc-item"><a href="#bias" class="toc-link"><span class="toc-number">2</span><span>Bias Testing</span></a></li><li class="toc-item"><a href="#fairness" class="toc-link"><span class="toc-number">3</span><span>Fairness Metrics</span></a></li><li class="toc-item"><a href="#governance" class="toc-link"><span class="toc-number">4</span><span>AI Governance</span></a></li><li class="toc-item"><a href="#compliance" class="toc-link"><span class="toc-number">5</span><span>Regulatory Compliance</span></a></li></ul></div>
+        <section id="overview"><h2>1. Ethics Framework</h2><p>SiKiRat's AI systems must adhere to these core principles:</p><div class="grid grid-2"><div class="card" style="border-top:3px solid var(--color-success)"><h4>âœ… Ethical Principles</h4><ul><li><strong>Fairness:</strong> AI performs equally well across all African regions, languages, and demographics</li><li><strong>Transparency:</strong> AI decisions are explainable to users and auditors</li><li><strong>Privacy:</strong> No PII enters training data. Data minimization at every stage</li><li><strong>Accountability:</strong> Human review gates for all AI-generated content</li><li><strong>Safety:</strong> AI cannot generate harmful, discriminatory, or intimidating content</li><li><strong>Inclusivity:</strong> Models trained on diverse African data, not just Western datasets</li></ul></div><div class="card" style="border-top:3px solid var(--color-danger)"><h4>âŒ Prohibited Uses</h4><ul><li>Profiling individuals based on ethnicity, religion, or political views</li><li>Generating content that stereotypes or discriminates against any group</li><li>Using AI for surveillance or monitoring of employees beyond training metrics</li><li>Selling or sharing AI training data with third parties</li><li>Deploying models that haven't passed bias audits</li><li>Using real person's voice or likeness without explicit consent</li></ul></div></div></section>
+        <section id="bias"><h2>2. Bias Testing</h2><p>All AI models undergo bias testing before deployment and quarterly thereafter:</p><div class="table-container"><table><thead><tr><th>Bias Type</th><th>Test Method</th><th>Threshold</th><th>Remediation</th></tr></thead><tbody><tr><td><strong>Linguistic Bias</strong></td><td>Compare model accuracy across 12 African languages vs. English</td><td>â‰¤5% accuracy gap between any language and English</td><td>Augment training data for underperforming languages</td></tr><tr><td><strong>Regional Bias</strong></td><td>Test phishing detection accuracy across 5 African regions (West, East, South, North, Central)</td><td>â‰¤5% accuracy gap between any region and best region</td><td>Include region-specific examples in training data</td></tr><tr><td><strong>Cultural Bias</strong></td><td>Human review of AI-generated content by regional experts (5 reviewers per region)</td><td>â‰¥90% cultural relevance score per region</td><td>Retrain with culturally diverse examples</td></tr><tr><td><strong>Gender Bias</strong></td><td>Compare risk scoring and content appropriateness across gender-segmented test sets</td><td>â‰¤3% difference in outcomes</td><td>Balance training data gender representation</td></tr><tr><td><strong>Age Bias</strong></td><td>Test Kids platform AI responses across age groups (5-7, 8-10, 11-14)</td><td>Age-appropriate language in 100% of responses</td><td>Fine-tune with age-specific conversation data</td></tr></tbody></table></div></section>
+        <section id="fairness"><h2>3. Fairness Metrics</h2><div class="table-container"><table><thead><tr><th>Metric</th><th>Definition</th><th>Target</th><th>Measurement</th></tr></thead><tbody><tr><td><strong>Equal Opportunity</strong></td><td>True positive rate is similar across demographic groups</td><td>â‰¤5% difference in TPR between any two groups</td><td>Quarterly audit on held-out test set</td></tr><tr><td><strong>Predictive Parity</strong></td><td>Positive predictive value is similar across groups</td><td>â‰¤5% difference in PPV between any two groups</td><td>Quarterly audit</td></tr><tr><td><strong>Calibration</strong></td><td>Predicted probabilities match actual outcomes equally across groups</td><td>Calibration error â‰¤0.05 for all groups</td><td>Reliability diagrams per group</td></tr><tr><td><strong>Demographic Parity</strong></td><td>Outcomes are distributed equally across groups</td><td>â‰¤5% difference in outcome distribution</td><td>Monthly monitoring</td></tr></tbody></table></div></section>
+        <section id="governance"><h2>4. AI Governance</h2><div class="table-container"><table><thead><tr><th>Role</th><th>Responsibility</th><th>Meeting Cadence</th></tr></thead><tbody><tr><td><strong>AI Ethics Committee</strong></td><td>Review all AI model deployments, approve bias audit results, set ethical guidelines</td><td>Monthly</td></tr><tr><td><strong>ML Engineering Lead</strong></td><td>Implement bias testing, report audit results, remediate identified issues</td><td>Weekly with Ethics Committee</td></tr><tr><td><strong>External Auditor</strong></td><td>Independent annual audit of all AI systems for bias, fairness, and compliance</td><td>Annually</td></tr><tr><td><strong>Regional Advisors</strong></td><td>5 advisors (one per African region) review AI content for cultural appropriateness</td><td>Quarterly</td></tr></tbody></table></div></section>
+        <section id="compliance"><h2>5. Regulatory Compliance</h2><p>SiKiRat's AI systems comply with emerging AI regulations:</p><div class="table-container"><table><thead><tr><th>Regulation</th><th>Requirement</th><th>SiKiRat Compliance</th></tr></thead><tbody><tr><td><strong>EU AI Act</strong></td><td>Risk classification, transparency, human oversight</td><td>Classified as "Limited Risk" â€” transparency notices provided, human review gates</td></tr><tr><td><strong>South Africa POPIA</strong></td><td>Automated decision-making disclosure, right to explanation</td><td>Users informed when AI is used. Explanations provided for risk scores.</td></tr><tr><td><strong>Nigeria NDPR</strong></td><td>Data minimization, purpose limitation</td><td>Training data anonymized. No PII in AI pipelines.</td></tr><tr><td><strong>AU AI Guidelines</strong></td><td>African-centric AI development, local language support</td><td>12+ African languages, African training data, local ML talent development</td></tr></tbody></table></div><div class="alert alert-warning"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><div><strong>Zero-Tolerance:</strong> Any AI model that fails bias testing is immediately removed from production. A human-validated fallback (rule-based system) is activated until the model is retrained and re-audited.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="prompt-engineering.html" class="footer-link">â† Prompt Engineering</a><a href="voice-synthesis.html" class="footer-link">Voice Synthesis â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

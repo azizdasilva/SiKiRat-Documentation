@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Plugin Development (Outlook/Gmail) - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">11 - API & Integration</div>
+          <a href="integration-catalog.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">Integration Catalog</span></a>
+          <a href="sms-gateway.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="nav-link-text">SMS Gateway</span></a>
+          <a href="whatsapp-business.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="nav-link-text">WhatsApp Business</span></a>
+          <a href="voip-integration.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="nav-link-text">VoIP (Vishing)</span></a>
+          <a href="sso-scim.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span class="nav-link-text">SSO / SCIM</span></a>
+          <a href="email-plugins.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="nav-link-text">Email Plugins</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">API & Integration</a><span class="header-breadcrumb-separator">â€º</span><span>Email Plugins (Outlook/Gmail)</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>Email Plugin Development (Outlook & Gmail Add-ins)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Platforms:</strong> Outlook Web/Desktop, Gmail Web</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>Plugin Overview</span></a></li><li class="toc-item"><a href="#features" class="toc-link"><span class="toc-number">2</span><span>Core Features</span></a></li><li class="toc-item"><a href="#outlook" class="toc-link"><span class="toc-number">3</span><span>Outlook Add-in</span></a></li><li class="toc-item"><a href="#gmail" class="toc-link"><span class="toc-number">4</span><span>Gmail Add-in</span></a></li><li class="toc-item"><a href="#security" class="toc-link"><span class="toc-number">5</span><span>Security & Privacy</span></a></li></ul></div>
+        <section id="overview"><h2>1. Plugin Overview</h2><p>SiKiRat email plugins enable users to report suspicious emails directly from their inbox with one click. Reported emails are analyzed by SiKiRat's AI engine and fed into the SOC workflow.</p><div class="grid grid-3"><div class="card text-center"><h3 class="text-accent">1-Click</h3><p>Report Phish Button</p></div><div class="card text-center"><h3 class="text-accent">2</h3><p>Platforms (Outlook, Gmail)</p></div><div class="card text-center"><h3 class="text-accent">&lt;5s</h3><p>Report Processing Time</p></div></div></section>
+        <section id="features"><h2>2. Core Features</h2><div class="table-container"><table><thead><tr><th>Feature</th><th>Description</th><th>Priority</th></tr></thead><tbody><tr><td><strong>Report Phish Button</strong></td><td>One-click button in email toolbar to report suspicious emails</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Instant Feedback</strong></td><td>After reporting, user receives instant feedback: "Good catch!" or "This was a simulation"</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Email Headers Capture</strong></td><td>Full email headers captured for forensic analysis</td><td><span class="badge badge-danger">P0</span></td></tr><tr><td><strong>Simulation Badge</strong></td><td>SiKiRat simulation emails are clearly marked with a training badge</td><td><span class="badge badge-warning">P1</span></td></tr><tr><td><strong>Report History</strong></td><td>User can view their report history and accuracy score</td><td><span class="badge badge-warning">P1</span></td></tr><tr><td><strong>AI Risk Score</strong></td><td>Shows AI-generated risk score for the reported email</td><td><span class="badge badge-primary">P2</span></td></tr></tbody></table></div></section>
+        <section id="outlook"><h2>3. Outlook Add-in</h2><h4>Technology Stack:</h4><ul><li><strong>Framework:</strong> Office.js (Office Add-ins)</li><li><strong>UI:</strong> React + TypeScript</li><li><strong>Manifest:</strong> XML manifest for Outlook Web and Desktop</li><li><strong>Distribution:</strong> Microsoft AppSource + centralized deployment via Microsoft 365 admin center</li></ul><h4>Key Implementation Details:</h4><pre><code class="language-typescript">// Report Phish button handler
+async function reportPhish() {
+  const mailbox = Office.context.mailbox;
+  const itemId = mailbox.item.itemId;
+  
+  // Get email headers
+  const headers = await mailbox.item.internetHeaders.getAsync(
+    ['Received', 'From', 'Reply-To', 'Return-Path', 'DKIM-Signature']
+  );
+  
+  // Get sender and subject
+  const from = mailbox.item.from;
+  const subject = mailbox.item.subject;
+  
+  // Report to SiKiRat API
+  await fetch(`${API_URL}/api/v1/reports/phish`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${userToken}` },
+    body: JSON.stringify({
+      email_id: itemId,
+      from: from.emailAddress,
+      subject: subject,
+      headers: headers.value,
+      reported_at: new Date().toISOString()
+    })
+  });
+  
+  // Show feedback dialog
+  showFeedbackDialog();
+}</code></pre></section>
+        <section id="gmail"><h2>4. Gmail Add-in</h2><h4>Technology Stack:</h4><ul><li><strong>Framework:</strong> Google Workspace Add-ons (Gmail)</li><li><strong>UI:</strong> Google Apps Script + Card Service</li><li><strong>Manifest:</strong> appsscript.json</li><li><strong>Distribution:</strong> Google Workspace Marketplace</li></ul><h4>Key Implementation Details:</h4><pre><code class="language-javascript">// Gmail Add-on main function
+function buildAddOn(e) {
+  const message = e.messageMetadata;
+  
+  return CardService.newCardBuilder()
+    .setHeader(CardService.newCardHeader()
+      .setTitle('Report Phishing'))
+    .addSection(CardService.newCardSection()
+      .addWidget(CardService.newTextButton()
+        .setText('ðŸš¨ Report as Phishing')
+        .setOnClickAction(CardService.newAction()
+          .setFunctionName('reportPhish'))))
+    .build();
+}
+
+function reportPhish(e) {
+  const accessToken = getSiKiRatToken();
+  const messageId = e.messageMetadata.messageId;
+  
+  // Report to SiKiRat API
+  const response = UrlFetchApp.fetch(`${API_URL}/api/v1/reports/phish`, {
+    method: 'post',
+    headers: { 'Authorization': `Bearer ${accessToken}` },
+    contentType: 'application/json',
+    payload: JSON.stringify({
+      email_id: messageId,
+      reported_at: new Date().toISOString()
+    })
+  });
+  
+  return CardService.newActionResponseBuilder()
+    .setText('Report submitted! Our AI is analyzing this email.')
+    .build();
+}</code></pre></section>
+        <section id="security"><h2>5. Security & Privacy</h2><div class="table-container"><table><thead><tr><th>Concern</th><td>Mitigation</td></tr></thead><tbody><tr><td><strong>Email content access</strong></td><td>Plugin only accesses headers and metadata. Email body is NOT read or transmitted.</td></tr><tr><td><strong>Authentication</strong></td><td>OAuth 2.0 with SiKiRat. User authenticates once via SSO. Token stored securely.</td></tr><tr><td><strong>Data transmission</strong></td><td>All data encrypted in transit (TLS 1.3). Only report metadata sent, not full email content.</td></tr><tr><td><strong>Permissions</strong></td><td>Minimum required permissions: read email headers, send reports to SiKiRat API.</td></tr><tr><td><strong>Plugin review</strong></td><td>Both Outlook and Gmail add-ins undergo platform security review before publication.</td></tr></tbody></table></div><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>Target:</strong> Both Outlook and Gmail add-ins published to their respective marketplaces before Phase 2 launch (Month 6). Centralized deployment via Microsoft 365 admin center and Google Workspace admin console for enterprise customers.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="sso-scim.html" class="footer-link">â† SSO/SCIM</a><a href="../12-documentation-training/developer-onboarding.html" class="footer-link">Developer Onboarding â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

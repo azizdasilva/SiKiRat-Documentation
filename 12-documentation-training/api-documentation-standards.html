@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Documentation Standards - SiKiRat Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;770&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <aside class="doc-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="../assets/images/Sikirat_logo.png" alt="SiKiRat Logo">
+        </div>
+        <h1 class="sidebar-title">SiKiRat</h1>
+        <p class="sidebar-subtitle">Documentation Hub</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">12 - Documentation & Training</div>
+          <a href="developer-onboarding.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M9 11H7v9h2v-9zm4-4h-2v13h2V7zm4-4h-2v17h2V3z"/></svg><span class="nav-link-text">Developer Onboarding</span></a>
+          <a href="api-portal.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><span class="nav-link-text">API Developer Portal</span></a>
+          <a href="end-user-help.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg><span class="nav-link-text">End-User Help</span></a>
+          <a href="release-notes.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Release Notes</span></a>
+          <a href="video-tutorials.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-5-6l7 4V9z"/></svg><span class="nav-link-text">Video Tutorials</span></a>
+          <a href="troubleshooting-faq.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg><span class="nav-link-text">Troubleshooting & FAQ</span></a>
+          <a href="help-center-architecture.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg><span class="nav-link-text">Help Center Architecture</span></a>
+          <a href="release-versioning-policy.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Release Versioning Policy</span></a>
+          <a href="changelog-management.html" class="nav-link"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">Changelog Management</span></a>
+          <a href="api-documentation-standards.html" class="nav-link active"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg><span class="nav-link-text">API Documentation Standards</span></a>
+        </div>
+      </nav>
+    </aside>
+    <main class="doc-main">
+      <header class="doc-header">
+        <div class="header-content">
+          <div class="header-breadcrumb">
+            <a href="../index.html">Documentation</a><span class="header-breadcrumb-separator">â€º</span><a href="#">Documentation & Training</a><span class="header-breadcrumb-separator">â€º</span><span>API Documentation Standards</span>
+          </div>
+        </div>
+      </header>
+      <div class="doc-content">
+        <h1>API Documentation Standards (OpenAPI 3.0)</h1>
+        <div class="alert alert-info"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><div><strong>Version:</strong> 1.0 | <strong>Date:</strong> April 6, 2026 | <strong>Tool:</strong> FastAPI auto-generates OpenAPI 3.0</div></div>
+        <div class="toc"><div class="toc-title">Table of Contents</div><ul class="toc-list"><li class="toc-item"><a href="#overview" class="toc-link"><span class="toc-number">1</span><span>API Documentation Overview</span></a></li><li class="toc-item"><a href="#standards" class="toc-link"><span class="toc-number">2</span><td>Documentation Standards</td></tr></thead><tbody><tr><td><strong>Auto-generated</strong></td><td>FastAPI generates OpenAPI schema from type hints and docstrings</td><td>Always up-to-date with code</td></tr><tr><td><strong>Swagger UI</strong></td><td>Interactive API documentation at <code>/docs</code></td><td>Try-it-out functionality for all endpoints</td></tr><tr><td><strong>ReDoc</strong></td><td>Clean, readable API documentation at <code>/redoc</code></td><td>Better for reading, printing, and sharing</td></tr><tr><td><strong>OpenAPI JSON</strong></td><td>Raw OpenAPI schema at <code>/openapi.json</code></td><td>Used by SDK generators and API clients</td></tr></tbody></table></div></section>
+        <section id="standards"><h2>3. Documentation Standards for Each Endpoint</h2><div class="table-container"><table><thead><tr><th>Element</th><td>Required</td><td>Example</td></tr></thead><tbody><tr><td><strong>Summary</strong></td><td>Yes</td><td><code>summary="Create a new phishing campaign"</code></td></tr><tr><td><strong>Description</strong></td><td>Yes</td><td>Detailed description with use cases and constraints</td></tr><tr><td><strong>Request body schema</strong></td><td>Yes</td><td>Pydantic model with field descriptions and examples</td></tr><tr><td><strong>Response schemas</strong></td><td>Yes (all status codes)</td><td>Pydantic models for 200, 400, 401, 403, 404, 422, 500</td></tr><tr><td><strong>Tags</strong></td><td>Yes</td><td><code>tags=["campaigns"]</code></td></tr><tr><td><strong>Security</strong></td><td>Yes (if authenticated)</td><td><code>dependencies=[Depends(get_current_user)]</code></td></tr><tr><td><strong>Examples</strong></td><td>Yes</td><td>Request and response examples in OpenAPI schema</td></tr></tbody></table></div></section>
+        <section id="example"><h2>4. Endpoint Documentation Example</h2><pre><code class="language-python">@router.post(
+    "/api/v1/campaigns",
+    response_model=CampaignResponse,
+    status_code=201,
+    summary="Create a new phishing campaign",
+    description="Creates a new phishing simulation campaign with specified templates, targets, and schedule. The campaign will be launched immediately or scheduled for later.",
+    tags=["campaigns"],
+    responses={
+        201: {"description": "Campaign created successfully", "model": CampaignResponse},
+        400: {"description": "Invalid request body", "model": ErrorResponse},
+        401: {"description": "Authentication required", "model": ErrorResponse},
+        403: {"description": "Insufficient permissions", "model": ErrorResponse},
+        422: {"description": "Validation error", "model": ValidationErrorResponse},
+    }
+)
+async def create_campaign(
+    campaign: CampaignCreate,
+    current_user: User = Depends(get_current_user)
+):
+    """Create a new phishing campaign."""
+    pass</code></pre><div class="alert alert-success"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><div><strong>CI Check:</strong> OpenAPI schema validation runs on every PR. If the schema is invalid or missing required documentation, the build fails. This ensures API documentation is always accurate and complete.</div></div></section>
+      </div>
+      <footer class="doc-footer"><div class="footer-content"><div class="footer-links"><a href="../index.html" class="footer-link">Home</a><a href="changelog-management.html" class="footer-link">â† Changelog</a><a href="../13-research-competitive-intelligence/user-research.html" class="footer-link">User Research â†’</a></div><p class="footer-copyright">Â© 2026 SiKiRat â€” AI-Powered Cybersecurity Awareness Platform for Africa.</p></div></footer>
+    </main>
+  </div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
